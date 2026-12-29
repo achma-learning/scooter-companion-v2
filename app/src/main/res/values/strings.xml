@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">Scooter Companion</string>
+    <string name="nav_home">Garage</string>
+    <string name="nav_fuel">Fuel</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_care">Care</string>
+    <string name="nav_settings">Settings</string>
+    <string name="offline_badge">100% Offline</string>
+    <string name="privacy_note">All logs stay privately on this device with zero cloud sync.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_odometer_label">Odometer</string>
+    <string name="dashboard_monthly_spend">This Month</string>
+    <string name="dashboard_avg_consumption">Avg Consumption</string>
+    <string name="dashboard_total_spent">Total Tracked</string>
+    <string name="dashboard_fuel_spent">Fuel</string>
+    <string name="dashboard_other_spent">Other Costs</string>
+    <string name="dashboard_upcoming_reminders">Upcoming Reminders</string>
+    <string name="dashboard_recent_activity">Recent Activity</string>
+    <string name="dashboard_no_reminders">No upcoming reminders. Add your insurance or oil service.</string>
+    <string name="dashboard_no_activity">No logs yet. Tap + to record your first fill-up or expense.</string>
+    <string name="dashboard_update_odo">Update Odo</string>
+
+    <!-- Quick actions -->
+    <string name="action_log_fuel">Log Fuel</string>
+    <string name="action_add_expense">Add Expense</string>
+    <string name="action_add_service">Log Service</string>
+    <string name="action_add_insurance">Add Policy</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_mark_done">Mark Done</string>
+    <string name="action_renew">Renew</string>
+    <string name="action_export_csv">Export Backup Summary</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_scooter_hero">Modern urban scooter parked at dusk</string>
+    <string name="cd_empty_garage">Scooter helmet, wrench, and fuel canister illustration</string>
+    <string name="cd_add_entry">Add new entry</string>
+    <string name="cd_edit_scooter">Edit scooter profile</string>
+    <string name="cd_delete_entry">Delete entry</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_fuel_icon">Fuel log</string>
+    <string name="cd_expense_icon">Expense log</string>
+    <string name="cd_maintenance_icon">Maintenance reminder</string>
+    <string name="cd_insurance_icon">Insurance policy</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_settings">Open settings</string>
+
+    <!-- Forms -->
+    <string name="label_amount">Total Cost</string>
+    <string name="label_liters">Volume</string>
+    <string name="label_odometer">Odometer Reading</string>
+    <string name="label_station">Station / Place</string>
+    <string name="label_notes">Notes</string>
+    <string name="label_full_tank">Full Tank Fill-Up</string>
+    <string name="label_category">Category</string>
+    <string name="label_title">Title</string>
+    <string name="label_date">Date</string>
+    <string name="label_provider">Insurance Provider</string>
+    <string name="label_policy_number">Policy Number</string>
+    <string name="label_expiry_date">Expiry Date</string>
+    <string name="label_interval_km">Interval (km)</string>
+    <string name="label_interval_days">Interval (days)</string>
+    <string name="label_scooter_name">Scooter Name</string>
+    <string name="label_scooter_model">Make &amp; Model</string>
+    <string name="label_scooter_year">Year</string>
+    <string name="label_plate">License Plate</string>
+    <string name="label_currency">Currency Symbol</string>
+    <string name="label_distance_unit">Distance Unit</string>
+    <string name="label_volume_unit">Fuel Unit</string>
+    <string name="label_tank_capacity">Tank Capacity</string>
+
+    <!-- Empty states -->
+    <string name="empty_fuel_title">No fuel fill-ups yet</string>
+    <string name="empty_fuel_body">Track fill-ups to calculate your real-world consumption and cost per kilometer.</string>
+    <string name="empty_expenses_title">No expenses logged</string>
+    <string name="empty_expenses_body">Keep receipts organized for gear, parking, tires, repairs, and taxes.</string>
+    <string name="empty_care_title">All caught up!</string>
+    <string name="empty_care_body">Add oil change intervals, brake checks, or insurance policies to stay ahead.</string>
+
+    <!-- Status -->
+    <string name="status_overdue">Overdue</string>
+    <string name="status_due_soon">Due Soon</string>
+    <string name="status_active">Active</string>
+    <string name="status_ok">On Track</string>
+</resources>

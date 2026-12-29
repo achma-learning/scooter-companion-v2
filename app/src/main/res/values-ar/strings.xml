@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">رفيق السكوتر</string>
+    <string name="nav_home">المرآب</string>
+    <string name="nav_fuel">الوقود</string>
+    <string name="nav_expenses">المصاريف</string>
+    <string name="nav_care">الصيانة</string>
+    <string name="nav_settings">الإعدادات</string>
+</resources>

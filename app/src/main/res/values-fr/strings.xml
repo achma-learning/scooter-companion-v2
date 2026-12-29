@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Scooter Companion</string>
+    <string name="nav_home">Garage</string>
+    <string name="nav_fuel">Carburant</string>
+    <string name="nav_expenses">Dépenses</string>
+    <string name="nav_care">Entretien</string>
+    <string name="nav_settings">Paramètres</string>
+</resources>
