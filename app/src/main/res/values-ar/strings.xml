@@ -5,4 +5,84 @@
     <string name="nav_expenses">المصاريف</string>
     <string name="nav_care">الصيانة</string>
     <string name="nav_settings">الإعدادات</string>
+    <string name="offline_badge">يعمل دون إنترنت 100%</string>
+    <string name="privacy_note">تبقى جميع سجلاتك بخصوصية تامة على هاتفك دون أي مزامنة سحابية.</string>
+
+    <!-- لوحة التحكم -->
+    <string name="dashboard_odometer_label">العداد</string>
+    <string name="dashboard_monthly_spend">هذا الشهر</string>
+    <string name="dashboard_avg_consumption">متوسط الاستهلاك</string>
+    <string name="dashboard_total_spent">إجمالي المصاريف</string>
+    <string name="dashboard_fuel_spent">الوقود</string>
+    <string name="dashboard_other_spent">مصاريف أخرى</string>
+    <string name="dashboard_upcoming_reminders">التذكيرات القادمة</string>
+    <string name="dashboard_recent_activity">النشاط الأخير</string>
+    <string name="dashboard_no_reminders">لا توجد تذكيرات قادمة. أضف عقد التأمين أو موعد تغيير الزيت.</string>
+    <string name="dashboard_no_activity">لا توجد سجلات بعد. اضغط على + لتسجيل أول تعبئة وقود أو مصروف.</string>
+    <string name="dashboard_update_odo">تحديث العداد</string>
+
+    <!-- إجراءات سريعة -->
+    <string name="action_log_fuel">تسجيل وقود</string>
+    <string name="action_add_expense">إضافة مصروف</string>
+    <string name="action_add_service">تسجيل صيانة</string>
+    <string name="action_add_insurance">إضافة تأمين</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_mark_done">تحديد كمكتمل</string>
+    <string name="action_renew">تجديد</string>
+    <string name="action_export_csv">تصدير ملخص البيانات</string>
+
+    <!-- أوصاف إمكانية الوصول -->
+    <string name="cd_scooter_hero">سكوتر حضري عصري متوقف عند الغسق</string>
+    <string name="cd_empty_garage">رسم توضيحي لخوذة ومفتاح صيانة وعبوة وقود</string>
+    <string name="cd_add_entry">إضافة سجل جديد</string>
+    <string name="cd_edit_scooter">تعديل ملف السكوتر</string>
+    <string name="cd_delete_entry">حذف السجل</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_fuel_icon">سجل الوقود</string>
+    <string name="cd_expense_icon">سجل المصاريف</string>
+    <string name="cd_maintenance_icon">تذكير الصيانة</string>
+    <string name="cd_insurance_icon">عقد التأمين</string>
+    <string name="cd_back">الرجوع للخلف</string>
+    <string name="cd_settings">فتح الإعدادات</string>
+
+    <!-- النماذج -->
+    <string name="label_amount">التكلفة الإجمالية</string>
+    <string name="label_liters">الكمية</string>
+    <string name="label_odometer">قراءة العداد</string>
+    <string name="label_station">المحطة / المكان</string>
+    <string name="label_notes">ملاحظات</string>
+    <string name="label_full_tank">تعبئة كاملة للخزان</string>
+    <string name="label_category">الفئة</string>
+    <string name="label_title">العنوان</string>
+    <string name="label_date">التاريخ</string>
+    <string name="label_provider">شركة التأمين</string>
+    <string name="label_policy_number">رقم العقد</string>
+    <string name="label_expiry_date">تاريخ الانتهاء</string>
+    <string name="label_interval_km">الفترة (كم)</string>
+    <string name="label_interval_days">الفترة (أيام)</string>
+    <string name="label_scooter_name">اسم السكوتر</string>
+    <string name="label_scooter_model">العلامة والطراز</string>
+    <string name="label_scooter_year">السنة</string>
+    <string name="label_plate">رقم اللوحة</string>
+    <string name="label_currency">رمز العملة</string>
+    <string name="label_distance_unit">وحدة المسافة</string>
+    <string name="label_volume_unit">وحدة الوقود</string>
+    <string name="label_tank_capacity">سعة الخزان</string>
+
+    <!-- الحالات الفارغة -->
+    <string name="empty_fuel_title">لا توجد تعبئات وقود بعد</string>
+    <string name="empty_fuel_body">سجّل تعبئات الوقود لحساب الاستهلاك الفعلي والتكلفة لكل كيلومتر.</string>
+    <string name="empty_expenses_title">لا توجد مصاريف مسجلة</string>
+    <string name="empty_expenses_body">نظّم مصاريف التجهيزات ومواقف الركن والإطارات والإصلاحات والرسوم.</string>
+    <string name="empty_care_title">كل شيء محدّث!</string>
+    <string name="empty_care_body">أضف فترات تغيير الزيت وفحص الفرامل وعقود التأمين لتبقى مطمئنًا.</string>
+
+    <!-- الحالات -->
+    <string name="status_overdue">متأخر</string>
+    <string name="status_due_soon">قريب الاستحقاق</string>
+    <string name="status_active">ساري المفعول</string>
+    <string name="status_ok">منتظم</string>
 </resources>

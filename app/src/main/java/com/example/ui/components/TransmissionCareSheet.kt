@@ -79,15 +79,14 @@ fun TransmissionCareSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val context = LocalContext.current
     val cf = LocalCareFormsStrings.current
+    val lang = com.example.ui.i18n.LocalAppStrings.current.language
     val isMad = profile.currencyCode.equals("MAD", ignoreCase = true)
     var showContactSheet by remember { mutableStateOf(false) }
 
-    val steps = listOf(
-        "Place the scooter on its main stand on level ground. After stopping the engine, wait 2–3 minutes so the oil settles.",
-        "Put a drain pan beneath the rear gearbox, remove the check/filler bolt first, then remove the lower drain bolt.",
-        "Let the old gear oil drain completely. Reinstall and securely tighten the drain bolt.",
-        "Squeeze in about ${recommendation.changeVolumeMl} ml of ${recommendation.productName} through the check-bolt hole until the oil reaches the lower edge of the hole.",
-        "Reinstall and tighten the check bolt securely, wipe off any residue with a clean rag, and inspect for leaks."
+    val steps = com.example.ui.i18n.CareDetailStrings.transmissionSteps(
+        lang = lang,
+        changeVolumeMl = recommendation.changeVolumeMl,
+        productName = recommendation.productName
     )
 
     ModalBottomSheet(
@@ -123,7 +122,7 @@ fun TransmissionCareSheet(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${spec.fullName} (${profile.year}) • Gearbox / Final Drive",
+                        text = "${spec.fullName} (${profile.year}) • ${com.example.ui.i18n.CareDetailStrings.gearboxLabel(lang)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -231,11 +230,14 @@ fun TransmissionCareSheet(
                             val tubesNeeded = ((recommendation.changeVolumeMl + recommendation.bottleVolumeMl - 1) / recommendation.bottleVolumeMl).coerceAtLeast(1)
                             val totalBoughtMl = tubesNeeded * recommendation.bottleVolumeMl
                             val leftoverMl = totalBoughtMl - recommendation.changeVolumeMl
-                            val warningText = if (tubesNeeded == 1) {
-                                "Do not squeeze the entire ${recommendation.bottleVolumeMl} ml tube in. Fill only ${recommendation.changeVolumeMl} ml to the lower edge of the check-bolt hole (~$leftoverMl ml stays left over)."
-                            } else {
-                                "Requires $tubesNeeded× ${recommendation.bottleVolumeMl} ml tubes ($totalBoughtMl ml total). Fill only ${recommendation.changeVolumeMl} ml to the lower edge of the check-bolt hole (~$leftoverMl ml stays left over)."
-                            }
+                            val warningText = com.example.ui.i18n.CareDetailStrings.transmissionTubeWarning(
+                                lang = lang,
+                                tubesNeeded = tubesNeeded,
+                                bottleVolumeMl = recommendation.bottleVolumeMl,
+                                changeVolumeMl = recommendation.changeVolumeMl,
+                                totalBoughtMl = totalBoughtMl,
+                                leftoverMl = leftoverMl
+                            )
                             Text(
                                 text = warningText,
                                 style = MaterialTheme.typography.bodySmall,
@@ -382,13 +384,13 @@ fun TransmissionCareSheet(
                         style = MaterialTheme.typography.titleSmall
                     )
                     ScheduleComparisonRow(
-                        source = "Driver's Manual (p.33)",
-                        detail = "First 300 km, then every 5,000 km • SAE 90"
+                        source = com.example.ui.i18n.CareDetailStrings.driversManualTitle(lang),
+                        detail = com.example.ui.i18n.CareDetailStrings.driversManualSpec(lang)
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     ScheduleComparisonRow(
-                        source = "Maroc Passport (Warranty)",
-                        detail = "300 km, 1,000 km, then every 2,000 km • 80W-90"
+                        source = com.example.ui.i18n.CareDetailStrings.marocPassportTitle(lang),
+                        detail = com.example.ui.i18n.CareDetailStrings.marocPassportSpec(lang)
                     )
                 }
             }

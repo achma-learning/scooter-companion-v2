@@ -165,7 +165,7 @@ private val EnglishStrings = AppStrings(
     overdueShort = "Overdue",
     fuelTitle = "Fuel Log",
     fuelSubtitle = "Fill-ups, efficiency & live country price",
-    avgBurn = "Avg Burn",
+    avgBurn = "Avg Consumption",
     totalFuel = "Total Fuel",
     expensesTitle = "Expenses",
     expensesSubtitle = "Repairs, gear, parts, tires & rider suggestions",
@@ -181,7 +181,7 @@ private val EnglishStrings = AppStrings(
     doneBtn = "Done",
     renewPlus1Y = "Renew +1Y",
     viewGuideBtn = "View Guide",
-    attestationTitle = "Keep Attestation On Your Scooter",
+    attestationTitle = "Keep Insurance Certificate With You",
     attestationLawSub = "Mandatory under Law n° 17-99 (Morocco)",
     policyGuideBtn = "Policy Guide",
     calculatorBtn = "Calculator",
@@ -194,7 +194,7 @@ private val EnglishStrings = AppStrings(
     themeDark = "Dark",
     brandModelYear = "Brand, Model & Year",
     personalizeMaintenance = "Personalize Maintenance",
-    purchaseDateLabel = "Purchase / Mise en circulation",
+    purchaseDateLabel = "Purchase / First registration",
     currentOdometer = "Current Odometer",
     regionAndCurrency = "Region & Currency",
     currentCountry = "Current Country",
@@ -244,13 +244,13 @@ private val FrenchStrings = AppStrings(
     daysLeftFmt = { d -> if (d == 1) "1 jour restant" else "$d jours restants" },
     expiresToday = "Expire aujourd'hui !",
     expiredDaysAgoFmt = { d -> "Expirée depuis ${d} j" },
-    renewSoonWarning = "Moins de 30 jours — payez avant l'échéance !",
+    renewSoonWarning = "Moins de 30 jours — renouvelez avant l'échéance !",
     expiresOnPrefix = "Échéance",
     overdueShort = "En retard",
     fuelTitle = "Carburant",
     fuelSubtitle = "Pleins, consommation et prix par pays",
     avgBurn = "Conso. moy.",
-    totalFuel = "Total plein",
+    totalFuel = "Total carburant",
     expensesTitle = "Dépenses",
     expensesSubtitle = "Réparations, équipements, pièces et conseils",
     expensesTabLogs = "Mes dépenses",
@@ -284,7 +284,7 @@ private val FrenchStrings = AppStrings(
     currentCountry = "Pays actuel",
     defaultCurrency = "Devise par défaut",
     localGarageSummary = "Résumé local du garage",
-    shareBackupSummary = "Partager la sauvegarde hors ligne",
+    shareBackupSummary = "Partager le résumé hors ligne",
     localFirstPrivacy = "Confidentialité locale",
     changeBtn = "Changer",
     usedLabel = "Occasion"
@@ -322,13 +322,27 @@ private val ArabicStrings = AppStrings(
     recentActivity = "النشاط الأخير",
     noEntriesYet = "لا توجد سجلات بعد. اضغط على وقود أو مصروف أعلاه للبدء.",
     insuranceStatusTitle = "التأمين",
-    noInsuranceTitle = "لا توجد بوليصة تأمين بعد",
+    noInsuranceTitle = "لا يوجد عقد تأمين بعد",
     noInsuranceSub = "تابع الأيام المتبقية وحافظ على تخفيض الوفاء",
     addPolicyBtn = "إضافة",
-    daysLeftFmt = { d -> if (d == 1) "يوم واحد متبقٍ" else "متبقٍ $d يوم" },
+    daysLeftFmt = { d ->
+        when {
+            d == 1 -> "يوم واحد متبقٍ"
+            d == 2 -> "يومان متبقيان"
+            d in 3..10 -> "متبقٍ $d أيام"
+            else -> "متبقٍ $d يومًا"
+        }
+    },
     expiresToday = "ينتهي اليوم!",
-    expiredDaysAgoFmt = { d -> "منتهٍ منذ $d يوم" },
-    renewSoonWarning = "أقل من 30 يوماً — جدّد قبل الانتهاء!",
+    expiredDaysAgoFmt = { d ->
+        when {
+            d == 1 -> "منتهٍ منذ يوم واحد"
+            d == 2 -> "منتهٍ منذ يومين"
+            d in 3..10 -> "منتهٍ منذ $d أيام"
+            else -> "منتهٍ منذ $d يومًا"
+        }
+    },
+    renewSoonWarning = "أقل من 30 يومًا — جدّد قبل الانتهاء!",
     expiresOnPrefix = "ينتهي في",
     overdueShort = "متأخر",
     fuelTitle = "سجل الوقود",
@@ -353,7 +367,7 @@ private val ArabicStrings = AppStrings(
     attestationLawSub = "إلزامية بموجب القانون 17-99 (المغرب)",
     policyGuideBtn = "دليل التأمين",
     calculatorBtn = "الحاسبة",
-    settingsTitle = "الإعدادات والنسخ",
+    settingsTitle = "الإعدادات والنسخ الاحتياطي",
     languageSectionTitle = "اللغة",
     languageSubtitle = "اختر English أو Français أو العربية",
     appearanceTitle = "المظهر",
@@ -362,13 +376,13 @@ private val ArabicStrings = AppStrings(
     themeDark = "داكن",
     brandModelYear = "العلامة والموديل والسنة",
     personalizeMaintenance = "تخصيص الصيانة",
-    purchaseDateLabel = "تاريخ الشراء / الاستعمال",
+    purchaseDateLabel = "تاريخ الشراء / أول استعمال",
     currentOdometer = "العداد الحالي",
     regionAndCurrency = "البلد والعملة",
     currentCountry = "البلد الحالي",
     defaultCurrency = "العملة الافتراضية",
     localGarageSummary = "ملخص المرآب المحلي",
-    shareBackupSummary = "مشاركة نسخة احتياطية نصية",
+    shareBackupSummary = "مشاركة ملخص البيانات النصي",
     localFirstPrivacy = "خصوصية محلية",
     changeBtn = "تغيير",
     usedLabel = "مستعمل"

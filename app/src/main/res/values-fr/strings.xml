@@ -5,4 +5,84 @@
     <string name="nav_expenses">Dépenses</string>
     <string name="nav_care">Entretien</string>
     <string name="nav_settings">Paramètres</string>
+    <string name="offline_badge">100 % hors ligne</string>
+    <string name="privacy_note">Toutes vos données restent en privé sur cet appareil, sans synchronisation cloud.</string>
+
+    <!-- Tableau de bord -->
+    <string name="dashboard_odometer_label">Compteur</string>
+    <string name="dashboard_monthly_spend">Ce mois-ci</string>
+    <string name="dashboard_avg_consumption">Conso. moyenne</string>
+    <string name="dashboard_total_spent">Total suivi</string>
+    <string name="dashboard_fuel_spent">Carburant</string>
+    <string name="dashboard_other_spent">Autres dépenses</string>
+    <string name="dashboard_upcoming_reminders">Rappels à venir</string>
+    <string name="dashboard_recent_activity">Activité récente</string>
+    <string name="dashboard_no_reminders">Aucun rappel à venir. Ajoutez votre assurance ou votre vidange.</string>
+    <string name="dashboard_no_activity">Aucune entrée pour le moment. Appuyez sur + pour enregistrer un plein ou une dépense.</string>
+    <string name="dashboard_update_odo">Mettre à jour</string>
+
+    <!-- Actions rapides -->
+    <string name="action_log_fuel">Ajouter un plein</string>
+    <string name="action_add_expense">Ajouter une dépense</string>
+    <string name="action_add_service">Ajouter un entretien</string>
+    <string name="action_add_insurance">Ajouter une assurance</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_mark_done">Marquer fait</string>
+    <string name="action_renew">Renouveler</string>
+    <string name="action_export_csv">Exporter le résumé</string>
+
+    <!-- Descriptions d'accessibilité -->
+    <string name="cd_scooter_hero">Scooter urbain moderne garé au crépuscule</string>
+    <string name="cd_empty_garage">Illustration d\'un casque, d\'une clé et d\'un bidon de carburant</string>
+    <string name="cd_add_entry">Ajouter une nouvelle entrée</string>
+    <string name="cd_edit_scooter">Modifier le profil du scooter</string>
+    <string name="cd_delete_entry">Supprimer l\'entrée</string>
+    <string name="cd_close">Fermer</string>
+    <string name="cd_fuel_icon">Entrée de carburant</string>
+    <string name="cd_expense_icon">Entrée de dépense</string>
+    <string name="cd_maintenance_icon">Rappel d\'entretien</string>
+    <string name="cd_insurance_icon">Contrat d\'assurance</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_settings">Ouvrir les paramètres</string>
+
+    <!-- Formulaires -->
+    <string name="label_amount">Montant total</string>
+    <string name="label_liters">Volume</string>
+    <string name="label_odometer">Kilométrage</string>
+    <string name="label_station">Station / Lieu</string>
+    <string name="label_notes">Notes</string>
+    <string name="label_full_tank">Plein complet</string>
+    <string name="label_category">Catégorie</string>
+    <string name="label_title">Titre</string>
+    <string name="label_date">Date</string>
+    <string name="label_provider">Assureur</string>
+    <string name="label_policy_number">Numéro de police</string>
+    <string name="label_expiry_date">Date d\'expiration</string>
+    <string name="label_interval_km">Intervalle (km)</string>
+    <string name="label_interval_days">Intervalle (jours)</string>
+    <string name="label_scooter_name">Nom du scooter</string>
+    <string name="label_scooter_model">Marque et modèle</string>
+    <string name="label_scooter_year">Année</string>
+    <string name="label_plate">Immatriculation</string>
+    <string name="label_currency">Symbole monétaire</string>
+    <string name="label_distance_unit">Unité de distance</string>
+    <string name="label_volume_unit">Unité de carburant</string>
+    <string name="label_tank_capacity">Capacité du réservoir</string>
+
+    <!-- États vides -->
+    <string name="empty_fuel_title">Aucun plein enregistré</string>
+    <string name="empty_fuel_body">Enregistrez vos pleins pour calculer votre consommation réelle et le coût par kilomètre.</string>
+    <string name="empty_expenses_title">Aucune dépense enregistrée</string>
+    <string name="empty_expenses_body">Gardez vos frais organisés : équipement, parking, pneus, réparations et taxes.</string>
+    <string name="empty_care_title">Tout est à jour !</string>
+    <string name="empty_care_body">Ajoutez vos vidanges, contrôles de freins ou contrats d\'assurance pour anticiper.</string>
+
+    <!-- Statuts -->
+    <string name="status_overdue">En retard</string>
+    <string name="status_due_soon">Bientôt dû</string>
+    <string name="status_active">Actif</string>
+    <string name="status_ok">À jour</string>
 </resources>

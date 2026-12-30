@@ -268,12 +268,13 @@ fun FuelLogSheet(
                     },
                     label = { Text(cf.pricePerVolFmt(profile.volumeUnit, profile.currencySymbol)) },
                     supportingText = {
+                        val lang = com.example.ui.i18n.LocalAppStrings.current.language
                         val hint = when {
-                            existing != null -> "Editing saved station price"
-                            matchesLast -> "Pre-filled from your last station fill-up • editable"
-                            matchesRef -> "Using ${profile.countryName} ref (dailyfuels.com) • editable"
-                            parsedPrice != null -> "Custom station price"
-                            else -> "Enter your station's price per ${profile.volumeUnit}"
+                            existing != null -> com.example.ui.i18n.CareDetailStrings.fuelEditingSaved(lang)
+                            matchesLast -> com.example.ui.i18n.CareDetailStrings.fuelPrefilledLast(lang)
+                            matchesRef -> com.example.ui.i18n.CareDetailStrings.fuelUsingCountryRef(lang, profile.countryName)
+                            parsedPrice != null -> com.example.ui.i18n.CareDetailStrings.fuelCustomPrice(lang)
+                            else -> com.example.ui.i18n.CareDetailStrings.fuelEnterPricePerUnit(lang, profile.volumeUnit)
                         }
                         Text(hint)
                     },
@@ -285,6 +286,7 @@ fun FuelLogSheet(
                 )
 
                 if (lastPricePerUnit != null || liveRefPrice != null) {
+                    val lang = com.example.ui.i18n.LocalAppStrings.current.language
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -294,7 +296,12 @@ fun FuelLogSheet(
                                 selected = matchesLast,
                                 onClick = { applyUnitPrice(lastPricePerUnit) },
                                 label = {
-                                    Text("Last: ${Formatters.fuelUnitPrice(lastPricePerUnit, profile.currencySymbol)}")
+                                    Text(
+                                        com.example.ui.i18n.CareDetailStrings.fuelLastChip(
+                                            lang,
+                                            Formatters.fuelUnitPrice(lastPricePerUnit, profile.currencySymbol)
+                                        )
+                                    )
                                 },
                                 modifier = Modifier.testTag("fuel_use_last_price_chip")
                             )
@@ -304,7 +311,13 @@ fun FuelLogSheet(
                                 selected = matchesRef,
                                 onClick = { applyUnitPrice(liveRefPrice) },
                                 label = {
-                                    Text("${profile.countryCode} ref: ${Formatters.fuelUnitPrice(liveRefPrice, profile.currencySymbol)}")
+                                    Text(
+                                        com.example.ui.i18n.CareDetailStrings.fuelRefChip(
+                                            lang,
+                                            profile.countryCode,
+                                            Formatters.fuelUnitPrice(liveRefPrice, profile.currencySymbol)
+                                        )
+                                    )
                                 },
                                 modifier = Modifier.testTag("fuel_use_ref_price_chip")
                             )

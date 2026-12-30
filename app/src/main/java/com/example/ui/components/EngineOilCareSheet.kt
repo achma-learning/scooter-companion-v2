@@ -80,15 +80,14 @@ fun EngineOilCareSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val context = LocalContext.current
     val cf = LocalCareFormsStrings.current
+    val lang = com.example.ui.i18n.LocalAppStrings.current.language
     val isMad = profile.currencyCode.equals("MAD", ignoreCase = true)
     var showContactSheet by remember { mutableStateOf(false) }
 
-    val steps = listOf(
-        "Place the scooter on its main stand on level ground with the engine off and slightly warm (avoid hot exhaust burns).",
-        "Remove the oil dipstick and place a drain pan under the engine.",
-        "Remove the drain bolt and drain the old oil completely. Clean the oil strainer screen and reinstall it.",
-        "Reinstall and tighten the drain bolt, then refill about ${recommendation.changeVolumeMl} ml of ${recommendation.productName}.",
-        "Firmly reinstall the dipstick, start & warm up briefly, stop for 20–30 seconds, then re-check the level by inserting the dipstick WITHOUT screwing it in."
+    val steps = com.example.ui.i18n.CareDetailStrings.engineOilSteps(
+        lang = lang,
+        changeVolumeMl = recommendation.changeVolumeMl,
+        productName = recommendation.productName
     )
 
     ModalBottomSheet(
@@ -124,7 +123,7 @@ fun EngineOilCareSheet(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${spec.fullName} (${profile.year}) • 4-Stroke Engine",
+                        text = "${spec.fullName} (${profile.year}) • ${com.example.ui.i18n.CareDetailStrings.fourStrokeLabel(lang)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -233,11 +232,14 @@ fun EngineOilCareSheet(
                             val bottlesNeeded = ((recommendation.changeVolumeMl + recommendation.bottleVolumeMl - 1) / recommendation.bottleVolumeMl).coerceAtLeast(1)
                             val totalBoughtMl = bottlesNeeded * recommendation.bottleVolumeMl
                             val leftoverMl = totalBoughtMl - recommendation.changeVolumeMl
-                            val warningText = if (bottlesNeeded == 1) {
-                                "Do not pour the full 1 L bottle in — refill only ${recommendation.changeVolumeMl} ml (~$leftoverMl ml left over). ${recommendation.breakInNote}"
-                            } else {
-                                "Requires $bottlesNeeded× 1 L bottles ($totalBoughtMl ml total) — refill only ${recommendation.changeVolumeMl} ml (~$leftoverMl ml left over for top-ups). ${recommendation.breakInNote}"
-                            }
+                            val warningText = com.example.ui.i18n.CareDetailStrings.engineOilBottleWarning(
+                                lang = lang,
+                                bottlesNeeded = bottlesNeeded,
+                                totalBoughtMl = totalBoughtMl,
+                                changeVolumeMl = recommendation.changeVolumeMl,
+                                leftoverMl = leftoverMl,
+                                breakInNote = recommendation.breakInNote
+                            )
                             Text(
                                 text = warningText,
                                 style = MaterialTheme.typography.bodySmall,
@@ -412,7 +414,7 @@ fun EngineOilCareSheet(
                             modifier = Modifier.weight(0.45f)
                         )
                         Text(
-                            text = "Every 2,000 km • 10W-40 JASO MB • Check level every 1,000 km",
+                            text = com.example.ui.i18n.CareDetailStrings.engineOilRegularInterval(lang),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(0.55f)
