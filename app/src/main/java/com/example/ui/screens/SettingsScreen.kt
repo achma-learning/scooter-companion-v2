@@ -1,6 +1,10 @@
 package com.example.ui.screens
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +26,10 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CurrencyExchange
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Share
@@ -35,10 +42,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -79,17 +89,92 @@ fun SettingsScreen(
     currentLanguage: AppLanguage,
     onChangeLanguage: (AppLanguage) -> Unit,
     onBuildExportText: () -> String,
+    onBuildJsonBackup: (suspend () -> String)? = null,
+    onRestoreJsonBackup: (suspend (String) -> Result<com.example.data.backup.BackupSnapshot>)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val s = LocalAppStrings.current
     val xs = LocalExtraStrings.current
+    val lang = s.language
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val profile = uiState.profile
     val country = remember(profile.countryCode) { CountryCatalog.countryByCode(profile.countryCode) }
     val currency = remember(profile.currencyCode) { CountryCatalog.currencyByCode(profile.currencyCode) }
     val themeOptions = listOf("system" to s.themeSystem, "light" to s.themeLight, "dark" to s.themeDark)
     var showDrivingLicenceGuide by remember { mutableStateOf(false) }
     var showInsuranceGuide by remember { mutableStateOf(false) }
+    var remindersEnabled by remember {
+        mutableStateOf(com.example.data.reminders.ReminderScheduler.isEnabled(context))
+    }
+    var backupFeedback by remember { mutableStateOf<String?>(null) }
+
+    val notificationPermissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        contract = androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            remindersEnabled = true
+            com.example.data.reminders.ReminderScheduler.setEnabled(context, true)
+        }
+    }
+
+    val createBackupLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        contract = androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null && onBuildJsonBackup != null) {
+            scope.launch {
+                val result = runCatching {
+                    val json = onBuildJsonBackup()
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(json.toByteArray(Charsets.UTF_8))
+                    } ?: error("Cannot write to file")
+                }
+                backupFeedback = if (result.isSuccess) {
+                    when (lang) {
+                        AppLanguage.EN -> "JSON backup saved successfully."
+                        AppLanguage.FR -> "Sauvegarde JSON enregistrée avec succès."
+                        AppLanguage.AR -> "تم حفظ النسخة الاحتياطية (JSON) بنجاح."
+                    }
+                } else {
+                    when (lang) {
+                        AppLanguage.EN -> "Could not save backup file."
+                        AppLanguage.FR -> "Impossible d'enregistrer le fichier de sauvegarde."
+                        AppLanguage.AR -> "تعذر حفظ ملف النسخة الاحتياطية."
+                    }
+                }
+            }
+        }
+    }
+
+    val openBackupLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        contract = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null && onRestoreJsonBackup != null) {
+            scope.launch {
+                val result = runCatching {
+                    val raw = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                        ?: error("Cannot read file")
+                    onRestoreJsonBackup(raw).getOrThrow()
+                }
+                backupFeedback = if (result.isSuccess) {
+                    val snap = result.getOrNull()
+                    val count = (snap?.fuelLogs?.size ?: 0) + (snap?.expenses?.size ?: 0) +
+                        (snap?.maintenanceTasks?.size ?: 0) + (snap?.insurancePolicies?.size ?: 0)
+                    when (lang) {
+                        AppLanguage.EN -> "Backup restored ($count records)."
+                        AppLanguage.FR -> "Sauvegarde restaurée ($count entrées)."
+                        AppLanguage.AR -> "تمت استعادة النسخة الاحتياطية ($count سجل)."
+                    }
+                } else {
+                    when (lang) {
+                        AppLanguage.EN -> "Invalid backup file. Please select a Scooter Companion JSON backup."
+                        AppLanguage.FR -> "Fichier invalide. Sélectionnez une sauvegarde JSON Scooter Companion."
+                        AppLanguage.AR -> "ملف غير صالح. يرجى اختيار ملف نسخ احتياطي JSON من التطبيق."
+                    }
+                }
+            }
+        }
+    }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -524,6 +609,70 @@ fun SettingsScreen(
                         )
                     }
                     Spacer(Modifier.height(4.dp))
+                    if (onBuildJsonBackup != null && onRestoreJsonBackup != null) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            FilledTonalButton(
+                                onClick = {
+                                    backupFeedback = null
+                                    createBackupLauncher.launch("scooter-companion-backup.json")
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("export_json_backup_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.FileDownload,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.size(6.dp))
+                                Text(
+                                    when (lang) {
+                                        AppLanguage.EN -> "Export JSON"
+                                        AppLanguage.FR -> "Exporter JSON"
+                                        AppLanguage.AR -> "تصدير JSON"
+                                    }
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    backupFeedback = null
+                                    openBackupLauncher.launch(arrayOf("application/json", "*/*"))
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("restore_json_backup_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.FileUpload,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.size(6.dp))
+                                Text(
+                                    when (lang) {
+                                        AppLanguage.EN -> "Restore JSON"
+                                        AppLanguage.FR -> "Restaurer JSON"
+                                        AppLanguage.AR -> "استعادة JSON"
+                                    }
+                                )
+                            }
+                        }
+                        backupFeedback?.let { msg ->
+                            Text(
+                                text = msg,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                     Button(
                         onClick = {
                             val summary = onBuildExportText()
@@ -548,6 +697,58 @@ fun SettingsScreen(
                         Spacer(Modifier.size(8.dp))
                         Text(s.shareBackupSummary)
                     }
+                }
+            }
+        }
+
+        // Daily Background Reminder Notifications
+        item {
+            ScooterCard(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.NotificationsActive,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = when (lang) {
+                                AppLanguage.EN -> "Daily Care Reminders"
+                                AppLanguage.FR -> "Rappels quotidiens"
+                                AppLanguage.AR -> "تذكيرات الصيانة اليومية"
+                            },
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = when (lang) {
+                                AppLanguage.EN -> "Notify at 9:00 AM when service is overdue or insurance is expiring"
+                                AppLanguage.FR -> "Notification à 9h00 si un entretien est en retard ou l'assurance expire"
+                                AppLanguage.AR -> "إشعار يومي الساعة 9 صباحًا عند تأخر الصيانة أو قرب انتهاء التأمين"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = remindersEnabled,
+                        onCheckedChange = { enable ->
+                            if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                            ) {
+                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                remindersEnabled = enable
+                                com.example.data.reminders.ReminderScheduler.setEnabled(context, enable)
+                            }
+                        },
+                        modifier = Modifier.testTag("daily_reminders_switch")
+                    )
                 }
             }
         }

@@ -282,6 +282,11 @@ class ScooterViewModel(
         )
     }
 
+    suspend fun buildJsonBackup(): String = repository.exportJsonBackup()
+
+    suspend fun restoreJsonBackup(rawJson: String): Result<com.example.data.backup.BackupSnapshot> =
+        repository.restoreJsonBackup(rawJson)
+
     class Factory(private val repository: ScooterRepository) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {

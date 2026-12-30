@@ -132,6 +132,7 @@ class MainActivity : ComponentActivity() {
 
         val db = AppDatabase.getInstance(applicationContext)
         val repository = ScooterRepository(db)
+        com.example.data.reminders.ReminderScheduler.scheduleDaily(applicationContext)
 
         setContent {
             val viewModel: ScooterViewModel = viewModel(
@@ -521,7 +522,9 @@ private fun ScooterCompanionApp(
                             },
                             currentLanguage = currentLanguage,
                             onChangeLanguage = onChangeLanguage,
-                            onBuildExportText = { viewModel.buildExportSummary() }
+                            onBuildExportText = { viewModel.buildExportSummary() },
+                            onBuildJsonBackup = { viewModel.buildJsonBackup() },
+                            onRestoreJsonBackup = { viewModel.restoreJsonBackup(it) }
                         )
                     }
                 }

@@ -27,6 +27,9 @@ interface FuelLogDao {
     @Query("SELECT * FROM fuel_logs ORDER BY timestamp DESC, odometerKm DESC")
     fun observeAll(): Flow<List<FuelLog>>
 
+    @Query("SELECT * FROM fuel_logs ORDER BY timestamp DESC, odometerKm DESC")
+    suspend fun getAllOnce(): List<FuelLog>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(log: FuelLog): Long
 
@@ -35,12 +38,18 @@ interface FuelLogDao {
 
     @Query("DELETE FROM fuel_logs WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM fuel_logs")
+    suspend fun deleteAll()
 }
 
 @Dao
 interface ExpenseDao {
     @Query("SELECT * FROM expenses ORDER BY timestamp DESC")
     fun observeAll(): Flow<List<Expense>>
+
+    @Query("SELECT * FROM expenses ORDER BY timestamp DESC")
+    suspend fun getAllOnce(): List<Expense>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(expense: Expense): Long
@@ -50,6 +59,9 @@ interface ExpenseDao {
 
     @Query("DELETE FROM expenses WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM expenses")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -68,12 +80,18 @@ interface MaintenanceDao {
 
     @Query("DELETE FROM maintenance_tasks WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM maintenance_tasks")
+    suspend fun deleteAll()
 }
 
 @Dao
 interface InsuranceDao {
     @Query("SELECT * FROM insurance_policies ORDER BY expiryDate ASC")
     fun observeAll(): Flow<List<InsurancePolicy>>
+
+    @Query("SELECT * FROM insurance_policies ORDER BY expiryDate ASC")
+    suspend fun getAllOnce(): List<InsurancePolicy>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(policy: InsurancePolicy): Long
@@ -83,4 +101,7 @@ interface InsuranceDao {
 
     @Query("DELETE FROM insurance_policies WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM insurance_policies")
+    suspend fun deleteAll()
 }

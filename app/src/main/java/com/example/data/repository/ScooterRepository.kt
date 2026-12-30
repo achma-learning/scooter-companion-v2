@@ -1,5 +1,6 @@
 package com.example.data.repository
 
+import androidx.room.withTransaction
 import com.example.data.catalog.MaintenanceGuideItem
 import com.example.data.catalog.ScooterSpec
 import com.example.data.local.AppDatabase
@@ -360,5 +361,37 @@ class ScooterRepository(private val db: AppDatabase) {
             sb.appendLine("- ${p.provider} #${p.policyNumber}: expires ${dateFormat.format(Date(p.expiryDate))}, ${profile.currencySymbol} ${p.premiumAmount}")
         }
         return sb.toString()
+    }
+
+    /** Exports the entire local database into a portable, versioned JSON backup string. */
+    suspend fun exportJsonBackup(): String {
+        val snapshot = com.example.data.backup.BackupSnapshot(
+            profile = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile(),
+            fuelLogs = db.fuelLogDao().getAllOnce(),
+            expenses = db.expenseDao().getAllOnce(),
+            maintenanceTasks = db.maintenanceDao().getAllOnce(),
+            insurancePolicies = db.insuranceDao().getAllOnce()
+        )
+        return com.example.data.backup.BackupCodec.encode(snapshot)
+    }
+
+    /**
+     * Atomically restores all tables from a JSON backup string inside a Room transaction.
+     * Returns the decoded [com.example.data.backup.BackupSnapshot] on success, or an error Result.
+     */
+    suspend fun restoreJsonBackup(rawJson: String): Result<com.example.data.backup.BackupSnapshot> = runCatching {
+        val snapshot = com.example.data.backup.BackupCodec.decode(rawJson)
+        db.withTransaction {
+            db.scooterProfileDao().upsertProfile(snapshot.profile.copy(id = 1))
+            db.fuelLogDao().deleteAll()
+            snapshot.fuelLogs.forEach { db.fuelLogDao().insert(it.copy(id = 0)) }
+            db.expenseDao().deleteAll()
+            snapshot.expenses.forEach { db.expenseDao().insert(it.copy(id = 0)) }
+            db.maintenanceDao().deleteAll()
+            snapshot.maintenanceTasks.forEach { db.maintenanceDao().insert(it.copy(id = 0)) }
+            db.insuranceDao().deleteAll()
+            snapshot.insurancePolicies.forEach { db.insuranceDao().insert(it.copy(id = 0)) }
+        }
+        snapshot
     }
 }
