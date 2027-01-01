@@ -30,17 +30,11 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - name: Set up Android SDK (API 37)
+      - name: Set up Android SDK (API 37.0)
         run: |
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
-            || "$SDKMANAGER" --channel=3 "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
-            || {
-              echo "Listing available android-37 / android-36 packages:"
-              "$SDKMANAGER" --list --channel=3 | grep -E "platforms;android-3[67]|build-tools;3[67]" || true
-              exit 1
-            }
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "build-tools;36.0.0"
 
       - name: Ensure Gradle wrapper is executable
         run: chmod +x ./gradlew
