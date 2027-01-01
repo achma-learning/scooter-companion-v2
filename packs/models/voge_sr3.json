@@ -1,0 +1,54 @@
+{
+  "modelId": "voge_sr3",
+  "brand": "VOGE",
+  "model": "SR3",
+  "indicativeNewPriceMad": 45000,
+  "priceSource": "VOGE Maroc (vogemorocco.com)",
+  "manualReference": "VOGE SR3 Official Technical Specs & VOGEGlobal Portal (vogemorocco.com / vogemanuals.com)",
+  "specs": {
+    "engineCc": 244,
+    "engineType": "Single-cylinder 4-stroke, liquid-cooled DOHC 4-valve EFI",
+    "power": "25.9 CH (19.0 kW) @ 8,250 rpm",
+    "torque": "23.0 Nm @ 6,500 rpm",
+    "fuelTankLiters": 14.0,
+    "consumption": "~3.1 L / 100 km",
+    "engineOilSpec": "SAE 10W-40 API SL+ / JASO MB (IPONE R4000 RS 10W-40)",
+    "gearOilSpec": "SAE 80W-90 GL-4+ (IPONE Trans 4 80W-90)",
+    "frontTire": "120/70-14 Tubeless (Michelin City Grip 2 recommended)",
+    "rearTire": "140/60-13 Tubeless (Michelin City Grip 2 recommended)",
+    "brakes": "Front 260 mm disc + Rear 240 mm disc, Dual-Channel ABS + TCS, DOT 4",
+    "seatHeightMm": 770,
+    "weightKg": 165,
+    "equipment": "Keyless smart key, built-in HD Dash-Cam, color TFT screen, Full LED, ABS + TCS"
+  },
+  "maintenanceSchedule": [
+    {
+      "title": "Première vidange rodage",
+      "intervalKm": 1000,
+      "intervalDays": 180,
+      "action": "Replace",
+      "details": "Vidange huile moteur SAE 10W-40 + contrôle filtre/crépine et serrage boulonnerie."
+    },
+    {
+      "title": "Vidange huile moteur",
+      "intervalKm": 5000,
+      "intervalDays": 365,
+      "action": "Replace",
+      "details": "IPONE R4000 RS 10W-40 + contrôle niveaux liquide de refroidissement & freins."
+    },
+    {
+      "title": "Filtre à air, bougie & huile transmission",
+      "intervalKm": 10000,
+      "intervalDays": 730,
+      "action": "Replace",
+      "details": "Remplacer filtre à air, bougie, huile de pont 80W-90 GL-4 et liquide de refroidissement / DOT 4 (2 ans)."
+    },
+    {
+      "title": "Courroie CVT & galets",
+      "intervalKm": 20000,
+      "intervalDays": 1460,
+      "action": "Replace",
+      "details": "Remplacer courroie variateur et contrôler galets / embrayage."
+    }
+  ]
+}

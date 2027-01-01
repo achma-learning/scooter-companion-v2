@@ -175,7 +175,8 @@ fun BrandLogoMark(
 }
 
 /**
- * Compact brand pill shown in the Home top header when a scooter model is selected.
+ * Compact logo-only brand badge shown in the Home top header when a scooter model is selected.
+ * Displays only the manufacturer emblem (no brand text) across all brands to keep the header clean.
  */
 @Composable
 fun BrandHeaderPill(
@@ -185,23 +186,14 @@ fun BrandHeaderPill(
 ) {
     val palette = brandPalette(brand)
     val content: @Composable () -> Unit = {
-        Row(
-            modifier = Modifier.padding(start = 4.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        Box(
+            modifier = Modifier.padding(3.dp),
+            contentAlignment = Alignment.Center
         ) {
             BrandLogoMark(
                 brand = brand,
-                size = 24.dp,
+                size = 28.dp,
                 circular = true
-            )
-            Text(
-                text = brand.displayName.uppercase(),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -210,8 +202,8 @@ fun BrandHeaderPill(
         Surface(
             onClick = onClick,
             shape = CircleShape,
-            color = palette.primary.copy(alpha = 0.10f),
-            border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.45f)),
+            color = palette.primary.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.50f)),
             modifier = modifier.testTag("home_header_brand_pill")
         ) {
             content()
@@ -219,8 +211,8 @@ fun BrandHeaderPill(
     } else {
         Surface(
             shape = CircleShape,
-            color = palette.primary.copy(alpha = 0.10f),
-            border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.45f)),
+            color = palette.primary.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.50f)),
             modifier = modifier.testTag("home_header_brand_pill")
         ) {
             content()

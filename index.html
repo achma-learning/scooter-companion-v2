@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scooter Companion Wiki — Blueprints, Manuels Constructeur &amp; Guides Maroc</title>
+  <meta name="description" content="Encyclopédie technique Wiki pour scooters au Maroc (50cc, électriques &lt; 4 kW, 125cc–750cc) : plans CAD blueprints, manuels constructeur PDF, fiches techniques, huiles IPONE, équipements GIVI/Nolan et points de vente Maroc." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1D2B'/%3E%3Ccircle cx='20' cy='44' r='8' fill='none' stroke='%2366C2C4' stroke-width='4'/%3E%3Ccircle cx='46' cy='44' r='8' fill='none' stroke='%2366C2C4' stroke-width='4'/%3E%3Cpath d='M20 44 L26 24 L38 24 M26 34 L46 34 L42 22 L48 18' fill='none' stroke='%23D99B38' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="wiki/style.css" />
+</head>
+<body>
+  <!-- Sticky Wiki Topbar -->
+  <header class="wiki-header">
+    <div class="header-left">
+      <button id="menuToggle" class="icon-btn mobile-only" aria-label="Menu" title="Menu">☰</button>
+      <a href="#home" class="wiki-brand">
+        <span class="wiki-emblem" aria-hidden="true">SC</span>
+        <div class="wiki-brand-text">
+          <span class="wiki-title">Scooter Companion <span class="wiki-badge">WIKI</span></span>
+          <span class="wiki-subtitle" data-i18n="subtitle">Blueprints CAD • Manuels PDF • Guides Maroc</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="header-search">
+      <input
+        id="globalSearch"
+        type="search"
+        autocomplete="off"
+        placeholder="Rechercher un scooter, manuel PDF, huile IPONE, ville..."
+        data-i18n-placeholder="searchPlaceholder"
+      />
+      <div id="searchDropdown" class="search-dropdown hidden"></div>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Mode sombre / Blueprint" aria-label="Toggle theme">🌙</button>
+      <a
+        href="https://github.com/achma-learning/scooter-companion-v2/releases/latest"
+        target="_blank"
+        rel="noopener"
+        class="apk-btn"
+        data-i18n="downloadApk"
+      >⬇ APK Android</a>
+      <a
+        href="https://github.com/achma-learning/scooter-companion-v2"
+        target="_blank"
+        rel="noopener"
+        class="gh-btn"
+        title="GitHub Repository"
+      >GitHub</a>
+    </div>
+  </header>
+
+  <div class="wiki-shell">
+    <!-- Left Wikipedia-style Navigation Sidebar -->
+    <aside id="wikiSidebar" class="wiki-sidebar">
+      <nav class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navPortal">PORTAIL WIKI</div>
+        <a href="#home" class="nav-link" data-route="home">🏠 <span data-i18n="navHome">Accueil &amp; Catalogue</span></a>
+        <a href="#blueprints" class="nav-link" data-route="blueprints">📐 <span data-i18n="navBlueprints">Galerie Blueprints CAD</span></a>
+        <a href="#manuals" class="nav-link" data-route="manuals">📘 <span data-i18n="navManuals">Manuels Constructeur (PDF)</span></a>
+        <a href="#guides" class="nav-link" data-route="guides">🇲🇦 <span data-i18n="navGuides">Guides Maroc ≤50cc &amp; &lt;4kW</span></a>
+        <a href="#gear" class="nav-link" data-route="gear">🪖 <span data-i18n="navGear">Équipement, GIVI &amp; IPONE</span></a>
+        <a href="#dealers" class="nav-link" data-route="dealers">📍 <span data-i18n="navDealers">Points de Vente Maroc</span></a>
+      </nav>
+
+      <nav class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navCategories">CATÉGORIES</div>
+        <button class="cat-link" data-cat="all">🔹 <span data-i18n="catAll">Tous les scooters</span> <span class="count-pill" id="cntAll">0</span></button>
+        <button class="cat-link" data-cat="50cc">🛵 <span data-i18n="cat50">50cc Thermique</span> <span class="count-pill" id="cnt50">0</span></button>
+        <button class="cat-link" data-cat="electric">⚡ <span data-i18n="catEv">Électrique ≤ 4 kW</span> <span class="count-pill" id="cntEv">0</span></button>
+        <button class="cat-link" data-cat="125cc">🏙️ <span data-i18n="cat125">125cc – 200cc</span> <span class="count-pill" id="cnt125">0</span></button>
+        <button class="cat-link" data-cat="maxi">🛣️ <span data-i18n="catMaxi">Maxi-Scooters 300+</span> <span class="count-pill" id="cntMaxi">0</span></button>
+      </nav>
+
+      <nav class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navBrands">MARQUES</div>
+        <div id="brandTree" class="brand-tree"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div data-i18n="openSourceNote">Projet communautaire open-source • Prêt pour GitHub Pages &amp; GitHub Desktop</div>
+        <div class="sidebar-meta" id="generatedStamp"></div>
+      </div>
+    </aside>
+
+    <!-- Main Wiki Content Area -->
+    <main id="wikiMain" class="wiki-main">
+      <div class="loading-box">Chargement de l'encyclopédie Scooter Companion…</div>
+    </main>
+  </div>
+
+  <!-- Fullscreen Blueprint / Hero Lightbox Modal -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="lightboxBackdrop"></div>
+    <div class="modal-panel lightbox-panel">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Blueprint</h3>
+        <div class="modal-header-actions">
+          <a id="lightboxDownload" href="#" download class="btn-secondary">⬇ Télécharger</a>
+          <button id="lightboxClose" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded PDF Manual Reader Modal -->
+  <div id="pdfModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="pdfBackdrop"></div>
+    <div class="modal-panel pdf-panel">
+      <div class="modal-header">
+        <h3 id="pdfTitle">Manuel Constructeur (PDF)</h3>
+        <div class="modal-header-actions">
+          <a id="pdfNewTab" href="#" target="_blank" rel="noopener" class="btn-secondary">↗ Nouvel onglet</a>
+          <a id="pdfDownload" href="#" download class="btn-primary">⬇ Télécharger PDF</a>
+          <button id="pdfClose" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="pdf-body">
+        <iframe id="pdfFrame" src="" title="PDF Owner Manual"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="wiki/app.js"></script>
+</body>
+</html>

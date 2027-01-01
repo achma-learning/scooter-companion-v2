@@ -1,0 +1,87 @@
+{
+  "modelId": "voge_sr16_200",
+  "brand": "VOGE",
+  "model": "SR16 200",
+  "indicativeNewPriceMad": 34000,
+  "priceSource": "VOGE Maroc (vogemorocco.com)",
+  "manualReference": "VOGE SR16 Manuel d'Utilisateur Officiel (DIP / Loncin 2025 — manuals/voge/voge_sr16_manuel_utilisateur_fr.pdf)",
+  "specs": {
+    "engineCc": 174,
+    "engineType": "Single-cylinder 4-stroke, liquid-cooled, Bosch EFI Euro 5+",
+    "power": "17.4 CH (13.0 kW) @ 8,500 rpm",
+    "torque": "16.0 Nm @ 6,500 rpm",
+    "fuelTankLiters": 7.8,
+    "coolantCapacityMl": 460,
+    "coolantSpec": "Ethylene glycol silicate-free -40°C (replace every 2 years)",
+    "engineOilSpec": "SAE 10W-40 API SL+ (IPONE R4000 RS / Scoot 10W-40)",
+    "engineOilFullMl": 900,
+    "engineOilChangeMl": 800,
+    "gearOilSpec": "SAE 80W-90 GL-4+ (IPONE Transcoot / Trans 4)",
+    "gearOilFullMl": 200,
+    "gearOilChangeMl": 120,
+    "sparkPlug": "B8RTC (gap 0.6–0.8 mm)",
+    "valveClearance": "Intake 0.06–0.08 mm | Exhaust 0.14–0.16 mm",
+    "idleRpm": "1700 ± 150 rpm",
+    "frontTire": "100/80-16 (2.25 bar / 225 kPa — Michelin City Grip 2 recommended)",
+    "rearTire": "120/80-14 (2.25 bar / 225 kPa — Michelin City Grip 2 recommended)",
+    "brakes": "Front 240 mm 2-piston disc + Rear 220 mm disc, Dual-Channel ABS + switchable TCS, DOT 4",
+    "battery": "12V 8Ah MF + USB 5V 2A",
+    "fuses": "Main 30A, Charge 25A, IGN 15A, EFI/Main Relay 15A, ABS1 15A, ABS2 10A, BCM 10A, Fuel Pump 10A",
+    "seatHeightMm": 800,
+    "weightKg": 137,
+    "dimensionsMm": "2119 x 730 x 1603 mm (wheelbase 1358 mm)",
+    "equipment": "Keyless smart key (1.2 m), Full LED, Turn-by-Turn Bluetooth LCD (VOGEGlobal), built-in HD Dash-Cam DVR (Wi-Fi mt_*), factory windscreen & handguards"
+  },
+  "breakInGuide": "First 500 km: stay below 50 km/h; 500–1,000 km: stay below 70 km/h. Vary RPM smoothly, let engine warm up before riding, bed-in tires for 200 km and brake pads for 500 km. First oil + strainer service at 1,000 km.",
+  "maintenanceSchedule": [
+    {
+      "title": "Première vidange rodage + crépine d'huile",
+      "intervalKm": 1000,
+      "intervalDays": 180,
+      "action": "Replace",
+      "details": "800 ml SAE 10W-40 API SL+ (IPONE R4000 RS 10W-40). Nettoyer crépine (couple 20–25 Nm, bouchon vidange 25–30 Nm)."
+    },
+    {
+      "title": "Vidange huile moteur & contrôle crépine",
+      "intervalKm": 5000,
+      "intervalDays": 365,
+      "action": "Replace",
+      "details": "800 ml SAE 10W-40 (900 ml carter sec). Remplacer rondelle d'étanchéité de vidange."
+    },
+    {
+      "title": "Filtre à carburant secondaire",
+      "intervalKm": 6000,
+      "intervalDays": 365,
+      "action": "Replace",
+      "details": "Préconisation officielle VOGE SR16 (p.64) pour protéger l'injecteur Bosch EFI."
+    },
+    {
+      "title": "Huile de transmission finale (pont)",
+      "intervalKm": 10000,
+      "intervalDays": 730,
+      "action": "Replace",
+      "details": "120 ml SAE 80W-90 GL-4+ (200 ml plein sec) — 1 tube IPONE Transcoot 125 ml."
+    },
+    {
+      "title": "Filtre à air, bougie B8RTC & jeu aux soupapes",
+      "intervalKm": 10000,
+      "intervalDays": 730,
+      "action": "Replace / Adjust",
+      "details": "Remplacer filtre à air (nettoyer tous les 2 000 km en milieu poussiéreux), bougie B8RTC (0,6–0,8 mm), soupapes Adm 0,06–0,08 / Éch 0,14–0,16 mm."
+    },
+    {
+      "title": "Liquide de refroidissement & liquide de frein DOT 4",
+      "intervalKm": 10000,
+      "intervalDays": 730,
+      "action": "Replace",
+      "details": "460 ml liquide refroidissement sans silicate (-40°C) + purge freins DOT 3/4 tous les 2 ans."
+    },
+    {
+      "title": "Courroie CVT & filtre variateur",
+      "intervalKm": 20000,
+      "intervalDays": 1460,
+      "action": "Replace",
+      "details": "Remplacer courroie CVT, filtre CVT et graisser roulements de direction."
+    }
+  ]
+}
