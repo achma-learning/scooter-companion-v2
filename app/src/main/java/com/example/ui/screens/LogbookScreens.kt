@@ -38,6 +38,7 @@ import com.example.ui.components.Formatters
 import com.example.ui.components.ScooterCard
 import com.example.ui.components.StatusPill
 import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.MaintenanceLocalizer
 import com.example.ui.i18n.garageStrings
 import com.example.ui.viewmodel.ReminderUrgency
 import com.example.ui.viewmodel.ScooterUiState
@@ -114,6 +115,7 @@ private fun ServiceRecordCard(
     onDelete: () -> Unit
 ) {
     val gs = garageStrings
+    val lang = LocalAppStrings.current.language
     ScooterCard(
         modifier = Modifier.fillMaxWidth().testTag("service_record_${record.id}"),
         onClick = onClick
@@ -121,7 +123,7 @@ private fun ServiceRecordCard(
         Column(modifier = Modifier.padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(record.displayTitle, style = MaterialTheme.typography.titleSmall)
+                    Text(MaintenanceLocalizer.localizeServiceRecordTitle(record, lang), style = MaterialTheme.typography.titleSmall)
                     Text(
                         "${Formatters.date(record.timestamp)} • ${Formatters.odometer(record.odometerKm, distanceUnit)}",
                         style = MaterialTheme.typography.bodySmall,
@@ -135,7 +137,8 @@ private fun ServiceRecordCard(
             }
             // Jobs are already in the title unless the visit has a name of its own.
             val details = listOfNotNull(
-                record.tasks.joinToString(" + ").takeIf { record.title.isNotBlank() && it.isNotBlank() },
+                record.tasks.joinToString(" + ") { MaintenanceLocalizer.localizeTaskTitle(it, lang) }
+                    .takeIf { record.title.isNotBlank() && it.isNotBlank() },
                 listOf(record.product, record.shop).filter { it.isNotBlank() }.joinToString(" • ").takeIf { it.isNotBlank() },
                 listOfNotNull(
                     record.partsCost?.let { "${gs.partsFmt(currencySymbol)}: ${Formatters.currency(it, "").trim()}" },

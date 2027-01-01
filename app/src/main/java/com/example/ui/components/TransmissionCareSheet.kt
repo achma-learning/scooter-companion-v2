@@ -271,6 +271,7 @@ fun TransmissionCareSheet(
                             Text("Culture Moto", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
 
+                        val p6 = com.example.ui.i18n.pass6Strings
                         OutlinedButton(
                             onClick = {
                                 val draft = Expense(
@@ -280,7 +281,10 @@ fun TransmissionCareSheet(
                                     category = ExpenseCategory.PARTS.name,
                                     amount = if (isMad) recommendation.approxPriceMad else 0.0,
                                     odometerKm = profile.odometerKm.takeIf { it > 0.0 },
-                                    notes = "SKU ${recommendation.sku} • ${recommendation.changeVolumeMl} ml gearbox change"
+                                    notes = p6.gearboxChangeNoteFmt(
+                                        recommendation.sku,
+                                        recommendation.changeVolumeMl
+                                    )
                                 )
                                 onDismiss()
                                 onLogOilExpense(draft)

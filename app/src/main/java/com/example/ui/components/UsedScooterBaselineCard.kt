@@ -37,7 +37,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.MaintenanceLocalizer
 import com.example.ui.i18n.garageStrings
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusWarningAmber
@@ -140,7 +142,9 @@ fun UsedScooterBaselineCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {
+                        val lang = LocalAppStrings.current.language
                         items.forEachIndexed { idx, item ->
+                            val (locTitle, locReason) = MaintenanceLocalizer.localizeUsedBaseline(item, lang)
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -156,7 +160,7 @@ fun UsedScooterBaselineCard(
                                 )
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = item.title,
+                                        text = locTitle,
                                         style = MaterialTheme.typography.labelLarge,
                                         textDecoration = if (item.isChecked) TextDecoration.LineThrough else TextDecoration.None,
                                         color = if (item.isChecked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
@@ -164,7 +168,7 @@ fun UsedScooterBaselineCard(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = item.reason,
+                                        text = locReason,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 2,

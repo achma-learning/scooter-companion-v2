@@ -191,6 +191,7 @@ class Pass3PacksAndDealersTest {
         AppLanguage.entries.forEach { lang ->
             val p3 = pass3StringsFor(lang)
             assertTrue(p3.badgeTcs.isNotBlank())
+            assertTrue(p3.badgeHstc.isNotBlank())
             assertTrue(p3.evVsThermalTitle.isNotBlank())
             assertTrue(p3.evVsThermalFmt("3.2", "36").contains("3.2"))
             assertTrue(p3.evStorageRuleTitle.isNotBlank())
@@ -250,5 +251,20 @@ class Pass3PacksAndDealersTest {
         assertEquals("150 AURA", cfmotoParsed.model)
         assertTrue(cfmotoParsed.manualSummary.contains("149.5"))
         assertTrue(cfmotoParsed.officialUrls.any { it.url == "https://cfmoto.ma/modeles/motocycle/scooter/150-aura" })
+
+        val indexJson = File(repoRoot, "packs/index.json").readText()
+        listOf("honda_sh125i", "honda_sh350i").forEach { id ->
+            val packFile = File(repoRoot, "packs/models/$id.json")
+            assertTrue("Expected Honda pack file ${packFile.path}", packFile.isFile)
+            val parsed = ModelPackManager.parsePackJson(packFile.readText(), expectedModelId = id)
+            assertNotNull("Failed to parse $id pack", parsed)
+            parsed!!
+            assertEquals("Honda", parsed.brand)
+            assertTrue(parsed.torqueSpecs.isNotEmpty())
+            assertTrue(parsed.maintenanceTable.isNotEmpty())
+            assertTrue(parsed.officialUrls.isNotEmpty())
+            assertTrue(parsed.officialUrls.all { it.url.startsWith("https://") })
+            assertTrue("Expected $id in packs/index.json", indexJson.contains("\"$id\""))
+        }
     }
 }

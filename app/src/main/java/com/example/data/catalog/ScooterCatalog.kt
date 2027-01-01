@@ -105,6 +105,7 @@ data class ScooterSpec(
     val hasEfi: Boolean = false,
     val hasDualDiscAbs: Boolean = false,
     val hasTcs: Boolean = false,
+    val hasHstc: Boolean = false,
     val maintenanceGuide: List<MaintenanceGuideItem>
 ) {
     val years: List<Int>
@@ -135,6 +136,12 @@ data class ScooterSpec(
             brakeFluidSpec.contains("ABS", ignoreCase = true) &&
                 !brakeFluidSpec.contains("drum", ignoreCase = true)
             )
+
+    /** True when the scooter includes Honda Selectable Torque Control (HSTC). */
+    val isHstc: Boolean
+        get() = hasHstc ||
+            brakeFluidSpec.contains("HSTC", ignoreCase = true) ||
+            notes.contains("HSTC", ignoreCase = true)
 
     /** True when the scooter includes Traction Control System (TCS). */
     val isTcs: Boolean
@@ -1933,31 +1940,85 @@ object ScooterCatalog {
             yearFrom = 2013,
             yearTo = 2026,
             engineCc = 125,
-            cooling = "Liquid-cooled 4T (eSP+ EFI)",
+            cooling = "Liquid-cooled 4V eSP+ EFI",
             tankCapacityLiters = 7.0,
-            engineOilCapacity = "0.9 L (after drain)",
+            engineOilCapacity = "0.8 L (drain) / 0.9 L (full)",
             engineOilSpec = "SAE 10W-30 • JASO MB",
             gearOilSpec = "0.12 L • SAE 10W-30 MB",
             sparkPlug = "NGK LMAR8L-9 (0.8–0.9 mm)",
             frontTireSize = "100/80-16",
             rearTireSize = "120/80-16",
-            tirePressureNote = "Front ~2.0 bar • Rear ~2.25 bar",
-            brakeFluidSpec = "DOT 4 (Front & Rear Disc ABS)",
-            notes = "Pre-2020 generations have ~7.5 L fuel tank.",
+            tirePressureNote = "Front 2.0 bar • Rear 2.25 bar (2.5 bar with passenger) • Michelin City Grip 2 16\" upgrade recommended",
+            brakeFluidSpec = "DOT 4 (240 mm Front & 240 mm Rear Disc • Dual-Channel ABS + HSTC)",
+            batterySpec = "12V 7Ah AGM (YTZ8V)",
+            fuseSpec = "30A main / 15A EFI & ABS / 10A lighting",
+            powerTorque = "124.8 cm³ eSP+ 4V • 9.6 kW (~13.0 CH) @ 8,250 rpm • 12.0 Nm @ 6,500 rpm",
+            dimensionsWeight = "2,085 × 740 × 1,129 mm • Wheelbase 1,353 mm • Seat 799 mm • 137 kg kerb",
+            fuelRecommendation = "Sans Plomb 95 (SP95) • 7.0 L under-floor tank (~2.2 L/100 km)",
+            sourceLabel = "Honda SH125i eSP+ Owner's Manual (JF90 Euro 5/5+)",
+            passportScheduleNote = "1,000 km break-in check, then engine oil every 6,000 km (or 4,000 km in heavy Moroccan city stop-and-go), air filter & spark plug at 18,000 km, CVT V-belt at 24,000 km.",
+            notes = "Flat floorboard, 16-inch high wheels, Idling Stop, Honda Smart Key & Smart Top Box, Dual-Channel ABS + HSTC traction control. Upgrade to Michelin City Grip 2 (100/80-16 & 120/80-16) for wet-road grip. Pre-2020 generations have ~7.5 L tank.",
             hasEfi = true,
             hasDualDiscAbs = true,
+            hasHstc = true,
+            blueprintRes = R.drawable.img_blueprint_honda_sh125i_1798827111214,
+            heroImageRes = R.drawable.img_hero_honda_sh125i_1798827110616,
             recommendedEngineOilProduct = iponeR4000Rs10w30(
-                changeVolumeMl = 900,
-                maxVolumeMl = 950,
-                breakInNote = "Initial change at 1,000 km, then every 6,000 km.",
-                compatibilityNote = "IPONE R4000 RS 10W-30 (100 MAD) matches Honda SH125i 10W-30 viscosity."
+                changeVolumeMl = 800,
+                maxVolumeMl = 900,
+                breakInNote = "Initial change at 1,000 km, then every 6,000 km (or 4,000 km in dense Moroccan traffic).",
+                compatibilityNote = "IPONE R4000 RS 10W-30 (100 MAD) matches Honda SH125i eSP+ 10W-30 viscosity."
             ),
             maintenanceGuide = hondaScooterGuide(
                 oilIntervalKm = 6000.0,
                 beltIntervalKm = 24000.0,
                 sparkIntervalKm = 18000.0,
                 airFilterKm = 18000.0,
-                oilNote = "0.9 L SAE 10W-30 JASO MB"
+                oilNote = "0.8–0.9 L SAE 10W-30 JASO MB"
+            )
+        ),
+        ScooterSpec(
+            id = "honda_sh350i",
+            brand = ScooterBrand.HONDA,
+            model = "SH350i",
+            yearFrom = 2021,
+            yearTo = 2026,
+            engineCc = 330,
+            cooling = "Liquid-cooled 4V eSP+ EFI",
+            tankCapacityLiters = 9.1,
+            engineOilCapacity = "1.3 L (drain) / 1.5 L (w/ filter)",
+            engineOilSpec = "SAE 10W-30 • JASO MB",
+            gearOilSpec = "0.16 L • SAE 10W-30 MB",
+            sparkPlug = "NGK LMAR8L-9 (0.8–0.9 mm)",
+            frontTireSize = "110/70-16",
+            rearTireSize = "130/70R16",
+            tirePressureNote = "Front 2.0 bar • Rear 2.25 bar (2.5 bar with passenger) • Michelin City Grip 2 16\" upgrade recommended",
+            brakeFluidSpec = "DOT 4 (256 mm Front & 256 mm Rear Disc • Dual-Channel ABS + HSTC)",
+            batterySpec = "12V 8.6Ah AGM (YTZ10S)",
+            fuseSpec = "30A main / 15A EFI & ABS / 10A lighting",
+            powerTorque = "330 cm³ eSP+ 4V • 21.5 kW (~29.2 CH) @ 7,500 rpm • 31.5 Nm @ 5,250 rpm",
+            dimensionsWeight = "2,160 × 742 × 1,161 mm • Wheelbase 1,452 mm • Seat 805 mm • 174 kg kerb",
+            fuelRecommendation = "Sans Plomb 95 (SP95) • 9.1 L tank (~3.3 L/100 km)",
+            sourceLabel = "Honda SH350i eSP+ Owner's Manual (NF11 Euro 5/5+)",
+            passportScheduleNote = "1,000 km break-in check, then engine oil every 8,000 km (or 5,000–6,000 km in dense urban traffic / summer heat), air filter & spark plug at 18,000 km, CVT V-belt at 24,000 km.",
+            notes = "Flagship flat-floor 16-inch commuter & highway maxi-scooter with 330cc eSP+ 4V engine, Dual-Channel ABS + HSTC traction control, Honda Smart Key & matching Smart Top Box, and USB-C under-seat port. Upgrade to Michelin City Grip 2 (110/70-16 & 130/70R16) for superior rain & tram-track grip.",
+            hasEfi = true,
+            hasDualDiscAbs = true,
+            hasHstc = true,
+            blueprintRes = R.drawable.img_blueprint_honda_sh350i_1798827110819,
+            heroImageRes = R.drawable.img_hero_honda_sh350i_1798827108830,
+            recommendedEngineOilProduct = iponeR4000Rs10w30(
+                changeVolumeMl = 1300,
+                maxVolumeMl = 1500,
+                breakInNote = "Initial change at 1,000 km; requires 1.3–1.5 L with filter (buy 2× 1 L bottles), then every 8,000 km.",
+                compatibilityNote = "IPONE R4000 RS 10W-30 (100 MAD/L) suits Honda SH350i 330cc eSP+ engines."
+            ),
+            maintenanceGuide = hondaScooterGuide(
+                oilIntervalKm = 8000.0,
+                beltIntervalKm = 24000.0,
+                sparkIntervalKm = 18000.0,
+                airFilterKm = 18000.0,
+                oilNote = "1.5 L SAE 10W-30 JASO MB with filter"
             )
         ),
         ScooterSpec(

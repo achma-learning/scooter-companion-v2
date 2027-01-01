@@ -269,4 +269,45 @@ class ScooterCatalogTest {
         assertEquals(R.drawable.img_hero_cfmoto_150_aura_1798825193527, aura.heroImageRes)
         assertEquals(R.drawable.img_blueprint_cfmoto_150_aura_1798825223310, aura.blueprintRes)
     }
+
+    @Test
+    fun hondaSh125iAndSh350iExistWithHstcMichelinAndDedicatedArtwork() {
+        val genericBlueprint = R.drawable.img_scooter_specs_moto_1798487209440
+
+        val sh125 = ScooterCatalog.findById("honda_sh125i")!!
+        assertEquals(ScooterBrand.HONDA, sh125.brand)
+        assertEquals("SH125i", sh125.model)
+        assertEquals(125, sh125.engineCc)
+        assertEquals(7.0, sh125.tankCapacityLiters, 0.01)
+        assertEquals("100/80-16", sh125.frontTireSize)
+        assertEquals("120/80-16", sh125.rearTireSize)
+        assertFalse(sh125.isElectric)
+        assertTrue(sh125.isEfi)
+        assertTrue(sh125.isLiquidCooled)
+        assertTrue(sh125.isDualDiscAbs)
+        assertTrue(sh125.isHstc)
+        assertTrue(sh125.notes.contains("Michelin City Grip 2"))
+        assertTrue(sh125.tirePressureNote.contains("Michelin City Grip 2"))
+        assertEquals(R.drawable.img_hero_honda_sh125i_1798827110616, sh125.heroImageRes)
+        assertEquals(R.drawable.img_blueprint_honda_sh125i_1798827111214, sh125.blueprintRes)
+        assertNotEquals(genericBlueprint, sh125.blueprintRes)
+
+        val sh350 = ScooterCatalog.findById("honda_sh350i")!!
+        assertEquals(ScooterBrand.HONDA, sh350.brand)
+        assertEquals("SH350i", sh350.model)
+        assertEquals(330, sh350.engineCc)
+        assertEquals(9.1, sh350.tankCapacityLiters, 0.01)
+        assertEquals("110/70-16", sh350.frontTireSize)
+        assertEquals("130/70R16", sh350.rearTireSize)
+        assertFalse(sh350.isElectric)
+        assertTrue(sh350.isEfi)
+        assertTrue(sh350.isLiquidCooled)
+        assertTrue(sh350.isDualDiscAbs)
+        assertTrue(sh350.isHstc)
+        assertTrue(sh350.notes.contains("Michelin City Grip 2"))
+        assertTrue(sh350.tirePressureNote.contains("Michelin City Grip 2"))
+        assertEquals(R.drawable.img_hero_honda_sh350i_1798827108830, sh350.heroImageRes)
+        assertEquals(R.drawable.img_blueprint_honda_sh350i_1798827110819, sh350.blueprintRes)
+        assertNotEquals(genericBlueprint, sh350.blueprintRes)
+    }
 }

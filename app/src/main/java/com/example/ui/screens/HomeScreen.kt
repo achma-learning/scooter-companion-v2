@@ -525,7 +525,10 @@ fun HomeScreen(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = status.task.title,
+                                text = com.example.ui.i18n.MaintenanceLocalizer.localizeTaskTitle(
+                                    status.task.title,
+                                    LocalAppStrings.current.language
+                                ),
                                 style = MaterialTheme.typography.titleSmall,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -867,12 +870,15 @@ private fun ScooterSpecsButtonCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
+                        val lang = LocalAppStrings.current.language
+                        val xs = LocalExtraStrings.current
+                        val p6 = com.example.ui.i18n.pass6Strings
                         Text(
                             text = if (selectedSpec.isElectric) {
                                 val rangePart = selectedSpec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
                                 "${selectedSpec.shortPowerLabel} • ${selectedSpec.batteryPackSummary}$rangePart"
                             } else {
-                                "${selectedSpec.engineCc}cc • ${selectedSpec.tankCapacityLiters} L tank • ${selectedSpec.frontTireSize} / ${selectedSpec.rearTireSize}"
+                                "${selectedSpec.engineCc}cc • ${xs.tankPrefix} ${selectedSpec.tankCapacityLiters} L • ${selectedSpec.frontTireSize} / ${selectedSpec.rearTireSize}"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -893,6 +899,8 @@ private fun ScooterSpecsButtonCard(
                 }
 
                 // Bottom scooter specs blueprint illustration
+                val lang = LocalAppStrings.current.language
+                val p6 = com.example.ui.i18n.pass6Strings
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -920,7 +928,7 @@ private fun ScooterSpecsButtonCard(
                                 val rangePart = selectedSpec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
                                 "${selectedSpec.batteryPackSummary}$rangePart"
                             } else {
-                                "${selectedSpec.cooling} • Oil ${selectedSpec.engineOilCapacity.substringBefore(" (")}"
+                                "${com.example.ui.i18n.MaintenanceLocalizer.localizeCooling(selectedSpec.cooling, lang)} • ${p6.oilShort} ${selectedSpec.engineOilCapacity.substringBefore(" (")}"
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = HeroAccentMint,
@@ -964,15 +972,18 @@ private fun ActivityRow(item: ActivityItem, currencySymbol: String) {
                     modifier = Modifier.size(20.dp)
                 )
             }
+            val lang = LocalAppStrings.current.language
+            val xs = LocalExtraStrings.current
+            val (locTitle, locSubtitle) = com.example.ui.i18n.MaintenanceLocalizer.localizeActivityItem(item, xs, lang)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = item.title,
+                    text = locTitle,
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${item.subtitle} • ${Formatters.shortDate(item.timestamp)}",
+                    text = "$locSubtitle • ${Formatters.shortDate(item.timestamp)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

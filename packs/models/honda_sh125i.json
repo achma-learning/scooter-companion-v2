@@ -1,0 +1,30 @@
+{
+  "model_id": "honda_sh125i",
+  "brand": "Honda",
+  "model": "SH125i",
+  "version": "1.0.0",
+  "updated_at": "2027-01-01",
+  "manual_summary": "Honda SH125i (JF90 Euro 5/5+): 124.8 cm³ single-cylinder liquid-cooled 4-valve eSP+ PGM-FI engine, 9.6 kW (~13.0 CH) @ 8,250 rpm, 12.0 Nm @ 6,500 rpm, V-Matic CVT, Idling Stop, 7.0 L under-floor tank (~2.2 L/100 km), 16-inch high wheels, flat floorboard, Dual-Channel ABS (240 mm AV/AR) + HSTC traction control, Honda Smart Key & Smart Top Box.",
+  "warranty_note": "Follow the 1,000 km initial break-in service and 6,000 km engine oil intervals (or 4,000 km in dense Moroccan city traffic & summer heat) using SAE 10W-30 JASO MB oil.",
+  "oil_and_fluids": "Engine oil: 0.80 L drain / 0.90 L full SAE 10W-30 API SG+ JASO MB (IPONE R4000 RS 10W-30) • Final gear oil: 0.12 L SAE 10W-30 JASO MB • Coolant: Pro Honda HP / silicate-free ethylene-glycol • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 100/80-16 (2.0 bar cold) • Rear 120/80-16 (2.25 bar solo / 2.50 bar with passenger). Recommended Morocco upgrade: Michelin City Grip 2 (100/80-16 & 120/80-16).",
+  "fuse_and_battery": "12V 7Ah AGM (YTZ8V) • Fuses: 30A main / 15A EFI & ABS / 10A lighting • Spark plug: NGK LMAR8L-9 (gap 0.8–0.9 mm).",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "24 Nm (replace crush washer)" },
+    { "part": "Oil strainer screen cap", "value": "20 Nm" },
+    { "part": "Final gear oil drain & check bolts", "value": "20 Nm" },
+    { "part": "Spark plug (NGK LMAR8L-9)", "value": "16 Nm" },
+    { "part": "Front & rear axle nuts", "value": "59 Nm (front) / 118 Nm (rear)" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Service", "details": "Replace engine oil (0.80 L 10W-30 MB), clean oil strainer screen, check coolant, Dual-Channel ABS & HSTC wheel sensors." },
+    { "interval_km": 6000, "task": "Engine Oil Change", "details": "Replace 0.80 L SAE 10W-30 JASO MB every 6,000 km (4,000 km in heavy stop-and-go city traffic)." },
+    { "interval_km": 12000, "task": "Final Gear Oil & Brakes", "details": "Change 0.12 L final drive oil; inspect 240 mm front/rear brake pads and DOT 4 fluid level." },
+    { "interval_km": 18000, "task": "Air Filter & Spark Plug", "details": "Replace viscous paper air filter element (check earlier in dusty cities) and NGK LMAR8L-9 spark plug." },
+    { "interval_km": 24000, "task": "CVT V-Belt & Rollers", "details": "Replace V-Matic drive belt, inspect clutch shoes & rollers, verify 4V valve clearance cold." },
+    { "interval_km": 36000, "task": "Coolant & Brake Fluid Flush", "details": "Flush radiator coolant (every 3 years) and DOT 4 brake fluid (every 2 years)." }
+  ],
+  "official_urls": [
+    { "label": "Honda Moto — SH125i", "url": "https://www.honda.fr/motorcycles/range/scooter/sh125i/overview.html" }
+  ]
+}

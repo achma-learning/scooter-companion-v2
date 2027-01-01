@@ -374,12 +374,13 @@ fun ScooterSelectorSheet(
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary
                                         )
+                                        val lang = com.example.ui.i18n.LocalAppStrings.current.language
                                         Text(
                                             text = if (spec.isElectric) {
                                                 val rangePart = spec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
                                                 "${spec.shortPowerLabel} • ${spec.batteryPackSummary}$rangePart"
                                             } else {
-                                                "${spec.engineCc}cc • ${spec.cooling} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L"
+                                                "${spec.engineCc}cc • ${com.example.ui.i18n.MaintenanceLocalizer.localizeCooling(spec.cooling, lang)} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L"
                                             },
                                             style = MaterialTheme.typography.bodyMedium
                                         )
@@ -432,11 +433,13 @@ fun ScooterSelectorSheet(
                                         modifier = Modifier.padding(14.dp),
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        if (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs) {
+                                        if (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs || spec.isHstc) {
                                             SpecTechBadgesRow(spec = spec)
                                         }
+                                        val lang = com.example.ui.i18n.LocalAppStrings.current.language
+                                        val locCooling = com.example.ui.i18n.MaintenanceLocalizer.localizeCooling(spec.cooling, lang)
                                         if (spec.isElectric) {
-                                            SpecPreviewRow(cf.specMotor, "${spec.shortPowerLabel} • ${spec.cooling}")
+                                            SpecPreviewRow(cf.specMotor, "${spec.shortPowerLabel} • $locCooling")
                                             if (spec.batteryPackSummary.isNotBlank()) {
                                                 SpecPreviewRow(cf.specBatteryPack, spec.batteryPackSummary)
                                             }
@@ -453,7 +456,7 @@ fun ScooterSelectorSheet(
                                             SpecPreviewRow(cf.specTirePressure, spec.tirePressureNote)
                                             SpecPreviewRow(cf.specBrakeFluid, spec.brakeFluidSpec)
                                         } else {
-                                            SpecPreviewRow(cf.specEngine, "${spec.engineCc}cc • ${spec.cooling}")
+                                            SpecPreviewRow(cf.specEngine, "${spec.engineCc}cc • $locCooling")
                                             SpecPreviewRow(cf.specTank, "${spec.tankCapacityLiters} L")
                                             if (spec.fuelRecommendation.isNotBlank()) {
                                                 SpecPreviewRow(cf.specFuelType, spec.fuelRecommendation)
@@ -722,8 +725,9 @@ private fun BrandRowCard(
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(brand.displayName, style = MaterialTheme.typography.titleMedium)
+            val lang = com.example.ui.i18n.LocalAppStrings.current.language
             Text(
-                text = "${brand.country} • ${cf.modelsCountFmt(modelCount)}",
+                text = "${com.example.ui.i18n.MaintenanceLocalizer.localizeCountry(brand.country, lang)} • ${cf.modelsCountFmt(modelCount)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -830,19 +834,20 @@ private fun ModelRowCard(
                     }
                 }
             }
+            val lang = com.example.ui.i18n.LocalAppStrings.current.language
             Text(
                 text = if (spec.isElectric) {
                     val rangePart = spec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
                     "${spec.yearFrom}–${spec.yearTo} • ${spec.batteryPackSummary}$rangePart"
                 } else {
-                    "${spec.yearFrom}–${spec.yearTo} • ${spec.cooling} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L"
+                    "${spec.yearFrom}–${spec.yearTo} • ${com.example.ui.i18n.MaintenanceLocalizer.localizeCooling(spec.cooling, lang)} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L"
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            if (!spec.isElectric && (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs)) {
+            if (!spec.isElectric && (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs || spec.isHstc)) {
                 SpecTechBadgesRow(spec = spec, modifier = Modifier.padding(top = 4.dp))
             }
         }
@@ -887,7 +892,13 @@ internal fun SpecTechBadgesRow(
                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer
             )
         }
-        if (spec.isTcs) {
+        if (spec.isHstc) {
+            TechSpecChip(
+                label = p3.badgeHstc,
+                containerColor = StatusWarningAmber.copy(alpha = 0.22f),
+                contentColor = MaterialTheme.colorScheme.onSurface
+            )
+        } else if (spec.isTcs) {
             TechSpecChip(
                 label = p3.badgeTcs,
                 containerColor = StatusWarningAmber.copy(alpha = 0.22f),

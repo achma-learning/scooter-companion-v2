@@ -66,10 +66,13 @@ import com.example.data.catalog.SuggestionGroup
 import com.example.data.dealers.MoroccoDealersRepository
 import com.example.data.local.Expense
 import com.example.data.local.ScooterProfile
+import com.example.ui.i18n.GearSuggestionsLocalizer
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.localized
 import com.example.ui.i18n.pass3Strings
+import com.example.ui.i18n.pass6Strings
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusWarningAmber
 
@@ -431,15 +434,18 @@ fun GearSuggestionCard(
     onLogPurchase: (Expense) -> Unit
 ) {
     val context = LocalContext.current
+    val lang = LocalAppStrings.current.language
     val xs = LocalExtraStrings.current
     val cf = LocalCareFormsStrings.current
-    val isHighlighted = suggestion.isHighlighted
+    val p6 = pass6Strings
+    val locSuggestion = remember(suggestion.id, lang) { GearSuggestionsLocalizer.localize(suggestion, lang) }
+    val isHighlighted = locSuggestion.isHighlighted
     val isMad = profile.currencyCode.equals("MAD", ignoreCase = true)
     val accentColor = when {
-        suggestion.group == SuggestionGroup.HELMET -> StatusOkGreen
-        suggestion.group == SuggestionGroup.INTERCOM -> MaterialTheme.colorScheme.tertiary
-        suggestion.group == SuggestionGroup.OIL_CARE -> StatusWarningAmber
-        suggestion.id == "top_case_33l" -> StatusWarningAmber
+        locSuggestion.group == SuggestionGroup.HELMET -> StatusOkGreen
+        locSuggestion.group == SuggestionGroup.INTERCOM -> MaterialTheme.colorScheme.tertiary
+        locSuggestion.group == SuggestionGroup.OIL_CARE -> StatusWarningAmber
+        locSuggestion.id == "top_case_33l" -> StatusWarningAmber
         isHighlighted -> MaterialTheme.colorScheme.primary
         else -> MaterialTheme.colorScheme.secondary
     }
@@ -495,20 +501,20 @@ fun GearSuggestionCard(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = suggestion.title,
+                        text = locSuggestion.title,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${suggestion.group.localized(xs)} • ${suggestion.priceUsdLabel} / ${suggestion.priceMadLabel}",
+                        text = "${locSuggestion.group.localized(xs)} • ${locSuggestion.priceUsdLabel} / ${locSuggestion.priceMadLabel}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                suggestion.badge?.let { badge ->
+                locSuggestion.badge?.let { badge ->
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = if (isHighlighted) accentColor.copy(alpha = 0.16f)
@@ -519,21 +525,21 @@ fun GearSuggestionCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            if (suggestion.group == SuggestionGroup.HELMET) {
+                            if (locSuggestion.group == SuggestionGroup.HELMET) {
                                 Icon(
                                     imageVector = Icons.Rounded.VerifiedUser,
                                     contentDescription = null,
                                     tint = accentColor,
                                     modifier = Modifier.size(12.dp)
                                 )
-                            } else if (suggestion.group == SuggestionGroup.INTERCOM) {
+                            } else if (locSuggestion.group == SuggestionGroup.INTERCOM) {
                                 Icon(
                                     imageVector = Icons.Outlined.HeadsetMic,
                                     contentDescription = null,
                                     tint = accentColor,
                                     modifier = Modifier.size(12.dp)
                                 )
-                            } else if (suggestion.id == "top_case_33l") {
+                            } else if (locSuggestion.id == "top_case_33l") {
                                 Icon(
                                     imageVector = Icons.Rounded.Star,
                                     contentDescription = null,
@@ -555,13 +561,13 @@ fun GearSuggestionCard(
             }
 
             Text(
-                text = suggestion.description,
+                text = locSuggestion.description,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             // Extra personalized tire size note when a scooter spec is selected
-            if (suggestion.group == SuggestionGroup.TIRES && selectedSpec != null) {
+            if (locSuggestion.group == SuggestionGroup.TIRES && selectedSpec != null) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
@@ -590,7 +596,7 @@ fun GearSuggestionCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    suggestion.highlights.forEach { tag ->
+                    locSuggestion.highlights.forEach { tag ->
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant
@@ -609,7 +615,7 @@ fun GearSuggestionCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    suggestion.storeUrl?.let { url ->
+                    locSuggestion.storeUrl?.let { url ->
                         OutlinedButton(
                             onClick = {
                                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
@@ -619,11 +625,11 @@ fun GearSuggestionCard(
                             contentPadding = PaddingValues(horizontal = 10.dp),
                             modifier = Modifier
                                 .height(48.dp)
-                                .testTag("store_suggestion_${suggestion.id}")
+                                .testTag("store_suggestion_${locSuggestion.id}")
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                contentDescription = "Open ${suggestion.storeLabel ?: "Store"}",
+                                contentDescription = "Open ${locSuggestion.storeLabel ?: "Store"}",
                                 modifier = Modifier.size(15.dp)
                             )
                         }
@@ -631,15 +637,15 @@ fun GearSuggestionCard(
 
                     FilledTonalButton(
                         onClick = {
-                            val prefillAmount = if (isMad) suggestion.suggestedMad else suggestion.suggestedUsd
+                            val prefillAmount = if (isMad) locSuggestion.suggestedMad else locSuggestion.suggestedUsd
                             val draft = Expense(
                                 id = 0L,
                                 timestamp = System.currentTimeMillis(),
-                                title = suggestion.title,
-                                category = suggestion.expenseCategory.name,
+                                title = locSuggestion.title,
+                                category = locSuggestion.expenseCategory.name,
                                 amount = prefillAmount ?: 0.0,
                                 odometerKm = profile.odometerKm.takeIf { it > 0.0 },
-                                notes = suggestion.badge?.let { "Recommended ($it)" } ?: "Recommended gear"
+                                notes = locSuggestion.badge?.let { p6.recommendedBadgeNoteFmt(it) } ?: p6.recommendedGearNote
                             )
                             onLogPurchase(draft)
                         },

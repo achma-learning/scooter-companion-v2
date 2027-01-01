@@ -52,6 +52,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.GuaranteeImportance
 import com.example.data.catalog.InsuranceKnowledgeCatalog
+import com.example.ui.i18n.InsuranceCatalogLocalizer
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
 import com.example.ui.i18n.badgeLabel
 import com.example.ui.theme.StatusOkGreen
@@ -192,7 +194,9 @@ private fun GuaranteesTabContent() {
         }
     }
 
-    InsuranceKnowledgeCatalog.guarantees.forEach { g ->
+    val lang = LocalAppStrings.current.language
+    InsuranceKnowledgeCatalog.guarantees.forEach { rawG ->
+        val g = InsuranceCatalogLocalizer.localizeGuarantee(rawG, lang)
         val badgeColor = when (g.importance) {
             GuaranteeImportance.MANDATORY -> MaterialTheme.colorScheme.primary
             GuaranteeImportance.CRITICAL_SCOOTER -> StatusOverdueRed
@@ -253,7 +257,8 @@ private fun GuaranteesTabContent() {
         style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.padding(top = 6.dp)
     )
-    InsuranceKnowledgeCatalog.twoWheelerSpecifics.forEach { item ->
+    InsuranceKnowledgeCatalog.twoWheelerSpecifics.forEach { rawItem ->
+        val item = InsuranceCatalogLocalizer.localizeHabit(rawItem, lang)
         ScooterCard(
             modifier = Modifier.fillMaxWidth(),
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
@@ -289,7 +294,8 @@ private fun GuaranteesTabContent() {
                 Text(ins.colIpp, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(0.8f))
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-            InsuranceKnowledgeCatalog.r20AgeCaps.forEach { row ->
+            InsuranceKnowledgeCatalog.r20AgeCaps.forEach { rawRow ->
+                val row = InsuranceCatalogLocalizer.localizeAgeBracket(rawRow, lang)
                 Row(modifier = Modifier.fillMaxWidth()) {
                     Text(row.ageBracket, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1.4f))
                     Text("${row.deathCapPercent}%", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, modifier = Modifier.weight(0.8f))
@@ -303,6 +309,7 @@ private fun GuaranteesTabContent() {
 @Composable
 private fun ClaimsAndExclusionsTabContent() {
     val ins = LocalInsuranceUiStrings.current
+    val lang = LocalAppStrings.current.language
     Text(text = ins.sceneChecklistTitle, style = MaterialTheme.typography.titleMedium)
     ScooterCard(
         modifier = Modifier.fillMaxWidth(),
@@ -312,7 +319,8 @@ private fun ClaimsAndExclusionsTabContent() {
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            InsuranceKnowledgeCatalog.claimSceneChecklist.forEach { step ->
+            InsuranceKnowledgeCatalog.claimSceneChecklist.forEachIndexed { idx, rawStep ->
+                val step = InsuranceCatalogLocalizer.localizeSceneStep(idx, rawStep, lang)
                 Row(
                     verticalAlignment = Alignment.Top,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -330,7 +338,8 @@ private fun ClaimsAndExclusionsTabContent() {
     }
 
     Text(text = ins.deadlinesTitle, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
-    InsuranceKnowledgeCatalog.keyNumbers.forEach { d ->
+    InsuranceKnowledgeCatalog.keyNumbers.forEach { rawD ->
+        val d = InsuranceCatalogLocalizer.localizeDeadline(rawD, lang)
         ScooterCard(modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.padding(12.dp),
@@ -358,7 +367,8 @@ private fun ClaimsAndExclusionsTabContent() {
     }
 
     Text(text = ins.fiveHabitsTitle, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
-    InsuranceKnowledgeCatalog.fivePayoutHabits.forEachIndexed { idx, habit ->
+    InsuranceKnowledgeCatalog.fivePayoutHabits.forEachIndexed { idx, rawHabit ->
+        val habit = InsuranceCatalogLocalizer.localizeHabit(rawHabit, lang)
         ScooterCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("${idx + 1}. ${habit.title}", style = MaterialTheme.typography.titleSmall)
@@ -368,7 +378,8 @@ private fun ClaimsAndExclusionsTabContent() {
     }
 
     Text(text = ins.exclusionsTitle, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
-    InsuranceKnowledgeCatalog.generalExclusions.forEach { ex ->
+    InsuranceKnowledgeCatalog.generalExclusions.forEach { rawEx ->
+        val ex = InsuranceCatalogLocalizer.localizeHabit(rawEx, lang)
         ScooterCard(
             modifier = Modifier.fillMaxWidth(),
             containerColor = StatusOverdueRed.copy(alpha = 0.08f)
@@ -393,7 +404,8 @@ private fun ClaimsAndExclusionsTabContent() {
     }
 
     Text(text = ins.nonPaymentTitle, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
-    InsuranceKnowledgeCatalog.nonPaymentSteps.forEach { step ->
+    InsuranceKnowledgeCatalog.nonPaymentSteps.forEach { rawStep ->
+        val step = InsuranceCatalogLocalizer.localizeDeadline(rawStep, lang)
         ScooterCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("${step.value} — ${step.title}", style = MaterialTheme.typography.titleSmall)
@@ -667,6 +679,7 @@ private fun AcapsInsurersTabContent() {
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 
+    val lang = LocalAppStrings.current.language
     InsuranceKnowledgeCatalog.acapsInsurers.forEach { insurer ->
         ScooterCard(modifier = Modifier.fillMaxWidth()) {
             Column(
@@ -694,7 +707,7 @@ private fun AcapsInsurersTabContent() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = insurer.classNote,
+                    text = InsuranceCatalogLocalizer.localizeInsurerClassNote(insurer, lang),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -746,7 +759,8 @@ private fun AcapsInsurersTabContent() {
         style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.padding(top = 6.dp)
     )
-    InsuranceKnowledgeCatalog.officialSources.forEach { src ->
+    InsuranceKnowledgeCatalog.officialSources.forEach { rawSrc ->
+        val src = InsuranceCatalogLocalizer.localizeOfficialSource(rawSrc, lang)
         ScooterCard(
             modifier = Modifier.fillMaxWidth(),
             onClick = {

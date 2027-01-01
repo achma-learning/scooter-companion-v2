@@ -147,12 +147,13 @@ fun ServiceRecordSheet(
 
     FormSheet(title = if (initial == null || initial.id == 0L) gs.addService else gs.editService, onDismiss = onDismiss) {
         Text(gs.serviceJobs, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val lang = com.example.ui.i18n.LocalAppStrings.current.language
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             (initial?.tasks.orEmpty() + jobTitles).distinct().forEach { job ->
                 FilterChip(
                     selected = job in jobs,
                     onClick = { jobs = if (job in jobs) jobs - job else jobs + job; error = null },
-                    label = { Text(job) }
+                    label = { Text(com.example.ui.i18n.MaintenanceLocalizer.localizeTaskTitle(job, lang)) }
                 )
             }
         }

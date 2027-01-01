@@ -83,6 +83,7 @@ import com.example.ui.components.InsuranceContinuityCard
 import com.example.ui.components.InsuranceGuideSheet
 import com.example.ui.components.InsuranceKeyNumbersCard
 import com.example.ui.components.ModelPackStatusCard
+import com.example.ui.components.MoroccoCyclomoteurEssentialsCard
 import com.example.ui.components.PersonalizedCareSummaryCard
 import com.example.ui.components.ScooterCard
 import com.example.ui.components.SectionHeader
@@ -92,8 +93,10 @@ import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
+import com.example.ui.i18n.MaintenanceLocalizer
 import com.example.ui.i18n.garageStrings
 import com.example.ui.i18n.pass3Strings
+import com.example.ui.i18n.pass6Strings
 import com.example.ui.i18n.permisStrings
 import com.example.ui.i18n.localized
 import com.example.ui.theme.StatusOkGreen
@@ -388,9 +391,15 @@ fun CareScreen(
                         CareEvolutionTreeCard(
                             nodes = uiState.careEvolutionTree,
                             modelName = selectedSpec.fullName,
-                            distanceUnit = profile.distanceUnit
+                            distanceUnit = profile.distanceUnit,
+                            scooterAgeDays = uiState.scooterAgeDays
                         )
                     }
+                }
+                item {
+                    MoroccoCyclomoteurEssentialsCard(
+                        selectedSpec = selectedSpec
+                    )
                 }
                 item {
                     BrandPhilosophiesBannerCard(
@@ -547,8 +556,12 @@ private fun SelectedScooterHeaderCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+                val lang = LocalAppStrings.current.language
                 Text(
-                    text = cf.changeModelPowerInSettingsFmt(spec.shortPowerLabel, spec.cooling),
+                    text = cf.changeModelPowerInSettingsFmt(
+                        spec.shortPowerLabel,
+                        MaintenanceLocalizer.localizeCooling(spec.cooling, lang)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -618,8 +631,9 @@ private fun TechnicalSpecsCard(spec: ScooterSpec) {
                     color = MaterialTheme.colorScheme.primary
                 )
             }
+            val lang = LocalAppStrings.current.language
             if (spec.isElectric) {
-                SpecDetailRow(cf.specMotor, "${spec.shortPowerLabel} • ${spec.cooling}")
+                SpecDetailRow(cf.specMotor, "${spec.shortPowerLabel} • ${MaintenanceLocalizer.localizeCooling(spec.cooling, lang)}")
                 if (spec.batteryPackSummary.isNotBlank()) {
                     SpecDetailRow(cf.specBatteryPack, spec.batteryPackSummary)
                 }
@@ -1105,6 +1119,7 @@ private fun GuideScheduleItemCard(
     onOpenEngineOilCare: () -> Unit = {},
     onOpenTransmissionCare: () -> Unit = {}
 ) {
+    val lang = LocalAppStrings.current.language
     val stateColor = when (personalized?.state) {
         MilestoneState.DUE_NOW -> StatusOverdueRed
         MilestoneState.DUE_SOON -> StatusWarningAmber
@@ -1121,7 +1136,7 @@ private fun GuideScheduleItemCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = item.title,
+                    text = MaintenanceLocalizer.localizeTaskTitle(item.title, lang),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
@@ -1137,7 +1152,7 @@ private fun GuideScheduleItemCard(
                     }
                 ) {
                     Text(
-                        text = item.action,
+                        text = MaintenanceLocalizer.localizeAction(item.action, lang),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (personalized?.state == MilestoneState.DUE_NOW || personalized?.state == MilestoneState.DUE_SOON) {
                             stateColor
@@ -1168,7 +1183,7 @@ private fun GuideScheduleItemCard(
                 }
                 personalized?.let {
                     Text(
-                        text = it.triggerSummary,
+                        text = MaintenanceLocalizer.localizeTriggerSummary(it, distanceUnit, lang),
                         style = MaterialTheme.typography.labelSmall,
                         color = when (it.state) {
                             MilestoneState.DUE_NOW -> StatusOverdueRed
@@ -1179,7 +1194,7 @@ private fun GuideScheduleItemCard(
                 }
             }
             Text(
-                text = item.details,
+                text = MaintenanceLocalizer.localizeGuideDetails(item.details, lang),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1336,8 +1351,11 @@ private fun MaintenanceCard(
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
+                    val lang = s.language
+                    val p6 = pass6Strings
+                    val locTitle = MaintenanceLocalizer.localizeTaskTitle(task.title, lang)
                     Text(
-                        text = task.title,
+                        text = locTitle,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -1367,12 +1385,13 @@ private fun MaintenanceCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                val p6Days = pass6Strings.dayUnitShort
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = buildString {
                             task.intervalKm?.let { append("${cf.everyPrefix} ${it.toInt()} $distanceUnit") }
                             if (task.intervalKm != null && task.intervalDays != null) append(cf.orConnector)
-                            task.intervalDays?.let { append("${it}d") }
+                            task.intervalDays?.let { append("$it $p6Days") }
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

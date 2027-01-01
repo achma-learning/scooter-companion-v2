@@ -109,6 +109,8 @@ import com.example.ui.i18n.AppLanguage
 import com.example.ui.i18n.LanguagePrefs
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalCareFormsStrings
+import com.example.ui.i18n.MaintenanceLocalizer
+import com.example.ui.i18n.pass6StringsFor
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
 import com.example.ui.i18n.LocalLicenceUiStrings
@@ -520,23 +522,30 @@ private fun ScooterCompanionApp(
                             onPickPurchaseDate = { showPurchaseDateDialog = true },
                             onMarkGuideItemDone = { item ->
                                 viewModel.markGuideItemDone(item, uiState.profile.odometerKm)
+                                val p6 = pass6StringsFor(currentLanguage)
+                                val locTitle = MaintenanceLocalizer.localizeTaskTitle(item.title, currentLanguage)
                                 scope.launch {
-                                    snackbarHostState.showSnackbar("Marked \"${item.title}\" done at ${uiState.profile.odometerKm.toInt()} ${uiState.profile.distanceUnit}")
+                                    snackbarHostState.showSnackbar(
+                                        p6.snackMarkedDoneAtFmt(locTitle, uiState.profile.odometerKm.toInt(), uiState.profile.distanceUnit)
+                                    )
                                 }
                             },
                             onMarkUsedBaselineDone = { item ->
                                 viewModel.markUsedBaselineItemDone(item, uiState.profile.odometerKm)
+                                val p6 = pass6StringsFor(currentLanguage)
+                                val locTitle = MaintenanceLocalizer.localizeTaskTitle(item.title, currentLanguage)
                                 scope.launch {
-                                    snackbarHostState.showSnackbar("Checked \"${item.title}\" & updated service baseline")
+                                    snackbarHostState.showSnackbar(p6.snackBaselineCheckedFmt(locTitle))
                                 }
                             },
                             onLoadGuideReminders = { spec ->
                                 viewModel.loadGuideReminders(spec) { added ->
+                                    val p6 = pass6StringsFor(currentLanguage)
                                     scope.launch {
                                         val message = if (added > 0) {
-                                            "Added $added reminders from ${spec.fullName} guide"
+                                            p6.snackAddedGuideRemindersFmt(added, spec.fullName)
                                         } else {
-                                            "All ${spec.fullName} guide reminders are already added"
+                                            p6.snackAllGuideRemindersExistFmt(spec.fullName)
                                         }
                                         snackbarHostState.showSnackbar(message)
                                     }
@@ -703,7 +712,7 @@ private fun ScooterCompanionApp(
                         viewModel.updatePurchaseDate(pickerState.selectedDateMillis?.let(CalendarDays::fromPicker))
                         showPurchaseDateDialog = false
                         scope.launch {
-                            snackbarHostState.showSnackbar("Updated date de mise en circulation — Care schedule personalized")
+                            snackbarHostState.showSnackbar(pass6StringsFor(currentLanguage).snackPurchaseDateUpdated)
                         }
                     },
                     modifier = Modifier.testTag("purchase_date_save_button")
@@ -761,12 +770,13 @@ private fun ScooterCompanionApp(
                     isUsed = isUsed,
                     odometerAtPurchaseKm = purchaseOdoKm
                 ) { added ->
+                    val p6 = pass6StringsFor(currentLanguage)
                     scope.launch {
                         val msg = when {
-                            isUsed -> "Saved ${spec.fullName} ($year • Used) — Day-1 checklist ready in Care"
-                            importReminders && added > 0 -> "Saved ${spec.fullName} ($year) & added $added reminders"
-                            importReminders -> "Saved ${spec.fullName} ($year) — reminders already up to date"
-                            else -> "Saved ${spec.fullName} ($year) specs & guide"
+                            isUsed -> p6.snackSavedUsedModelFmt(spec.fullName, year)
+                            importReminders && added > 0 -> p6.snackSavedModelAddedRemindersFmt(spec.fullName, year, added)
+                            importReminders -> p6.snackSavedModelRemindersUpToDateFmt(spec.fullName, year)
+                            else -> p6.snackSavedModelSpecsFmt(spec.fullName, year)
                         }
                         snackbarHostState.showSnackbar(msg)
                     }
@@ -808,7 +818,12 @@ private fun ScooterCompanionApp(
                     if (item != null) {
                         viewModel.markGuideItemDone(item, uiState.profile.odometerKm)
                         scope.launch {
-                            snackbarHostState.showSnackbar("Marked Engine Oil changed at ${uiState.profile.odometerKm.toInt()} ${uiState.profile.distanceUnit}")
+                            snackbarHostState.showSnackbar(
+                                pass6StringsFor(currentLanguage).snackEngineOilDoneFmt(
+                                    uiState.profile.odometerKm.toInt(),
+                                    uiState.profile.distanceUnit
+                                )
+                            )
                         }
                     }
                 },
@@ -837,7 +852,12 @@ private fun ScooterCompanionApp(
                     if (item != null) {
                         viewModel.markGuideItemDone(item, uiState.profile.odometerKm)
                         scope.launch {
-                            snackbarHostState.showSnackbar("Marked Transmission Gear Oil changed at ${uiState.profile.odometerKm.toInt()} ${uiState.profile.distanceUnit}")
+                            snackbarHostState.showSnackbar(
+                                pass6StringsFor(currentLanguage).snackTransmissionOilDoneFmt(
+                                    uiState.profile.odometerKm.toInt(),
+                                    uiState.profile.distanceUnit
+                                )
+                            )
                         }
                     }
                 },

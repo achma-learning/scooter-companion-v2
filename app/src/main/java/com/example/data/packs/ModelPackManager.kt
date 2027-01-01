@@ -89,6 +89,8 @@ data class ActiveModelPack(
                     add(ModelPackOfficialUrl("Yamaha Motor — Support & Manuals", "https://www.yamaha-motor.eu/"))
                 } else if (spec.brand.name == "CFMOTO") {
                     add(ModelPackOfficialUrl("CFMOTO Maroc — 150 AURA", "https://cfmoto.ma/modeles/motocycle/scooter/150-aura"))
+                } else if (spec.brand.name == "HONDA") {
+                    add(ModelPackOfficialUrl("Honda Moto — Gamme Scooters SH", "https://www.honda.fr/motorcycles/range/scooter.html"))
                 }
                 add(ModelPackOfficialUrl("Culture Moto — Points de Vente", "https://culturemoto.ma/points-de-vente/"))
             }

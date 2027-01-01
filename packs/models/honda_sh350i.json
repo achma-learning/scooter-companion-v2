@@ -1,0 +1,30 @@
+{
+  "model_id": "honda_sh350i",
+  "brand": "Honda",
+  "model": "SH350i",
+  "version": "1.0.0",
+  "updated_at": "2027-01-01",
+  "manual_summary": "Honda SH350i (NF11 Euro 5/5+): 330 cm³ single-cylinder liquid-cooled 4-valve eSP+ PGM-FI engine, 21.5 kW (~29.2 CH) @ 7,500 rpm, 31.5 Nm @ 5,250 rpm, V-Matic CVT, 9.1 L tank (~3.3 L/100 km), 16-inch high wheels, flat floorboard, Dual-Channel ABS (256 mm AV/AR) + HSTC traction control, Honda Smart Key & matching Smart Top Box.",
+  "warranty_note": "Follow the 1,000 km initial break-in service and 8,000 km engine oil intervals (or 5,000–6,000 km in dense urban traffic & summer heat) using SAE 10W-30 JASO MB oil (1.5 L with filter).",
+  "oil_and_fluids": "Engine oil: 1.30 L drain / 1.50 L w/ spin-on filter SAE 10W-30 JASO MB (IPONE R4000 RS 10W-30) • Final gear oil: 0.16 L SAE 10W-30 JASO MB • Coolant: Pro Honda HP / silicate-free ethylene-glycol • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 110/70-16 (2.0 bar cold) • Rear 130/70R16 (2.25 bar solo / 2.50 bar with passenger). Recommended Morocco upgrade: Michelin City Grip 2 (110/70-16 & 130/70R16).",
+  "fuse_and_battery": "12V 8.6Ah AGM (YTZ10S) • Fuses: 30A main / 15A EFI & ABS / 10A lighting • Spark plug: NGK LMAR8L-9 (gap 0.8–0.9 mm).",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "24 Nm (replace crush washer)" },
+    { "part": "Spin-on oil filter cartridge", "value": "26 Nm" },
+    { "part": "Final gear oil drain & check bolts", "value": "20 Nm" },
+    { "part": "Spark plug (NGK LMAR8L-9)", "value": "16 Nm" },
+    { "part": "Front & rear axle nuts", "value": "59 Nm (front) / 118 Nm (rear)" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Service", "details": "Replace engine oil (1.5 L 10W-30 MB) & spin-on oil filter, check coolant, Dual-Channel ABS & HSTC wheel sensors." },
+    { "interval_km": 8000, "task": "Engine Oil & Filter", "details": "Replace 1.3–1.5 L SAE 10W-30 JASO MB every 8,000 km (5,000–6,000 km in dense traffic); replace filter every 12,000 km or every oil change." },
+    { "interval_km": 12000, "task": "Final Gear Oil & Brakes", "details": "Change 0.16 L final drive oil; inspect 256 mm front/rear brake pads and DOT 4 fluid level." },
+    { "interval_km": 18000, "task": "Air Filter & Spark Plug", "details": "Replace viscous paper air filter element (check earlier in dusty cities) and NGK LMAR8L-9 spark plug." },
+    { "interval_km": 24000, "task": "CVT V-Belt & 4V Clearance", "details": "Replace V-Matic drive belt & inspect rollers; check intake/exhaust valve clearance cold." },
+    { "interval_km": 36000, "task": "Coolant & Brake Fluid Flush", "details": "Flush radiator coolant (every 3 years) and DOT 4 brake fluid (every 2 years)." }
+  ],
+  "official_urls": [
+    { "label": "Honda Moto — SH350i", "url": "https://www.honda.fr/motorcycles/range/scooter/sh350i/overview.html" }
+  ]
+}

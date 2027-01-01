@@ -15,6 +15,7 @@ data class Pass3Strings(
     val badgeLiquidCooled: String,
     val badgeDualDiscAbs: String,
     val badgeTcs: String,
+    val badgeHstc: String,
 
     // EV <4 kW ONEE vs 50cc thermal comparison & monthly storage tip
     val evVsThermalTitle: String,
@@ -70,6 +71,7 @@ private val FrenchPass3Strings = Pass3Strings(
     badgeLiquidCooled = "Liquide",
     badgeDualDiscAbs = "ABS AV/AR",
     badgeTcs = "TCS",
+    badgeHstc = "HSTC",
 
     evVsThermalTitle = "Coût ONEE / 100 km vs 50cc essence",
     evVsThermalFmt = { evCost, thermalCost -> "≈ $evCost MAD / 100 km (ONEE ~1,40 MAD/kWh) contre ≈ $thermalCost MAD / 100 km pour un 50cc essence (~2,5 L/100 km)." },
@@ -121,6 +123,7 @@ private val ArabicPass3Strings = Pass3Strings(
     badgeLiquidCooled = "تبريد سائل",
     badgeDualDiscAbs = "ABS أمامي/خلفي",
     badgeTcs = "تحكم TCS",
+    badgeHstc = "تحكم HSTC",
 
     evVsThermalTitle = "تكلفة ONEE / 100 كم مقابل 50cc بنزين",
     evVsThermalFmt = { evCost, thermalCost -> "≈ $evCost درهم / 100 كم (ONEE ~1.40 درهم/kWh) مقابل ≈ $thermalCost درهم / 100 كم لسكوتر بنزين 50cc (~2.5 لتر/100 كم)." },
@@ -172,6 +175,7 @@ private val EnglishPass3Strings = Pass3Strings(
     badgeLiquidCooled = "Liquid",
     badgeDualDiscAbs = "Front & Rear ABS",
     badgeTcs = "TCS",
+    badgeHstc = "HSTC",
 
     evVsThermalTitle = "ONEE Cost / 100 km vs 50cc Petrol",
     evVsThermalFmt = { evCost, thermalCost -> "≈ $evCost MAD / 100 km (ONEE ~1.40 MAD/kWh) vs ≈ $thermalCost MAD / 100 km for a typical 50cc petrol scooter (~2.5 L/100 km)." },

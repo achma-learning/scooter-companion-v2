@@ -20,6 +20,8 @@
     { "model_id": "yadea_e8s", "brand": "YADEA", "model": "E8S (E8S-200)", "version": "1.0.0", "file": "yadea_e8s.json" },
     { "model_id": "yadea_g5", "brand": "YADEA", "model": "G5", "version": "1.0.0", "file": "yadea_g5.json" },
     { "model_id": "tailg_d3000", "brand": "TAILG", "model": "D3000", "version": "1.0.0", "file": "tailg_d3000.json" },
-    { "model_id": "cfmoto_150_aura", "brand": "CFMOTO", "model": "150 AURA", "version": "1.0.0", "file": "cfmoto_150_aura.json" }
+    { "model_id": "cfmoto_150_aura", "brand": "CFMOTO", "model": "150 AURA", "version": "1.0.0", "file": "cfmoto_150_aura.json" },
+    { "model_id": "honda_sh125i", "brand": "Honda", "model": "SH125i", "version": "1.0.0", "file": "honda_sh125i.json" },
+    { "model_id": "honda_sh350i", "brand": "Honda", "model": "SH350i", "version": "1.0.0", "file": "honda_sh350i.json" }
   ]
 }

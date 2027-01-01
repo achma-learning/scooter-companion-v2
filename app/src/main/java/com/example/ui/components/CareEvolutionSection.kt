@@ -44,8 +44,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.MaintenanceGuideItem
+import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.MaintenanceLocalizer
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusOverdueRed
 import com.example.ui.theme.StatusWarningAmber
@@ -89,13 +91,14 @@ fun PersonalizedCareSummaryCard(
                         text = cf.personalizedCareTitle,
                         style = MaterialTheme.typography.titleMedium
                     )
+                    val lang = LocalAppStrings.current.language
                     Text(
                         text = buildString {
                             append("${cf.odometerBtn}: ${Formatters.odometer(profile.odometerKm, profile.distanceUnit)}")
                             val date = profile.purchaseDateMillis
                             val ageDays = uiState.scooterAgeDays
                             if (date != null && ageDays != null) {
-                                append(" • ${cf.inServicePrefix} ${Formatters.date(date)} (${ScooterUiState.formatShortDays(ageDays)})")
+                                append(" • ${cf.inServicePrefix} ${Formatters.date(date)} (${MaintenanceLocalizer.formatShortDays(ageDays, lang)})")
                             }
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -178,6 +181,7 @@ fun PersonalizedCareSummaryCard(
                 highlightItems.forEach { item ->
                     PersonalizedItemRow(
                         item = item,
+                        distanceUnit = profile.distanceUnit,
                         onMarkDone = { onMarkItemDone(item.guideItem) }
                     )
                 }
@@ -258,8 +262,10 @@ private fun CareCountPill(
 @Composable
 private fun PersonalizedItemRow(
     item: PersonalizedCareItem,
+    distanceUnit: String,
     onMarkDone: () -> Unit
 ) {
+    val lang = LocalAppStrings.current.language
     val accent = when (item.state) {
         MilestoneState.DUE_NOW -> StatusOverdueRed
         MilestoneState.DUE_SOON -> StatusWarningAmber
@@ -293,13 +299,13 @@ private fun PersonalizedItemRow(
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = item.guideItem.title,
+                    text = MaintenanceLocalizer.localizeTaskTitle(item.guideItem.title, lang),
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = item.triggerSummary,
+                    text = MaintenanceLocalizer.localizeTriggerSummary(item, distanceUnit, lang),
                     style = MaterialTheme.typography.labelSmall,
                     color = accent
                 )
@@ -322,6 +328,7 @@ fun CareEvolutionTreeCard(
     nodes: List<EvolutionMilestoneNode>,
     modelName: String,
     distanceUnit: String,
+    scooterAgeDays: Int? = null,
     modifier: Modifier = Modifier
 ) {
     if (nodes.isEmpty()) return
@@ -373,6 +380,8 @@ fun CareEvolutionTreeCard(
                     val isLast = index == nodes.lastIndex
                     EvolutionTreeNodeRow(
                         node = node,
+                        distanceUnit = distanceUnit,
+                        scooterAgeDays = scooterAgeDays,
                         isFirst = isFirst,
                         isLast = isLast
                     )
@@ -386,9 +395,18 @@ fun CareEvolutionTreeCard(
 @Composable
 private fun EvolutionTreeNodeRow(
     node: EvolutionMilestoneNode,
+    distanceUnit: String,
+    scooterAgeDays: Int?,
     isFirst: Boolean,
     isLast: Boolean
 ) {
+    val lang = LocalAppStrings.current.language
+    val locNode = MaintenanceLocalizer.localizeEvolutionNode(
+        node = node,
+        distanceUnit = distanceUnit,
+        scooterAgeDays = scooterAgeDays,
+        lang = lang
+    )
     val nodeColor = when {
         node.isCurrentMarker -> MaterialTheme.colorScheme.primary
         node.state == MilestoneState.DONE -> StatusOkGreen
@@ -498,12 +516,12 @@ private fun EvolutionTreeNodeRow(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = node.label,
+                            text = locNode.label,
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
-                        node.timeHint?.let {
+                        locNode.timeHint?.let {
                             Text(
                                 text = it,
                                 style = MaterialTheme.typography.labelSmall,
@@ -532,7 +550,7 @@ private fun EvolutionTreeNodeRow(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = node.label,
+                                text = locNode.label,
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (node.state == MilestoneState.DUE_NOW) StatusOverdueRed
@@ -546,7 +564,7 @@ private fun EvolutionTreeNodeRow(
                                     MilestoneState.DUE_SOON -> append(xs.next)
                                     MilestoneState.UPCOMING -> append(xs.planned)
                                 }
-                                node.timeHint?.let { append(" • $it") }
+                                locNode.timeHint?.let { append(" • $it") }
                             }
                             Text(
                                 text = badgeText,
@@ -558,7 +576,7 @@ private fun EvolutionTreeNodeRow(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            node.items.forEach { label ->
+                            locNode.items.forEach { label ->
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
                                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)

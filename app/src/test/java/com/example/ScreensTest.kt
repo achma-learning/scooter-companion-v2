@@ -229,7 +229,7 @@ class ScreensTest {
                 onSave = { saved = it }
             )
         }
-        compose.onNodeWithText("Spark Plug").performClick()
+        compose.onNodeWithText("Bougie d'allumage").performClick()
         compose.onNodeWithTag("service_parts_input").performScrollTo().performTextInput("150,50")
         compose.onNodeWithTag("service_labor_input").performScrollTo().performTextInput("80")
         compose.onNodeWithTag("service_km_input").performScrollTo().performTextReplacement("12100")

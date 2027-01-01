@@ -18,10 +18,10 @@ and it also helps people study for the motorcycle licence (permis A).
 |---|---|---|---|
 | ✅ | **M1 — v2 exists** | the AI Studio app is in this repo and builds | `T001` |
 | 📍 | **M2 — My data moves to v2** | my real save file is in v2, published on the Play Store | `T002–T007, T010–T011` |
-| ⏭️ | **M3 — French and Morocco everywhere** | nothing is left in English in the French app | `T008, T012–T013` |
+| 📍 | **M3 — French and Morocco everywhere** | nothing is left in English in the French app | `T008, T012–T013` |
 | ⏭️ | **M4 — The rest of what is good in v1** | I no longer open v1 for anything | `T009, T014–T019` |
 | 📍 | **M5 — Permis A** | I can study for the motorcycle licence in the app | `T020, T022–T024` |
-| 📍 | **M6 — Scooter visuals for popular Morocco models** | popular 50cc, ≤4 kW EV, and SH models show their own hero image instead of the generic fallback | `T025–T026` |
+| ✅ | **M6 — Scooter visuals for popular Morocco models** | popular 50cc, ≤4 kW EV, and SH models show their own hero image instead of the generic fallback | `T025–T026, T029, T032–T034` |
 
 ## 🧭 Current To-Do List (Turn-by-Turn)
 
@@ -33,7 +33,6 @@ and it also helps people study for the motorcycle licence (permis A).
 - [ ] **T011** `[M2]` — Pull this code into AI Studio and publish it — that is how the update reaches my phone · `(chat)`
 
 ### Next _(upcoming turns — max 7, in order)_
-- [ ] **T012** `[M3]` — Translate maintenance jobs, guide details and snackbars — French is now the default and these are still English · `(chat, CONTEXT §7)`
 - [ ] **T014** `[M4]` — Count never-done jobs from the first registration date — a used scooter is older than my purchase date · `(v1 #16)`
 - [ ] **T015** `[M4]` — Statistics screen from v1 — see where the money goes over time · `(chat)`
 - [ ] **T016** `[M4]` — Home-screen widget from v1 — target, insurance days and next service without opening the app · `(chat)`
@@ -46,12 +45,6 @@ and it also helps people study for the motorcycle licence (permis A).
 - [ ] **T022** `[M5]` — More permis A questions, above all road signs: about 100 more, written from the law · start when: I have a Claude subscription · `(chat)`
 - [ ] **T024** `[M5]` — Get the Perminou question database into the app, if possible — the official bank has about 1,000 questions · start when: I have a Claude subscription and the roadblock below is cleared · `(chat)`
 - [ ] **T023** `[M5]` — Permis A study guide: short lessons by topic, from the same sources as the questions · start when: T022 is under way · `(chat)`
-- [ ] **T025** `[M6]` — Dedicated hero images & blueprints for popular scooters in Morocco (keep the generic scooter fallback for models not added yet) · `(chat)`
-  - [x] Priority 1 (SYM 50cc): SYM Orbit II 50, SYM Symphony S 50, SYM Symphony ST 50 (plus shared Symphony ST 125 artwork & owner-manual precision specs)
-  - [x] Priority 1 (Yamaha 50cc in Morocco): Yamaha Neo's 4 (50cc petrol) and Yamaha Aerox 4 (50cc) — full liquid-cooled EFI specs, dedicated dusk hero banners, CAD blueprints, and offline model packs
-  - [x] Priority 1b (Top Electric ≤ 4 kW in Morocco): Dedicated dusk hero banners, CAD blueprints, ONEE MAD/100 km vs 50cc comparison, and battery health polish for Yadea E8S, Yadea G5, and TAILG D3000 (Yadea M6 & TAILG Nova pending)
-  - [x] Priority 1c (CFMOTO Maroc 150cc): Added CFMOTO brand mark, CFMOTO 150 AURA (149.5 cm³ LC 4V EFI, Dual-Channel ABS + TCS), hero banner, CAD blueprint, offline pack, and Casablanca/Marrakech showrooms
-  - [ ] Priority 2 — Larger popular models: Honda SH 125, Honda SH 350
 
 ## 🚧 Questions & Roadblocks
 - **Perminou database (T024):** it is NARSA's and behind a login, so scraping it may break its terms and copyright, and could get the app removed from the Play Store. First step: ask NARSA for permission or an open-data copy. Without a yes, T022 is the route.
@@ -61,6 +54,9 @@ and it also helps people study for the motorcycle licence (permis A).
 - **License:** v1 is MIT; this repo has no `LICENSE`. Same license here?
 
 ## ✔️ Passed — Done (latest 10)
+- [x] **T034** `[M6][M3]` — Pass 6: Completed **M6 / T025** (Honda SH 125i & SH 350i dusk hero banners, left-facing CAD blueprints, HSTC badges, Michelin City Grip 2 notes, and offline packs), completed **T012** zero-leak FR/AR/EN localization across snackbars, maintenance jobs/guides, baseline/evolution tree, gear/IPONE catalog, and insurance guide, plus interactive Moroccan ≤50cc & <4 kW Cyclomoteur Practical Essentials checklist card · `(chat)`
+- [x] **T025** `[M6]` — Dedicated hero images & CAD blueprints for popular Moroccan scooters (KYMCO, SYM 50cc, Yamaha Neo's 4 & Aerox 4, Yadea E8S/G5, TAILG D3000, CFMOTO 150 AURA, Honda SH 125i & SH 350i) · `(chat)`
+- [x] **T012** `[M3]` — Zero-leak FR (default) & AR (proper RTL) localization audit across maintenance jobs, guide details, evolution tree, used-scooter baseline, gear suggestions, insurance knowledge, and snackbars · `(chat)`
 - [x] **T033** `[M6]` — Pass 5: Dedicated dusk hero banners & left-facing CAD blueprints for Yadea E8S, Yadea G5, TAILG D3000, and new CFMOTO 150 AURA (149.5 cm³ LC 4V EFI, Dual-Channel ABS + TCS), TCS spec badges, EV ONEE MAD/100 km vs 50cc petrol & monthly storage tips (FR/AR/EN), `cfmoto_150_aura.json` pack, and CFMOTO Maroc Casablanca/Marrakech showrooms (78 dealers) · `(chat)`
 - [x] **T032** `[M6]` — Pass 4: Google Sign-In dynamic `default_web_client_id` auto-fallback, Yamaha Neo's 4 (50cc petrol) & Yamaha Aerox 4 (50cc) specs, dedicated hero banners, CAD blueprints, and offline model packs · `(chat)`
 - [x] **T031** `[M3]` — Verified Culture Moto gear/IPONE oil/CE jacket/Michelin City Grip 2 catalog & trilingual Brand Engineering Philosophies guide (BMW Motorrad, Yamaha, Honda, KYMCO, SYM) · `(chat)`
@@ -68,9 +64,6 @@ and it also helps people study for the motorcycle licence (permis A).
 - [x] **T029** `[M6]` — Complete SYM Maroc (12 new models), KYMCO Morocco, & YADEA EV catalog enrichment, 125cc+ EFI/Liquid/ABS badges, and single-active-scooter on-demand offline model packs (`packs/models/*.json` + `ModelPackManager`) · `(chat)`
 - [x] **T028** `[M2]` — Automated GitHub Actions APK release workflow (`.github/workflows/release-apk.yml`) with unit-test gate, signed release + fork debug fallback, and community-ready `README.md` · `(chat)`
 - [x] **T027** `[M2]` — Optional Google Account Cloud Backup (`GoogleAuthManager`, `CloudBackupService`, `docs/firestore.rules`, 1 MiB photo-stripping guard, restore preview, debounced auto-backup, and trilingual FR/AR/EN Settings card) · `(chat)`
-- [x] **T026** `[M6]` — Enriched SYM 50cc specs & native `< 4 kW` electric cyclomoteur support (Yadea & TAILG catalog, EV maintenance & battery care, selector filters, Morocco Cyclomoteur legal clarity in FR/EN/AR) · `(chat)`
-- [x] **T020** `[M5]` — Question bank and mock exam for permis A · `(c9b4fd2)`
-- [x] **T009** `[M4]` — A top-up is no longer saved as a full tank, as in v1 · `(5a5a25a)`
 
 ## ❌ Off-Route — Won't Do
 - **T021** — New features in v1 — why not: v1 is paused, all work goes to v2 · `(chat)`

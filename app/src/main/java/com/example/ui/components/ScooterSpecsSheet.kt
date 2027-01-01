@@ -110,15 +110,16 @@ fun ScooterSpecsSheet(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    val lang = com.example.ui.i18n.LocalAppStrings.current.language
                     Text(
-                        text = "${spec.shortPowerLabel} • ${spec.cooling} • ${spec.brand.country}",
+                        text = "${spec.shortPowerLabel} • ${com.example.ui.i18n.MaintenanceLocalizer.localizeCooling(spec.cooling, lang)} • ${com.example.ui.i18n.MaintenanceLocalizer.localizeCountry(spec.brand.country, lang)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
-            if (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs) {
+            if (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs || spec.isHstc) {
                 SpecTechBadgesRow(spec = spec)
             }
 
@@ -193,8 +194,9 @@ fun ScooterSpecsSheet(
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
+                    val lang = com.example.ui.i18n.LocalAppStrings.current.language
                     if (spec.isElectric) {
-                        SpecsSheetRow(cf.specMotor, "${spec.shortPowerLabel} • ${spec.cooling}")
+                        SpecsSheetRow(cf.specMotor, "${spec.shortPowerLabel} • ${com.example.ui.i18n.MaintenanceLocalizer.localizeCooling(spec.cooling, lang)}")
                         if (spec.batteryPackSummary.isNotBlank()) {
                             SpecsSheetRow(cf.specBatteryPack, spec.batteryPackSummary)
                         }

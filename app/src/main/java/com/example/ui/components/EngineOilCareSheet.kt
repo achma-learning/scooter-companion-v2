@@ -273,6 +273,7 @@ fun EngineOilCareSheet(
                             Text("Culture Moto", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
 
+                        val p6 = com.example.ui.i18n.pass6Strings
                         OutlinedButton(
                             onClick = {
                                 val draft = Expense(
@@ -282,7 +283,11 @@ fun EngineOilCareSheet(
                                     category = ExpenseCategory.PARTS.name,
                                     amount = if (isMad) recommendation.approxPriceMad else 0.0,
                                     odometerKm = profile.odometerKm.takeIf { it > 0.0 },
-                                    notes = "${recommendation.viscosity} ${recommendation.standardNote} • ${recommendation.changeVolumeMl} ml change"
+                                    notes = p6.engineOilChangeNoteFmt(
+                                        recommendation.viscosity,
+                                        recommendation.standardNote,
+                                        recommendation.changeVolumeMl
+                                    )
                                 )
                                 onDismiss()
                                 onLogOilExpense(draft)
