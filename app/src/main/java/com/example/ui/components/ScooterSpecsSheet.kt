@@ -1,7 +1,11 @@
 package com.example.ui.components
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -14,14 +18,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.OfflinePin
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -30,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -37,9 +49,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.R
 import com.example.data.catalog.ScooterSpec
+import com.example.data.packs.ActiveModelPack
+import com.example.data.packs.ActiveModelPackState
+import com.example.data.packs.ModelPackSource
 import com.example.ui.i18n.LocalCareFormsStrings
+import com.example.ui.i18n.pass3Strings
 
 /**
  * Read-only specs sheet shown when tapping the Specs button on Home or Care.
@@ -51,12 +66,16 @@ fun ScooterSpecsSheet(
     spec: ScooterSpec,
     year: Int,
     onDismiss: () -> Unit,
-    onViewMaintenanceGuide: () -> Unit
+    onViewMaintenanceGuide: () -> Unit,
+    modelPackState: ActiveModelPackState = ActiveModelPackState(
+        pack = ActiveModelPack.fromCatalogFallback(spec)
+    ),
+    onRefreshModelPack: () -> Unit = {}
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val cf = LocalCareFormsStrings.current
     val previewPainter = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_scooter_specs_moto_1798487209440)
+        painterResource(spec.blueprintRes)
     } else null
 
     ModalBottomSheet(
@@ -92,16 +111,20 @@ fun ScooterSpecsSheet(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${spec.engineCc}cc • ${spec.cooling} • ${spec.brand.country}",
+                        text = "${spec.shortPowerLabel} • ${spec.cooling} • ${spec.brand.country}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
+            if (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs) {
+                SpecTechBadgesRow(spec = spec)
+            }
+
             // Blueprint scooter schematic image
             AsyncImage(
-                model = R.drawable.img_scooter_specs_moto_1798487209440,
+                model = spec.blueprintRes,
                 contentDescription = "${spec.fullName} technical blueprint illustration",
                 placeholder = previewPainter,
                 error = previewPainter,
@@ -117,22 +140,41 @@ fun ScooterSpecsSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                SpecStatPill(
-                    label = cf.specEngine,
-                    value = "${spec.engineCc} cc",
-                    modifier = Modifier.weight(1f)
-                )
-                SpecStatPill(
-                    label = cf.specTank,
-                    value = "${spec.tankCapacityLiters} L",
-                    modifier = Modifier.weight(1f)
-                )
+                if (spec.isElectric) {
+                    SpecStatPill(
+                        label = cf.specMotor,
+                        value = spec.shortPowerLabel,
+                        modifier = Modifier.weight(1f)
+                    )
+                    SpecStatPill(
+                        label = cf.specRangeShortLabel,
+                        value = spec.estimatedRangeKm?.let { "~$it km" } ?: "—",
+                        modifier = Modifier.weight(1f)
+                    )
+                } else {
+                    SpecStatPill(
+                        label = cf.specEngine,
+                        value = "${spec.engineCc} cc",
+                        modifier = Modifier.weight(1f)
+                    )
+                    SpecStatPill(
+                        label = cf.specTank,
+                        value = "${spec.tankCapacityLiters} L",
+                        modifier = Modifier.weight(1f)
+                    )
+                }
                 SpecStatPill(
                     label = cf.specGuideLabel,
                     value = "${spec.maintenanceGuide.size}",
                     modifier = Modifier.weight(1f)
                 )
             }
+
+            // On-Demand Offline Model Pack card
+            ModelPackStatusCard(
+                modelPackState = modelPackState,
+                onRefresh = onRefreshModelPack
+            )
 
             // Detailed specs table
             Surface(
@@ -151,21 +193,53 @@ fun ScooterSpecsSheet(
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
-                    SpecsSheetRow(cf.specTank, "${spec.tankCapacityLiters} L")
-                    if (spec.fuelRecommendation.isNotBlank()) {
-                        SpecsSheetRow(cf.specFuelType, spec.fuelRecommendation)
+                    if (spec.isElectric) {
+                        SpecsSheetRow(cf.specMotor, "${spec.shortPowerLabel} • ${spec.cooling}")
+                        if (spec.batteryPackSummary.isNotBlank()) {
+                            SpecsSheetRow(cf.specBatteryPack, spec.batteryPackSummary)
+                        }
+                        if (spec.batteryChemistry.isNotBlank()) {
+                            SpecsSheetRow(cf.specBatteryChemistry, spec.batteryChemistry)
+                        }
+                        spec.estimatedRangeKm?.let { range ->
+                            SpecsSheetRow(cf.specEstimatedRange, "~$range km")
+                        }
+                        if (spec.chargeTimeHours.isNotBlank()) {
+                            SpecsSheetRow(cf.specChargeTime, spec.chargeTimeHours)
+                        }
+                        spec.maxSpeedKmh?.let { maxSpd ->
+                            SpecsSheetRow(cf.specMaxSpeed, "$maxSpd km/h")
+                        }
+                        if (spec.fuelRecommendation.isNotBlank()) {
+                            SpecsSheetRow(cf.specHomeChargeCost, spec.fuelRecommendation)
+                        }
+                        spec.estimatedOneeCostPer100KmMad?.let { per100 ->
+                            val p3 = pass3Strings
+                            SpecsSheetRow(
+                                label = p3.evVsThermalTitle,
+                                value = p3.evVsThermalFmt(
+                                    String.format(java.util.Locale.US, "%.1f", per100),
+                                    "36"
+                                )
+                            )
+                        }
+                    } else {
+                        SpecsSheetRow(cf.specTank, "${spec.tankCapacityLiters} L")
+                        if (spec.fuelRecommendation.isNotBlank()) {
+                            SpecsSheetRow(cf.specFuelType, spec.fuelRecommendation)
+                        }
+                        SpecsSheetRow(cf.specEngineOilCap, spec.engineOilCapacity)
+                        SpecsSheetRow(cf.specEngineOilSpec, spec.engineOilSpec)
+                        SpecsSheetRow(cf.specGearOil, spec.gearOilSpec)
+                        SpecsSheetRow(cf.specSparkPlug, spec.sparkPlug)
                     }
-                    SpecsSheetRow(cf.specEngineOilCap, spec.engineOilCapacity)
-                    SpecsSheetRow(cf.specEngineOilSpec, spec.engineOilSpec)
-                    SpecsSheetRow(cf.specGearOil, spec.gearOilSpec)
-                    SpecsSheetRow(cf.specSparkPlug, spec.sparkPlug)
                     SpecsSheetRow(cf.specFrontTire, spec.frontTireSize)
                     SpecsSheetRow(cf.specRearTire, spec.rearTireSize)
                     SpecsSheetRow(cf.specTirePressure, spec.tirePressureNote)
                     if (spec.powerTorque.isNotBlank()) {
                         SpecsSheetRow(cf.specPowerTorque, spec.powerTorque)
                     }
-                    if (spec.batterySpec.isNotBlank()) {
+                    if (!spec.isElectric && spec.batterySpec.isNotBlank()) {
                         SpecsSheetRow(cf.specBattery, spec.batterySpec)
                     }
                     if (spec.fuseSpec.isNotBlank()) {
@@ -243,6 +317,171 @@ fun ScooterSpecsSheet(
                 Spacer(Modifier.size(8.dp))
                 Text(cf.viewMaintGuideBtn)
             }
+        }
+    }
+}
+
+@Composable
+fun ModelPackStatusCard(
+    modelPackState: ActiveModelPackState,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val p3 = pass3Strings
+    val context = LocalContext.current
+    val pack = modelPackState.pack ?: return
+    val isDownloaded = pack.source == ModelPackSource.DOWNLOADED_OFFLINE
+
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            1.dp,
+            if (isDownloaded) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+            else MaterialTheme.colorScheme.outlineVariant
+        ),
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("model_pack_status_card")
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    imageVector = if (isDownloaded) Icons.Outlined.OfflinePin else Icons.Outlined.CloudDone,
+                    contentDescription = p3.modelPackTitle,
+                    tint = if (isDownloaded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.size(22.dp)
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = p3.modelPackTitle,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = when {
+                            modelPackState.isSyncing -> p3.modelPackSyncing
+                            isDownloaded -> "${p3.modelPackOfflineReady} • ${p3.modelPackVersionFmt(pack.version, pack.updatedAt)}"
+                            else -> p3.modelPackCatalogFallback
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isDownloaded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                FilledTonalButton(
+                    onClick = onRefresh,
+                    enabled = !modelPackState.isSyncing,
+                    shape = RoundedCornerShape(10.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    modifier = Modifier
+                        .height(48.dp)
+                        .testTag("model_pack_refresh_button")
+                ) {
+                    if (modelPackState.isSyncing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Rounded.Refresh,
+                            contentDescription = p3.modelPackRefreshBtn,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.size(4.dp))
+                        Text(p3.modelPackRefreshBtn, maxLines = 1)
+                    }
+                }
+            }
+
+            if (pack.manualSummary.isNotBlank()) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = p3.modelPackSummaryLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = pack.manualSummary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            if (pack.torqueSpecs.isNotEmpty()) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = p3.modelPackTorqueLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    pack.torqueSpecs.forEach { t ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = t.part,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(0.48f)
+                            )
+                            Text(
+                                text = t.value,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(0.52f)
+                            )
+                        }
+                    }
+                }
+            }
+
+            val firstOfficial = pack.officialUrls.firstOrNull()
+            if (firstOfficial != null) {
+                OutlinedButton(
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(firstOfficial.url))
+                        runCatching { context.startActivity(intent) }
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("model_pack_official_link_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.size(6.dp))
+                    Text(
+                        text = "${p3.modelPackManualLinkBtn} (${firstOfficial.label})",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            Text(
+                text = p3.modelPackSingleCachedHint,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

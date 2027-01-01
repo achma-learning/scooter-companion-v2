@@ -26,6 +26,8 @@ import androidx.compose.material.icons.outlined.OilBarrel
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material.icons.rounded.Autorenew
+import androidx.compose.material.icons.rounded.BatteryChargingFull
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.PlaylistAdd
@@ -61,10 +63,13 @@ import com.example.data.catalog.GearOilRecommendation
 import com.example.data.catalog.MaintenanceGuideItem
 import com.example.data.catalog.ScooterSpec
 import com.example.data.local.InsurancePolicy
+import com.example.data.packs.ActiveModelPackState
 import com.example.data.packs.DrivingLicenceCatalog
 import com.example.data.local.MaintenanceCategory
 import com.example.data.local.MaintenanceTask
 import com.example.ui.components.BrandLogoMark
+import com.example.ui.components.BrandPhilosophiesBannerCard
+import com.example.ui.components.BrandPhilosophiesSheet
 import com.example.ui.components.InsurerLogoMark
 import com.example.ui.components.insurerLogoRes
 import com.example.ui.components.CareEvolutionTreeCard
@@ -77,6 +82,7 @@ import com.example.ui.components.InsuranceAttestationBannerCard
 import com.example.ui.components.InsuranceContinuityCard
 import com.example.ui.components.InsuranceGuideSheet
 import com.example.ui.components.InsuranceKeyNumbersCard
+import com.example.ui.components.ModelPackStatusCard
 import com.example.ui.components.PersonalizedCareSummaryCard
 import com.example.ui.components.ScooterCard
 import com.example.ui.components.SectionHeader
@@ -87,6 +93,7 @@ import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
 import com.example.ui.i18n.garageStrings
+import com.example.ui.i18n.pass3Strings
 import com.example.ui.i18n.permisStrings
 import com.example.ui.i18n.localized
 import com.example.ui.theme.StatusOkGreen
@@ -126,6 +133,8 @@ fun CareScreen(
     onOpenDocuments: () -> Unit,
     onOpenPermis: () -> Unit,
     permisQuestionCount: Int,
+    modelPackState: ActiveModelPackState = ActiveModelPackState(),
+    onRefreshModelPack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val profile = uiState.profile
@@ -137,6 +146,7 @@ fun CareScreen(
     var showInsuranceGuide by remember { mutableStateOf(false) }
     var insuranceGuideInitialTab by remember { mutableIntStateOf(0) }
     var showDrivingLicenceGuide by remember { mutableStateOf(false) }
+    var showBrandPhilosophies by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -241,20 +251,26 @@ fun CareScreen(
                         )
                     }
                 }
-                selectedSpec?.recommendedEngineOilProduct?.let { rec ->
+                if (selectedSpec?.isElectric == true) {
                     item {
-                        EngineOilBannerCard(
-                            recommendation = rec,
-                            onClick = onOpenEngineOilCare
-                        )
+                        EvBatteryCareCard(spec = selectedSpec)
                     }
-                }
-                selectedSpec?.recommendedGearOilProduct?.let { rec ->
-                    item {
-                        TransmissionOilBannerCard(
-                            recommendation = rec,
-                            onClick = onOpenTransmissionCare
-                        )
+                } else {
+                    selectedSpec?.recommendedEngineOilProduct?.let { rec ->
+                        item {
+                            EngineOilBannerCard(
+                                recommendation = rec,
+                                onClick = onOpenEngineOilCare
+                            )
+                        }
+                    }
+                    selectedSpec?.recommendedGearOilProduct?.let { rec ->
+                        item {
+                            TransmissionOilBannerCard(
+                                recommendation = rec,
+                                onClick = onOpenTransmissionCare
+                            )
+                        }
                     }
                 }
                 if (uiState.maintenanceStatuses.isEmpty()) {
@@ -331,7 +347,17 @@ fun CareScreen(
                     item {
                         TechnicalSpecsCard(spec = selectedSpec)
                     }
-                    if (selectedSpec.recommendedEngineOilProduct == null && selectedSpec.recommendedGearOilProduct == null) {
+                    item {
+                        ModelPackStatusCard(
+                            modelPackState = modelPackState,
+                            onRefresh = onRefreshModelPack
+                        )
+                    }
+                    if (selectedSpec.isElectric) {
+                        item {
+                            EvBatteryCareCard(spec = selectedSpec)
+                        }
+                    } else if (selectedSpec.recommendedEngineOilProduct == null && selectedSpec.recommendedGearOilProduct == null) {
                         item {
                             OilTransmissionDefaultRuleCard(spec = selectedSpec)
                         }
@@ -365,6 +391,11 @@ fun CareScreen(
                             distanceUnit = profile.distanceUnit
                         )
                     }
+                }
+                item {
+                    BrandPhilosophiesBannerCard(
+                        onClick = { showBrandPhilosophies = true }
+                    )
                 }
             }
 
@@ -470,7 +501,15 @@ fun CareScreen(
     if (showDrivingLicenceGuide) {
         DrivingLicenceGuideSheet(
             selectedEngineCc = selectedSpec?.engineCc,
+            isElectric = selectedSpec?.isElectric == true,
+            motorPowerKw = selectedSpec?.motorPowerKw,
             onDismiss = { showDrivingLicenceGuide = false }
+        )
+    }
+
+    if (showBrandPhilosophies) {
+        BrandPhilosophiesSheet(
+            onDismiss = { showBrandPhilosophies = false }
         )
     }
 }
@@ -509,7 +548,7 @@ private fun SelectedScooterHeaderCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = cf.changeModelInSettingsFmt(spec.engineCc, spec.cooling),
+                    text = cf.changeModelPowerInSettingsFmt(spec.shortPowerLabel, spec.cooling),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -579,21 +618,43 @@ private fun TechnicalSpecsCard(spec: ScooterSpec) {
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            SpecDetailRow(cf.specTank, "${spec.tankCapacityLiters} L")
-            if (spec.fuelRecommendation.isNotBlank()) {
-                SpecDetailRow(cf.specFuelType, spec.fuelRecommendation)
+            if (spec.isElectric) {
+                SpecDetailRow(cf.specMotor, "${spec.shortPowerLabel} • ${spec.cooling}")
+                if (spec.batteryPackSummary.isNotBlank()) {
+                    SpecDetailRow(cf.specBatteryPack, spec.batteryPackSummary)
+                }
+                if (spec.batteryChemistry.isNotBlank()) {
+                    SpecDetailRow(cf.specBatteryChemistry, spec.batteryChemistry)
+                }
+                spec.estimatedRangeKm?.let { range ->
+                    SpecDetailRow(cf.specEstimatedRange, "~$range km")
+                }
+                if (spec.chargeTimeHours.isNotBlank()) {
+                    SpecDetailRow(cf.specChargeTime, spec.chargeTimeHours)
+                }
+                spec.maxSpeedKmh?.let { maxSpd ->
+                    SpecDetailRow(cf.specMaxSpeed, "$maxSpd km/h")
+                }
+                if (spec.fuelRecommendation.isNotBlank()) {
+                    SpecDetailRow(cf.specHomeChargeCost, spec.fuelRecommendation)
+                }
+            } else {
+                SpecDetailRow(cf.specTank, "${spec.tankCapacityLiters} L")
+                if (spec.fuelRecommendation.isNotBlank()) {
+                    SpecDetailRow(cf.specFuelType, spec.fuelRecommendation)
+                }
+                SpecDetailRow(cf.specEngineOilCap, spec.engineOilCapacity)
+                SpecDetailRow(cf.specEngineOilSpec, spec.engineOilSpec)
+                SpecDetailRow(cf.specGearOil, spec.gearOilSpec)
+                SpecDetailRow(cf.specSparkPlug, spec.sparkPlug)
             }
-            SpecDetailRow(cf.specEngineOilCap, spec.engineOilCapacity)
-            SpecDetailRow(cf.specEngineOilSpec, spec.engineOilSpec)
-            SpecDetailRow(cf.specGearOil, spec.gearOilSpec)
-            SpecDetailRow(cf.specSparkPlug, spec.sparkPlug)
             SpecDetailRow(cf.specFrontTire, spec.frontTireSize)
             SpecDetailRow(cf.specRearTire, spec.rearTireSize)
             SpecDetailRow(cf.specTirePressure, spec.tirePressureNote)
             if (spec.powerTorque.isNotBlank()) {
                 SpecDetailRow(cf.specPowerTorque, spec.powerTorque)
             }
-            if (spec.batterySpec.isNotBlank()) {
+            if (!spec.isElectric && spec.batterySpec.isNotBlank()) {
                 SpecDetailRow(cf.specBattery, spec.batterySpec)
             }
             if (spec.fuseSpec.isNotBlank()) {
@@ -763,6 +824,180 @@ private fun EngineOilBannerCard(
                 contentDescription = "Open engine oil care guide",
                 tint = MaterialTheme.colorScheme.secondary
             )
+        }
+    }
+}
+
+@Composable
+private fun EvBatteryCareCard(spec: ScooterSpec) {
+    val cf = LocalCareFormsStrings.current
+    val p3 = pass3Strings
+    val packKwh = spec.batteryEnergyKwh
+    val oneeCostMad = packKwh?.let { it * 1.40 }
+    val oneePer100KmMad = spec.estimatedOneeCostPer100KmMad
+    val chemistryTip = when {
+        spec.batteryChemistry.contains("sodium", ignoreCase = true) -> cf.evChemistryTipSodium
+        spec.batteryChemistry.contains("graphene", ignoreCase = true) -> cf.evChemistryTipGraphene
+        else -> cf.evChemistryTipLithium
+    }
+
+    ScooterCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("care_ev_battery_card"),
+        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.BatteryChargingFull,
+                        contentDescription = cf.evBatteryCareTitle,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = cf.evBatteryCareBadge,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = cf.evBatteryCareTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = cf.evSocRuleTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = cf.evSocRuleBody,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = cf.evHeatRuleTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                        Text(
+                            text = cf.evHeatRuleBody,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = p3.evStorageRuleTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                        Text(
+                            text = p3.evStorageRuleBody,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (packKwh != null && oneeCostMad != null) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Bolt,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = cf.evOneeCostTitle,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            Text(
+                                text = cf.evOneeCostBodyFmt(
+                                    String.format(java.util.Locale.US, "%.2f kWh", packKwh),
+                                    String.format(java.util.Locale.US, "%.1f", oneeCostMad),
+                                    (spec.estimatedRangeKm ?: 80).toString()
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (oneePer100KmMad != null) {
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("care_ev_vs_50cc_comparison")
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                    ) {
+                                        Text(
+                                            text = p3.evVsThermalTitle,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                        Text(
+                                            text = p3.evVsThermalFmt(
+                                                String.format(java.util.Locale.US, "%.1f", oneePer100KmMad),
+                                                "36"
+                                            ),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    Text(
+                        text = "${cf.evChemistryTipLabel} (${spec.batteryChemistry.ifBlank { "EV" }}): $chemistryTip",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
         }
     }
 }

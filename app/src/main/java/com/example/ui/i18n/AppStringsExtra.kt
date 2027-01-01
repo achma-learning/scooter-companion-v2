@@ -44,6 +44,8 @@ data class ExtraStrings(
     val partialTankBadge: String,
     // Live Fuel Card & Region/Currency Pickers
     val liveFuelTitle: String,
+    val liveEvCardTitle: String,
+    val oneeHomeRefFmt: (String) -> String,
     val checkingDailyFuelsFmt: (String) -> String,
     val dieselLabel: String,
     val evKwhLabel: String,
@@ -146,6 +148,8 @@ private val EnglishExtra = ExtraStrings(
     fullTankBadge = "Full tank",
     partialTankBadge = "Partial",
     liveFuelTitle = "Fuel / Essence Price",
+    liveEvCardTitle = "Home Charging & Energy Rate",
+    oneeHomeRefFmt = { cost -> "ONEE Morocco ref ~1.40 MAD/kWh • Full charge ≈ $cost" },
     checkingDailyFuelsFmt = { c -> "Checking dailyfuels.com for $c…" },
     dieselLabel = "Diesel",
     evKwhLabel = "EV / kWh",
@@ -180,7 +184,7 @@ private val EnglishExtra = ExtraStrings(
     maintenanceGearOther = "Maintenance, Gear & Other",
     insuranceLabel = "Insurance",
     tankPrefix = "Tank",
-    pickModelHint = "Pick Kymco, SYM, Honda, Yamaha, or Zontes for specs & guide",
+    pickModelHint = "Pick Kymco, SYM, Honda, Yamaha, CFMOTO, Zontes, Yadea, or TAILG for specs & guide",
     setPurchaseDateHint = "Set date to personalize time-based care",
     agePrefix = "Age",
     fuelFillUpsCount = "Fuel fill-ups",
@@ -188,7 +192,7 @@ private val EnglishExtra = ExtraStrings(
     maintenanceRemindersCount = "Maintenance reminders",
     insurancePoliciesCount = "Insurance policies",
     totalTrackedSpend = "Total tracked spend",
-    privacyBody = "All fuel logs, receipts, reminders, and policies stay stored strictly on this device. Internet is used only to check fuel reference prices, currency rates, and optional app updates.",
+    privacyBody = "All fuel logs, receipts, reminders, and policies stay stored on this device by default. Internet is used only for fuel reference prices, currency rates, update checks, and optional Google Cloud Backup if you choose to sign in.",
     shareBackupChooser = "Share Backup Summary",
     appUpdatesTitle = "App Updates",
     installedVersionFmt = { v, c -> "Installed: v$v (build $c)" },
@@ -243,6 +247,8 @@ private val FrenchExtra = ExtraStrings(
     fullTankBadge = "Plein complet",
     partialTankBadge = "Partiel",
     liveFuelTitle = "Prix du carburant",
+    liveEvCardTitle = "Recharge maison & tarif énergie",
+    oneeHomeRefFmt = { cost -> "Réf. ONEE Maroc ~1,40 MAD/kWh • Charge complète ≈ $cost" },
     checkingDailyFuelsFmt = { c -> "Recherche dailyfuels.com pour $c…" },
     dieselLabel = "Gasoil",
     evKwhLabel = "Élec. / kWh",
@@ -277,7 +283,7 @@ private val FrenchExtra = ExtraStrings(
     maintenanceGearOther = "Entretien, équipements & divers",
     insuranceLabel = "Assurance",
     tankPrefix = "Réservoir",
-    pickModelHint = "Choisissez Kymco, SYM, Honda, Yamaha ou Zontes pour la fiche et le guide",
+    pickModelHint = "Choisissez Kymco, SYM, Honda, Yamaha, CFMOTO, Zontes, Yadea ou TAILG pour la fiche et le guide",
     setPurchaseDateHint = "Définir la date pour personnaliser les échéances",
     agePrefix = "Âge",
     fuelFillUpsCount = "Pleins enregistrés",
@@ -285,7 +291,7 @@ private val FrenchExtra = ExtraStrings(
     maintenanceRemindersCount = "Rappels d'entretien",
     insurancePoliciesCount = "Contrats d'assurance",
     totalTrackedSpend = "Total suivi",
-    privacyBody = "Tous vos pleins, factures, rappels et assurances restent stockés localement sur cet appareil. Internet sert uniquement aux prix carburant, taux de change et mises à jour.",
+    privacyBody = "Tous vos pleins, factures, rappels et assurances restent stockés sur cet appareil par défaut. Internet sert uniquement aux prix carburant, taux de change, mises à jour et à la sauvegarde Google Cloud si vous choisissez de vous connecter.",
     shareBackupChooser = "Partager le résumé de sauvegarde",
     appUpdatesTitle = "Mises à jour",
     installedVersionFmt = { v, c -> "Installée : v$v (build $c)" },
@@ -326,9 +332,11 @@ private val FrenchExtra = ExtraStrings(
     suggestionGroupLabels = mapOf(
         SuggestionGroup.TOP_CASE to "Top-case",
         SuggestionGroup.HELMET to "Casque",
+        SuggestionGroup.INTERCOM to "Intercom",
         SuggestionGroup.GLOVES to "Gants",
         SuggestionGroup.JACKET to "Blouson",
-        SuggestionGroup.TIRES to "Pneus"
+        SuggestionGroup.TIRES to "Pneus",
+        SuggestionGroup.OIL_CARE to "Huiles & Entretien"
     )
 )
 
@@ -367,6 +375,8 @@ private val ArabicExtra = ExtraStrings(
     fullTankBadge = "خزان ممتلئ",
     partialTankBadge = "جزئي",
     liveFuelTitle = "سعر الوقود / البنزين",
+    liveEvCardTitle = "الشحن المنزلي وتعريفة الكهرباء",
+    oneeHomeRefFmt = { cost -> "مرجع ONEE المغرب ~1.40 درهم/kWh • شحنة كاملة ≈ $cost" },
     checkingDailyFuelsFmt = { c -> "جارٍ فحص dailyfuels.com لـ $c…" },
     dieselLabel = "ديزل / غازوال",
     evKwhLabel = "كهرباء / kWh",
@@ -401,7 +411,7 @@ private val ArabicExtra = ExtraStrings(
     maintenanceGearOther = "الصيانة والتجهيزات وأخرى",
     insuranceLabel = "التأمين",
     tankPrefix = "الخزان",
-    pickModelHint = "اختر Kymco أو SYM أو Honda أو Yamaha أو Zontes للمواصفات والدليل",
+    pickModelHint = "اختر Kymco أو SYM أو Honda أو Yamaha أو CFMOTO أو Zontes أو Yadea أو TAILG للمواصفات والدليل",
     setPurchaseDateHint = "حدد التاريخ لتخصيص الصيانة الزمنية",
     agePrefix = "العمر",
     fuelFillUpsCount = "تعبئات الوقود",
@@ -409,7 +419,7 @@ private val ArabicExtra = ExtraStrings(
     maintenanceRemindersCount = "تذكيرات الصيانة",
     insurancePoliciesCount = "بوليصات التأمين",
     totalTrackedSpend = "إجمالي المصروف",
-    privacyBody = "تبقى جميع السجلات والرسوم والتذكيرات وبوليصات التأمين محفوظة محلياً على جهازك. يُستخدم الإنترنت فقط لأسعار الوقود وأسعار الصرف والتحديثات الاختيارية.",
+    privacyBody = "تبقى جميع السجلات والرسوم والتذكيرات وبوليصات التأمين محفوظة على جهازك بشكل افتراضي. يُستخدم الإنترنت فقط لأسعار الوقود وأسعار الصرف والتحديثات والنسخ الاحتياطي الاختياري عبر Google إذا اخترت تسجيل الدخول.",
     shareBackupChooser = "مشاركة ملخص النسخة الاحتياطية",
     appUpdatesTitle = "تحديثات التطبيق",
     installedVersionFmt = { v, c -> "المثبت: v$v (بناء $c)" },
@@ -450,9 +460,11 @@ private val ArabicExtra = ExtraStrings(
     suggestionGroupLabels = mapOf(
         SuggestionGroup.TOP_CASE to "صندوق خلفي",
         SuggestionGroup.HELMET to "خوذة",
+        SuggestionGroup.INTERCOM to "إنتركوم",
         SuggestionGroup.GLOVES to "قفازات",
         SuggestionGroup.JACKET to "سترة",
-        SuggestionGroup.TIRES to "إطارات"
+        SuggestionGroup.TIRES to "إطارات",
+        SuggestionGroup.OIL_CARE to "الزيوت والعناية"
     )
 )
 

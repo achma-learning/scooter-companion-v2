@@ -1,11 +1,17 @@
 package com.example.ui.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.data.backup.BackupSnapshot
 import com.example.data.catalog.MaintenanceGuideItem
+import com.example.data.catalog.ScooterCatalog
 import com.example.data.catalog.ScooterSpec
+import com.example.data.cloud.CloudBackupCoordinator
+import com.example.data.cloud.CloudBackupService
+import com.example.data.cloud.CloudBackupUiState
+import com.example.data.cloud.GoogleAuthManager
 import com.example.data.fuel.CountryCatalog
 import com.example.data.fuel.CountryOption
 import com.example.data.fuel.CurrencyOption
@@ -18,10 +24,14 @@ import com.example.data.local.MaintenanceTask
 import com.example.data.local.ScooterProfile
 import com.example.data.local.ServiceRecord
 import com.example.data.local.VehicleDocument
+import com.example.data.packs.ActiveModelPack
+import com.example.data.packs.ActiveModelPackState
+import com.example.data.packs.ModelPackManager
 import com.example.data.repository.ScooterRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -35,10 +45,29 @@ private data class FuelCheckUiState(
 
 class ScooterViewModel(
     private val repository: ScooterRepository,
-    private val dailyFuelsService: DailyFuelsService = DailyFuelsService()
+    private val dailyFuelsService: DailyFuelsService = DailyFuelsService(),
+    private val authManager: GoogleAuthManager? = null,
+    private val cloudBackupService: CloudBackupService? = null,
+    private val modelPackManager: ModelPackManager? = null
 ) : ViewModel() {
 
     private val fuelCheckState = MutableStateFlow(FuelCheckUiState())
+    private val _activeModelPack = MutableStateFlow(ActiveModelPackState())
+    val activeModelPack: StateFlow<ActiveModelPackState> = _activeModelPack.asStateFlow()
+
+    private val cloudCoordinator: CloudBackupCoordinator? =
+        if (authManager != null && cloudBackupService != null) {
+            CloudBackupCoordinator(
+                authManager = authManager,
+                backupService = cloudBackupService,
+                snapshotProvider = { repository.buildBackupSnapshot() },
+                restoreHandler = { restoreBackup(it) },
+                scope = viewModelScope
+            )
+        } else null
+
+    val cloudBackupState: StateFlow<CloudBackupUiState> =
+        cloudCoordinator?.uiState ?: MutableStateFlow(CloudBackupUiState())
 
     private val logbookState = combine(
         repository.insurancePolicies,
@@ -91,6 +120,61 @@ class ScooterViewModel(
                         refreshFuelPrice(countryCode = countryCode, currencyCode = currencyCode)
                     }
                 }
+        }
+
+        // Automatically sync the active scooter's on-demand offline model pack
+        // and prune any older cached model packs whenever the active model changes.
+        viewModelScope.launch {
+            repository.profile
+                .map { it.catalogId }
+                .distinctUntilChanged()
+                .collect { catalogId ->
+                    val spec = ScooterCatalog.findById(catalogId)
+                    if (spec == null) {
+                        modelPackManager?.pruneOtherPacks(keepModelId = null)
+                        _activeModelPack.value = ActiveModelPackState()
+                    } else {
+                        syncModelPackFor(spec, forceRefresh = false)
+                    }
+                }
+        }
+
+        // Observe meaningful local garage mutations (excluding live fuel price cache refreshes)
+        // for optional debounced background cloud auto-backup.
+        if (cloudCoordinator != null) {
+            viewModelScope.launch {
+                var initialized = false
+                dataState
+                    .map { state ->
+                        val stableProfile = state.profile.copy(
+                            cachedFuelPriceUsd = null,
+                            cachedFuelPriceLocal = null,
+                            cachedDieselPriceUsd = null,
+                            cachedEvPriceUsd = null,
+                            cachedFxRate = null,
+                            cachedFuelDataDate = null,
+                            cachedFuelUpdatedAt = null,
+                            cachedFuelSource = null
+                        )
+                        listOf(
+                            stableProfile,
+                            state.rawFuelLogs,
+                            state.expenses,
+                            state.maintenanceStatuses.map { it.task },
+                            state.insuranceStatuses.map { it.policy },
+                            state.serviceRecords,
+                            state.documents
+                        )
+                    }
+                    .distinctUntilChanged()
+                    .collect {
+                        if (initialized) {
+                            cloudCoordinator.notifyLocalDataChanged()
+                        } else {
+                            initialized = true
+                        }
+                    }
+            }
         }
     }
 
@@ -309,6 +393,36 @@ class ScooterViewModel(
 
     suspend fun buildJsonBackup(): String = repository.exportJsonBackup()
 
+    suspend fun buildBackupSnapshot(): BackupSnapshot = repository.buildBackupSnapshot()
+
+    fun signInWithGoogle(hostContext: Context) {
+        cloudCoordinator?.signIn(hostContext)
+    }
+
+    fun signOutFromGoogle(hostContext: Context) {
+        cloudCoordinator?.signOut(hostContext)
+    }
+
+    fun backupToCloudNow() {
+        cloudCoordinator?.backupNow()
+    }
+
+    fun requestCloudRestorePreview() {
+        cloudCoordinator?.requestRestorePreview()
+    }
+
+    fun confirmCloudRestore() {
+        cloudCoordinator?.confirmRestore()
+    }
+
+    fun dismissCloudRestorePreview() {
+        cloudCoordinator?.dismissRestorePreview()
+    }
+
+    fun setCloudAutoBackupEnabled(enabled: Boolean) {
+        cloudCoordinator?.setAutoBackupEnabled(enabled)
+    }
+
     /** Replaces the garage with an already decoded (and confirmed) save file. */
     suspend fun restoreBackup(snapshot: BackupSnapshot): Result<Unit> = runCatching {
         repository.restore(snapshot)
@@ -318,11 +432,50 @@ class ScooterViewModel(
     /** Goes up after each restore, so pictures kept in files reload. */
     val restoreCount = MutableStateFlow(0)
 
-    class Factory(private val repository: ScooterRepository) : ViewModelProvider.Factory {
+    fun refreshActiveModelPack() {
+        val spec = uiState.value.selectedSpec ?: return
+        viewModelScope.launch {
+            syncModelPackFor(spec, forceRefresh = true)
+        }
+    }
+
+    private suspend fun syncModelPackFor(spec: ScooterSpec, forceRefresh: Boolean) {
+        val manager = modelPackManager
+        if (manager == null) {
+            _activeModelPack.value = ActiveModelPackState(
+                isSyncing = false,
+                pack = ActiveModelPack.fromCatalogFallback(spec)
+            )
+            return
+        }
+        val currentPack = _activeModelPack.value.pack?.takeIf { it.modelId == spec.id }
+            ?: ActiveModelPack.fromCatalogFallback(spec)
+        _activeModelPack.value = ActiveModelPackState(isSyncing = true, pack = currentPack)
+        val synced = runCatching { manager.syncForActiveModel(spec, forceRefresh = forceRefresh) }
+            .getOrElse { ActiveModelPack.fromCatalogFallback(spec) }
+        _activeModelPack.value = ActiveModelPackState(isSyncing = false, pack = synced)
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        authManager?.dispose()
+    }
+
+    class Factory(
+        private val repository: ScooterRepository,
+        private val authManager: GoogleAuthManager? = null,
+        private val cloudBackupService: CloudBackupService? = null,
+        private val modelPackManager: ModelPackManager? = null
+    ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             if (modelClass.isAssignableFrom(ScooterViewModel::class.java)) {
-                return ScooterViewModel(repository) as T
+                return ScooterViewModel(
+                    repository = repository,
+                    authManager = authManager,
+                    cloudBackupService = cloudBackupService,
+                    modelPackManager = modelPackManager
+                ) as T
             }
             throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }

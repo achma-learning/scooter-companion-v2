@@ -1,0 +1,27 @@
+{
+  "model_id": "yadea_e8s",
+  "brand": "YADEA",
+  "model": "E8S (E8S-200)",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Best-selling Moroccan electric cyclomoteur (≤ 4 kW, ≤ 45 km/h — Permis AM & cyclomoteur insurance). 2.0 kW nominal / 3.0 kW peak TTFAR hub motor with 72V 38Ah TTFAR Graphene pack (2.74 kWh, ~120 km urban range, ~3.8 MAD/charge ONEE).",
+  "warranty_note": "Distributed by Culture Moto Maroc across 26 cities. Keep Graphene battery topped up after daily rides and never leave stored below 20%.",
+  "oil_and_fluids": "Zero engine oil, zero gear oil, zero spark plug. Hydraulic brake fluid: DOT 4 (flush every 2 years).",
+  "tire_and_pressure": "Front 90/80-12 (2.25 bar cold) • Rear 90/80-12 (2.50 bar cold) — proper pressure directly preserves EV range.",
+  "fuse_and_battery": "72V 38Ah TTFAR Graphene (2.74 kWh) • Main air circuit breaker under seat • 6–8h home 220V charge.",
+  "torque_specs": [
+    { "part": "Hub motor rear axle nuts", "value": "55–65 Nm (check anti-rotation torque washers)" },
+    { "part": "Front axle nut", "value": "45–55 Nm" },
+    { "part": "Brake caliper bolts", "value": "22–26 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Tire Pressure & Fastener Check", "details": "Check 2.25/2.50 bar pressure, hub motor axle nuts, and regen brake lever switches." },
+    { "interval_km": 3000, "task": "Brake Pads & Steering Head", "details": "Inspect front & rear hydraulic disc pads; verify smooth steering bearing." },
+    { "interval_km": 6000, "task": "Battery Health & Connectors", "details": "Inspect charging port, main under-seat air breaker, and wiring harness seals." },
+    { "interval_km": 12000, "task": "Brake Fluid & Wheel Bearings", "details": "Flush DOT 4 brake fluid (every 2 years) and inspect front wheel bearings & tires." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — YADEA", "url": "https://culturemoto.ma/marque-yadea/" },
+    { "label": "Culture Moto — Points de Vente", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}

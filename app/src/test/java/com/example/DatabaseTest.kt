@@ -94,12 +94,17 @@ class DatabaseTest {
 
     @Test
     fun importingReplacesAndCarriesThePhoto() = runBlocking {
+        val sampleJpeg = byteArrayOf(
+            0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xE0.toByte(),
+            0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01
+        )
+        val sampleBase64 = android.util.Base64.encodeToString(sampleJpeg, android.util.Base64.NO_WRAP)
         repository.restore(fixture("v1-agility-companion.json"))
-        repository.restore(fixture("v1-scooter-companion.json").copy(photoBase64 = "AQID"))
+        repository.restore(fixture("v1-scooter-companion.json").copy(photoBase64 = sampleBase64))
         assertEquals(2, db.fuelLogDao().getAllOnce().size)
         assertEquals("Bleu", repository.profile.first().name)
-        assertArrayEquals(byteArrayOf(1, 2, 3), photos.path()!!.readBytes())
-        assertEquals("AQID", BackupCodec.decode(repository.exportJsonBackup()).photoBase64)
+        assertArrayEquals(sampleJpeg, photos.path()!!.readBytes())
+        assertEquals(sampleBase64, BackupCodec.decode(repository.exportJsonBackup()).photoBase64)
     }
 
     @Test

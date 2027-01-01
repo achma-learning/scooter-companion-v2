@@ -109,9 +109,13 @@ fun CountryGuidesCard(
     val totalCachedCount = remember(cacheVersion) {
         CommunityPackService.listCachedPackCount(context)
     }
-    val recommendedCat = remember(selectedSpec?.engineCc, countryCode) {
+    val recommendedCat = remember(selectedSpec?.id, countryCode) {
         if (countryCode.equals(DrivingLicenceCatalog.BUNDLED_COUNTRY_CODE, ignoreCase = true)) {
-            DrivingLicenceCatalog.recommendedCategoryForCc(selectedSpec?.engineCc)
+            DrivingLicenceCatalog.recommendedCategoryForSpec(
+                engineCc = selectedSpec?.engineCc,
+                isElectric = selectedSpec?.isElectric == true,
+                motorPowerKw = selectedSpec?.motorPowerKw
+            )
         } else {
             null
         }
@@ -558,8 +562,11 @@ private fun DownloadedCountryPackSheet(
                 pack.emergencyNumbers.forEach { (number, label) ->
                     OutlinedButton(
                         onClick = {
-                            runCatching {
-                                context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number")))
+                            val cleanNumber = number.filter { it.isDigit() || it in "+- " }.trim()
+                            if (cleanNumber.isNotEmpty()) {
+                                runCatching {
+                                    context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$cleanNumber")))
+                                }
                             }
                         },
                         shape = RoundedCornerShape(10.dp),
@@ -573,7 +580,7 @@ private fun DownloadedCountryPackSheet(
                     }
                 }
             }
-            if (pack.sourceUrl.isNotBlank()) {
+            if (pack.sourceUrl.startsWith("https://")) {
                 OutlinedButton(
                     onClick = {
                         runCatching {

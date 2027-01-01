@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.LocalGasStation
 import androidx.compose.material.icons.rounded.OfflinePin
@@ -47,6 +48,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.example.R
 import com.example.ui.components.BrandHeaderPill
 import com.example.ui.components.BudgetCard
@@ -231,11 +234,12 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                val isElectric = uiState.selectedSpec?.isElectric == true
                 QuickActionChip(
-                    label = s.quickFuel,
-                    icon = Icons.Rounded.LocalGasStation,
-                    tint = MaterialTheme.colorScheme.secondary,
-                    onClick = onQuickFuel,
+                    label = if (isElectric) s.quickCharge else s.quickFuel,
+                    icon = if (isElectric) Icons.Rounded.Bolt else Icons.Rounded.LocalGasStation,
+                    tint = if (isElectric) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                    onClick = if (isElectric) onQuickExpense else onQuickFuel,
                     testTag = "quick_fuel_button",
                     modifier = Modifier.weight(1f)
                 )
@@ -574,8 +578,28 @@ private fun HeroGarageCard(
 ) {
     val profile = uiState.profile
     val xs = LocalExtraStrings.current
+    val context = LocalContext.current
+    val selectedSpec = uiState.selectedSpec
+    val defaultHeroRes = selectedSpec?.heroImageRes ?: R.drawable.img_scooter_hero_1798421209720
+    val heroModel: Any = remember(photo, photo?.lastModified(), photo?.length(), defaultHeroRes) {
+        if (photo != null) {
+            val cacheKey = "${photo.absolutePath}:${photo.lastModified()}:${photo.length()}"
+            ImageRequest.Builder(context)
+                .data(photo)
+                .memoryCacheKey(cacheKey)
+                .diskCacheKey(cacheKey)
+                .build()
+        } else {
+            defaultHeroRes
+        }
+    }
+    val heroContentDescription = when {
+        photo != null -> profile.name
+        selectedSpec?.heroImageRes != null -> selectedSpec.fullName
+        else -> "Modern urban scooter parked at dusk"
+    }
     val previewPainter = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_scooter_hero_1798421209720)
+        painterResource(defaultHeroRes)
     } else null
 
     Surface(
@@ -587,8 +611,8 @@ private fun HeroGarageCard(
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             AsyncImage(
-                model = photo ?: R.drawable.img_scooter_hero_1798421209720,
-                contentDescription = if (photo != null) profile.name else "Modern urban scooter parked at dusk",
+                model = heroModel,
+                contentDescription = heroContentDescription,
                 placeholder = previewPainter,
                 error = previewPainter,
                 contentScale = ContentScale.Crop,
@@ -814,7 +838,7 @@ private fun ScooterSpecsButtonCard(
         }
     } else {
         val previewPainter = if (LocalInspectionMode.current) {
-            painterResource(R.drawable.img_scooter_specs_moto_1798487209440)
+            painterResource(selectedSpec.blueprintRes)
         } else null
 
         ScooterCard(
@@ -844,7 +868,12 @@ private fun ScooterSpecsButtonCard(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "${selectedSpec.engineCc}cc • ${selectedSpec.tankCapacityLiters} L tank • ${selectedSpec.frontTireSize} / ${selectedSpec.rearTireSize}",
+                            text = if (selectedSpec.isElectric) {
+                                val rangePart = selectedSpec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
+                                "${selectedSpec.shortPowerLabel} • ${selectedSpec.batteryPackSummary}$rangePart"
+                            } else {
+                                "${selectedSpec.engineCc}cc • ${selectedSpec.tankCapacityLiters} L tank • ${selectedSpec.frontTireSize} / ${selectedSpec.rearTireSize}"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -872,7 +901,7 @@ private fun ScooterSpecsButtonCard(
                         .clip(RoundedCornerShape(14.dp))
                 ) {
                     AsyncImage(
-                        model = R.drawable.img_scooter_specs_moto_1798487209440,
+                        model = selectedSpec.blueprintRes,
                         contentDescription = "${selectedSpec.fullName} specs illustration",
                         placeholder = previewPainter,
                         error = previewPainter,
@@ -887,7 +916,12 @@ private fun ScooterSpecsButtonCard(
                             .padding(10.dp)
                     ) {
                         Text(
-                            text = "${selectedSpec.cooling} • Oil ${selectedSpec.engineOilCapacity.substringBefore(" (")}",
+                            text = if (selectedSpec.isElectric) {
+                                val rangePart = selectedSpec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
+                                "${selectedSpec.batteryPackSummary}$rangePart"
+                            } else {
+                                "${selectedSpec.cooling} • Oil ${selectedSpec.engineOilCapacity.substringBefore(" (")}"
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = HeroAccentMint,
                             maxLines = 1,

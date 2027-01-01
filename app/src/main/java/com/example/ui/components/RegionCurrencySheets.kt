@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.LocalGasStation
@@ -60,6 +61,7 @@ import com.example.data.fuel.DailyFuelsService
 import com.example.ui.i18n.ExtraStrings
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.pass3Strings
 import com.example.ui.viewmodel.ScooterUiState
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -78,6 +80,8 @@ fun LiveFuelPriceCard(
     val country = remember(profile.countryCode) {
         CountryCatalog.countryByCode(profile.countryCode)
     }
+    val selectedSpec = uiState.selectedSpec
+    val isElectric = selectedSpec?.isElectric == true
     val unitPrice = uiState.liveFuelPricePerUnit
     val usdPerUnit = profile.cachedFuelPriceUsd?.let {
         if (profile.volumeUnit.equals("gal", ignoreCase = true)) it * 3.78541 else it
@@ -109,19 +113,22 @@ fun LiveFuelPriceCard(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.secondaryContainer),
+                            .background(
+                                if (isElectric) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.secondaryContainer
+                            ),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.LocalGasStation,
-                            contentDescription = "Fuel price",
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            imageVector = if (isElectric) Icons.Rounded.Bolt else Icons.Rounded.LocalGasStation,
+                            contentDescription = if (isElectric) "Charging rate" else "Fuel price",
+                            tint = if (isElectric) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = xs.liveFuelTitle,
+                            text = if (isElectric) xs.liveEvCardTitle else xs.liveFuelTitle,
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1,
@@ -275,6 +282,40 @@ fun LiveFuelPriceCard(
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (isElectric && selectedSpec != null) {
+                    val packKwh = selectedSpec.batteryEnergyKwh
+                    val per100Mad = selectedSpec.estimatedOneeCostPer100KmMad
+                    if (packKwh != null) {
+                        val p3 = pass3Strings
+                        val estMad = packKwh * 1.40
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Text(
+                                    text = xs.oneeHomeRefFmt(String.format(java.util.Locale.US, "%.1f MAD", estMad)),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                                if (per100Mad != null) {
+                                    Text(
+                                        text = p3.evVsThermalFmt(
+                                            String.format(java.util.Locale.US, "%.1f", per100Mad),
+                                            "36"
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f)
                                     )
                                 }
                             }

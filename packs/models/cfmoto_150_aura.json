@@ -1,0 +1,30 @@
+{
+  "model_id": "cfmoto_150_aura",
+  "brand": "CFMOTO",
+  "model": "150 AURA",
+  "version": "1.0.0",
+  "updated_at": "2027-01-01",
+  "manual_summary": "Official CFMOTO Maroc neo-retro 150cc scooter: 149.5 cm³ single-cylinder liquid-cooled 4-valve EFI Euro V+ engine (58.3 × 56 mm, 11.6:1 compression), 11.8 kW (~16.0 CH) @ 8,500 rpm, 14.3 Nm @ 6,500 rpm, dry centrifugal CVT, 8 L tank, 770 mm seat height, 132 kg kerb weight, Dual-Channel ABS (AV/AR) + TCS.",
+  "warranty_note": "Official CFMOTO Maroc network (Casablanca Belvédère & Marrakech Av. Prince My Abdellah — SAV & Pièces +212 6 66 19 37 04). Complete the 1,000 km break-in service and follow 3,000–4,000 km oil changes.",
+  "oil_and_fluids": "Engine oil: 0.80 L change / 0.90 L dry SAE 10W-40 API SN (IPONE R4000 RS 10W-40) • Final gear oil: 0.12 L SAE 80W-90 API GL-5 (IPONE Transcoot 125 ml) • Coolant: silicate-free ethylene-glycol • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 120/70-12 (2.0 bar cold) • Rear 120/70-12 (2.25 bar solo / 2.50 bar with passenger). Recommended Morocco upgrade: Michelin City Grip 2 120/70-12.",
+  "fuse_and_battery": "12V 7Ah AGM / MF (YTX7A-BS) • Fuses: 20A main / 15A EFI & ABS / 10A lighting • Spark plug: NGK CPR8EA-9 (0.8–0.9 mm).",
+  "torque_specs": [
+    { "part": "Engine oil drain plug", "value": "20–25 Nm (clean mesh screen)" },
+    { "part": "Final gear oil drain & fill plugs", "value": "12–15 Nm" },
+    { "part": "Spark plug (NGK CPR8EA-9)", "value": "11–13 Nm" },
+    { "part": "Front & rear axle nuts", "value": "55–65 Nm (front) / 105–115 Nm (rear)" },
+    { "part": "Brake caliper mounting bolts", "value": "24–28 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Service", "details": "Replace engine oil (0.80 L 10W-40) & final gear oil (0.12 L 80W-90), clean oil screen, check coolant, ABS/TCS sensors, and fasteners." },
+    { "interval_km": 3500, "task": "Engine Oil Change", "details": "Replace 0.80 L SAE 10W-40 API SN every 3,000–4,000 km; clean oil strainer mesh." },
+    { "interval_km": 4000, "task": "Air Filter & CVT Foam", "details": "Clean air element & CVT cooling intake every 4,000 km; replace at 8,000 km." },
+    { "interval_km": 6000, "task": "Final Gear Oil", "details": "Drain & refill 0.12 L SAE 80W-90 API GL-5 on level ground." },
+    { "interval_km": 8000, "task": "Spark Plug & 4V Clearance", "details": "Replace NGK CPR8EA-9 and inspect intake/exhaust valve clearance cold." },
+    { "interval_km": 15000, "task": "CVT Belt, Rollers & Coolant Flush", "details": "Replace dry centrifugal CVT drive belt & rollers; flush radiator coolant & DOT 4 brake fluid every 2 years." }
+  ],
+  "official_urls": [
+    { "label": "CFMOTO Maroc — 150 AURA", "url": "https://cfmoto.ma/modeles/motocycle/scooter/150-aura" }
+  ]
+}

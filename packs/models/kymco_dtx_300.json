@@ -1,0 +1,28 @@
+{
+  "model_id": "kymco_dtx_300",
+  "brand": "KYMCO",
+  "model": "DTX 300",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Adventure-crossover maxi-scooter distributed by Culture Moto Maroc (67 900 DH; 321 cc 4V liquid-cooled EFI, 28.2 CH, ~3.7 L/100 km, 12.5 L tank) with Keyless ignition, TCS traction control, dual-channel ABS, and dual-purpose adventure tires.",
+  "warranty_note": "Official KYMCO Morocco network via Culture Moto. Pair with the GIVI DTX 360 high windscreen (1 200 MAD) for long highway stretches.",
+  "oil_and_fluids": "Engine: 1.3 L change / 1.5 L with filter (SAE 10W-40, IPONE R4000 RS 100 MAD/L — buy 2× 1 L) • Gear: 0.21 L (SAE 80W-90, IPONE Trans 4 111 MAD) • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 120/80-14 (2.0 bar) • Rear 150/70-13 (2.25–2.5 bar).",
+  "fuse_and_battery": "12V 10Ah MF (YTX12-BS) • Keyless fob CR2032 spare cell • Spark plug: NGK CR7E.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "24–28 Nm" },
+    { "part": "Gear oil drain & filler bolts", "value": "12–15 Nm" },
+    { "part": "Rear axle nut", "value": "110–130 Nm" },
+    { "part": "Spark plug (NGK CR7E)", "value": "10–12 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Oil & TCS/ABS Check", "details": "Replace 1.5 L SAE 10W-40 + filter + 0.21 L gear oil; verify ABS & TCS sensors." },
+    { "interval_km": 5000, "task": "Engine Oil & Filter", "details": "1.3–1.5 L SAE 10W-40 synthetic + oil filter." },
+    { "interval_km": 10000, "task": "Gear Oil, Air Filter & Plug", "details": "0.21 L SAE 80W-90 gear oil, air filter element (clean earlier on dusty pistes), NGK CR7E." },
+    { "interval_km": 20000, "task": "CVT Belt, Coolant & DOT 4", "details": "Replace CVT belt & rollers; flush coolant & DOT 4 brake fluid." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — KYMCO", "url": "https://culturemoto.ma/marque-kymco/" },
+    { "label": "GIVI Pare-brise DTX 360 (1 200 MAD)", "url": "https://culturemoto.ma/product/windscreen-kymco-dtx-360/" }
+  ]
+}

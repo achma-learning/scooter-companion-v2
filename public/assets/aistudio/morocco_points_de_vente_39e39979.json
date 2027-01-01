@@ -1,0 +1,1276 @@
+{
+  "sourceUrl": "https://culturemoto.ma/points-de-vente/",
+  "updatedAt": "2027-01-01",
+  "totalDealers": 76,
+  "cities": [
+    "Agadir",
+    "Al Hoceima",
+    "Benguerir",
+    "Berkane",
+    "Casablanca",
+    "El Jadida",
+    "El Youssoufia",
+    "Fès",
+    "Guelmim",
+    "Had Soualem",
+    "Inezgane",
+    "Kénitra",
+    "Lissasfa",
+    "Marrakech",
+    "Meknès",
+    "Mohammedia",
+    "Oulad Teima",
+    "Rabat",
+    "Safi",
+    "Salé",
+    "Souk Sebt",
+    "Tanger",
+    "Taza",
+    "Tiznit",
+    "Témara",
+    "Tétouan"
+  ],
+  "dealers": [
+    {
+      "name": "Mot'Art (Atelier & Entretien)",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Workshop"
+      ],
+      "address": "33 Rue Léonard de Vinci, Casablanca",
+      "phones": [
+        "05 22 98 92 61"
+      ],
+      "lat": null,
+      "lng": null,
+      "isShowroom": false,
+      "isWorkshop": true,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mot%27Art+33+Rue+Leonard+de+Vinci+Casablanca",
+      "wazeUrl": ""
+    },
+    {
+      "name": "Showroom - Casablanca 2 Mars",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea",
+        "Givi",
+        "Ipone",
+        "Nolan"
+      ],
+      "address": "110, Boulevard 2 Mars, Quartier des Hôpitaux",
+      "phones": [
+        "+212 5 22 86 04 50",
+        "05 22 86 37 18"
+      ],
+      "lat": 33.575568368072595,
+      "lng": -7.614634914016726,
+      "isShowroom": true,
+      "isWorkshop": true,
+      "mapsUrl": "https://maps.app.goo.gl/2Dxb1rhNYxrY4zYD9",
+      "wazeUrl": "https://waze.com/ul?ll=33.575568368072595,-7.614634914016726&navigate=yes"
+    },
+    {
+      "name": "Showroom - Casablanca El Fida",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "32 Rue Ibnou Zaydoun",
+      "phones": [
+        "+212 5 22 70 04 07"
+      ],
+      "lat": 33.58166075492399,
+      "lng": -7.526315537251294,
+      "isShowroom": true,
+      "isWorkshop": true,
+      "mapsUrl": "https://maps.app.goo.gl/cgLs5cFSeUFvaajQA",
+      "wazeUrl": "https://waze.com/ul?ll=33.58166075492399,-7.526315537251294&navigate=yes"
+    },
+    {
+      "name": "Showroom - Mob Shop marrakech",
+      "city": "Marrakech",
+      "brands": [
+        "Kymco",
+        "Yadea",
+        "Givi",
+        "Ipone",
+        "Nolan"
+      ],
+      "address": "Bd Prince Moulay Abdallah, Lot. 20 – Sidi Abbad",
+      "phones": [
+        "+212 5 24 44 99 16",
+        "05 24 44 99 14",
+        "06 61 93 41 54"
+      ],
+      "lat": 31.65379558634916,
+      "lng": -8.018197816090332,
+      "isShowroom": true,
+      "isWorkshop": true,
+      "mapsUrl": "https://maps.app.goo.gl/4eoA1mM7WrhLiVW46",
+      "wazeUrl": "https://waze.com/ul?ll=31.65379558634916,-8.018197816090332&navigate=yes"
+    },
+    {
+      "name": "Cycle zeloufi aziz",
+      "city": "Berkane",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Centre de berkane",
+      "phones": [
+        "+212 6 66 47 79 45"
+      ],
+      "lat": 34.92250184525399,
+      "lng": -2.33456751772156,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.92250184525399,-2.33456751772156",
+      "wazeUrl": "https://waze.com/ul?ll=34.92250184525399,-2.33456751772156&navigate=yes"
+    },
+    {
+      "name": "Moto racing",
+      "city": "Oulad Teima",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Oulad teima",
+      "phones": [
+        "+212 5 28 52 64 65"
+      ],
+      "lat": 30.39202045427869,
+      "lng": -9.217566613491819,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=30.39202045427869,-9.217566613491819",
+      "wazeUrl": "https://waze.com/ul?ll=30.39202045427869,-9.217566613491819&navigate=yes"
+    },
+    {
+      "name": "Select moto aboukal",
+      "city": "Agadir",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Av moukaouama qi, Rue 2 Mars, Agadir 80000",
+      "phones": [
+        "+212 6 67 53 18 90"
+      ],
+      "lat": 30.416303730860935,
+      "lng": -9.579679798147577,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=30.416303730860935,-9.579679798147577",
+      "wazeUrl": "https://waze.com/ul?ll=30.416303730860935,-9.579679798147577&navigate=yes"
+    },
+    {
+      "name": "Khalifa engins sarl",
+      "city": "Guelmim",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Quartier elfath rue tarouma nr 01",
+      "phones": [
+        "+212 6 67 53 18 90"
+      ],
+      "lat": 28.98696086884896,
+      "lng": -10.057018958034945,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=28.98696086884896,-10.057018958034945",
+      "wazeUrl": "https://waze.com/ul?ll=28.98696086884896,-10.057018958034945&navigate=yes"
+    },
+    {
+      "name": "Mobylette el fida",
+      "city": "Casablanca",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "76 bis bd el fida",
+      "phones": [
+        "+212 5 22 28 08 63"
+      ],
+      "lat": 33.56607691640093,
+      "lng": -7.607670643523652,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.56607691640093,-7.607670643523652",
+      "wazeUrl": "https://waze.com/ul?ll=33.56607691640093,-7.607670643523652&navigate=yes"
+    },
+    {
+      "name": "Moto gs",
+      "city": "Témara",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Imm 32 hay nahda ii av allal ben abdallah magasing rdc",
+      "phones": [
+        "+212 6 61 37 80 32"
+      ],
+      "lat": 33.924902700705225,
+      "lng": -6.903201313491822,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.924902700705225,-6.903201313491822",
+      "wazeUrl": "https://waze.com/ul?ll=33.924902700705225,-6.903201313491822&navigate=yes"
+    },
+    {
+      "name": "E-ride",
+      "city": "Meknès",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Mag n 2 sis au rdc nejoua 2 rue saadiyine vn",
+      "phones": [
+        "+212 06 63 26 66 86"
+      ],
+      "lat": 33.89314791075311,
+      "lng": -5.521391213491822,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.89314791075311,-5.521391213491822",
+      "wazeUrl": "https://waze.com/ul?ll=33.89314791075311,-5.521391213491822&navigate=yes"
+    },
+    {
+      "name": "Euro cycle / betacycle",
+      "city": "Fès",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "12 rte ben batouta ain chkef",
+      "phones": [],
+      "lat": 34.018639499639704,
+      "lng": -5.006012756344609,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.018639499639704,-5.006012756344609",
+      "wazeUrl": "https://waze.com/ul?ll=34.018639499639704,-5.006012756344609&navigate=yes"
+    },
+    {
+      "name": "Dora moto",
+      "city": "Tétouan",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Av des far res les fleurs n° 463",
+      "phones": [],
+      "lat": 35.581780381339314,
+      "lng": -5.352050372113277,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.581780381339314,-5.352050372113277",
+      "wazeUrl": "https://waze.com/ul?ll=35.581780381339314,-5.352050372113277&navigate=yes"
+    },
+    {
+      "name": "2mk maghreb moto kenitra /keni cycle",
+      "city": "Kénitra",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Rue 6 n 17 qt industriel",
+      "phones": [],
+      "lat": 34.281514505685486,
+      "lng": -6.552333413095379,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.281514505685486,-6.552333413095379",
+      "wazeUrl": "https://waze.com/ul?ll=34.281514505685486,-6.552333413095379&navigate=yes"
+    },
+    {
+      "name": "Fouad moto",
+      "city": "Marrakech",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Massira 2 bloc b 269",
+      "phones": [
+        "+212 6 62 28 31 32"
+      ],
+      "lat": 31.638827423785436,
+      "lng": -8.059578670812131,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.638827423785436,-8.059578670812131",
+      "wazeUrl": "https://waze.com/ul?ll=31.638827423785436,-8.059578670812131&navigate=yes"
+    },
+    {
+      "name": "Express ecomoto",
+      "city": "Inezgane",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "136 RUE ASSA",
+      "phones": [
+        "+212 5 29 78 32 77"
+      ],
+      "lat": 30.35557275079794,
+      "lng": -9.53705491639405,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=30.35557275079794,-9.53705491639405",
+      "wazeUrl": "https://waze.com/ul?ll=30.35557275079794,-9.53705491639405&navigate=yes"
+    },
+    {
+      "name": "Sniper",
+      "city": "Souk Sebt",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Lot beni moussa n 90 souk sebt oulad nemma",
+      "phones": [],
+      "lat": 32.2951577373596,
+      "lng": -6.699772552407729,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=32.2951577373596,-6.699772552407729",
+      "wazeUrl": "https://waze.com/ul?ll=32.2951577373596,-6.699772552407729&navigate=yes"
+    },
+    {
+      "name": "Sipo",
+      "city": "Marrakech",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "345 Al Massar Route De Safi",
+      "phones": [],
+      "lat": 31.675725978241502,
+      "lng": -8.036262968578932,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.675725978241502,-8.036262968578932",
+      "wazeUrl": "https://waze.com/ul?ll=31.675725978241502,-8.036262968578932&navigate=yes"
+    },
+    {
+      "name": "Motorelm",
+      "city": "Benguerir",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Mgs hay riad 01 n 17 ben guerir",
+      "phones": [
+        "+212 6 17 00 11 49"
+      ],
+      "lat": 32.23101935176262,
+      "lng": -7.949014729360966,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=32.23101935176262,-7.949014729360966",
+      "wazeUrl": "https://waze.com/ul?ll=32.23101935176262,-7.949014729360966&navigate=yes"
+    },
+    {
+      "name": "Radio al majd arfa nadia",
+      "city": "El Youssoufia",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Rue imam malik qu administratif",
+      "phones": [],
+      "lat": 32.25167800248236,
+      "lng": -8.520915280784324,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=32.25167800248236,-8.520915280784324",
+      "wazeUrl": "https://waze.com/ul?ll=32.25167800248236,-8.520915280784324&navigate=yes"
+    },
+    {
+      "name": "Cycle etablissement youka",
+      "city": "Marrakech",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Hay mohammadia n 6 inn 10 lot bakkar",
+      "phones": [],
+      "lat": 31.653291549935847,
+      "lng": -7.989469188612859,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.653291549935847,-7.989469188612859",
+      "wazeUrl": "https://waze.com/ul?ll=31.653291549935847,-7.989469188612859&navigate=yes"
+    },
+    {
+      "name": "Ariha electrocycle",
+      "city": "Marrakech",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "61 av bab ghmate medina",
+      "phones": [
+        "+212 6 68 16 75 60"
+      ],
+      "lat": 31.626503648545743,
+      "lng": -7.973292869150008,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.626503648545743,-7.973292869150008",
+      "wazeUrl": "https://waze.com/ul?ll=31.626503648545743,-7.973292869150008&navigate=yes"
+    },
+    {
+      "name": "Station du cycle",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "365 bd el fida",
+      "phones": [],
+      "lat": 33.56958396205212,
+      "lng": -7.602511634829473,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.56958396205212,-7.602511634829473",
+      "wazeUrl": "https://waze.com/ul?ll=33.56958396205212,-7.602511634829473&navigate=yes"
+    },
+    {
+      "name": "Kaddach services",
+      "city": "Al Hoceima",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "Hay i n 02 rue al hoceima bni bouayachal hoceima",
+      "phones": [],
+      "lat": 35.10276122656888,
+      "lng": -3.842854742462711,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.10276122656888,-3.842854742462711",
+      "wazeUrl": "https://waze.com/ul?ll=35.10276122656888,-3.842854742462711&navigate=yes"
+    },
+    {
+      "name": "Salama moto",
+      "city": "Tiznit",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "13 bd zarktouni",
+      "phones": [],
+      "lat": 29.696901,
+      "lng": -9.733198,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=29.696901,-9.733198",
+      "wazeUrl": "https://waze.com/ul?ll=29.696901,-9.733198&navigate=yes"
+    },
+    {
+      "name": "Equipement moustakbal/jka moto shop",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Lot moustakbal sidi maarouf",
+      "phones": [],
+      "lat": 33.52910934626942,
+      "lng": -7.646758485065108,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.52910934626942,-7.646758485065108",
+      "wazeUrl": "https://waze.com/ul?ll=33.52910934626942,-7.646758485065108&navigate=yes"
+    },
+    {
+      "name": "Cicotlas",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "66 Rue de Karachi",
+      "phones": [],
+      "lat": 33.59293527564493,
+      "lng": -7.606481271163939,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.59293527564493,-7.606481271163939",
+      "wazeUrl": "https://waze.com/ul?ll=33.59293527564493,-7.606481271163939&navigate=yes"
+    },
+    {
+      "name": "Mt Moto",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "199 Boulevard Oued Eddaoura, Azhari 1, Oulfa",
+      "phones": [
+        "+212 6 75 53 63 42"
+      ],
+      "lat": 33.54851393663946,
+      "lng": -7.683853136770632,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.54851393663946,-7.683853136770632",
+      "wazeUrl": "https://waze.com/ul?ll=33.54851393663946,-7.683853136770632&navigate=yes"
+    },
+    {
+      "name": "Kamel Motocycle",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Av stendhal res ben ber n° 34",
+      "phones": [
+        "+212 5 22 25 19 73"
+      ],
+      "lat": 33.57824181247566,
+      "lng": -7.629587404199577,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.57824181247566,-7.629587404199577",
+      "wazeUrl": "https://waze.com/ul?ll=33.57824181247566,-7.629587404199577&navigate=yes"
+    },
+    {
+      "name": "Kamel Motocycle Taza",
+      "city": "Taza",
+      "brands": [
+        "Yadea"
+      ],
+      "address": "244 bloc 1 hay al adarissa",
+      "phones": [],
+      "lat": 34.2105603,
+      "lng": -3.9980485,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.2105603,-3.9980485",
+      "wazeUrl": "https://waze.com/ul?ll=34.2105603,-3.9980485&navigate=yes"
+    },
+    {
+      "name": "Miza Equipement",
+      "city": "Safi",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "Bd hassan ii jrifat 46000",
+      "phones": [
+        "+212 5 24 62 04 68"
+      ],
+      "lat": 32.29367550588791,
+      "lng": -9.22085673983822,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=32.29367550588791,-9.22085673983822",
+      "wazeUrl": "https://waze.com/ul?ll=32.29367550588791,-9.22085673983822&navigate=yes"
+    },
+    {
+      "name": "Moto Leader",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Hay drissia 1 rue 12 n 50",
+      "phones": [],
+      "lat": 33.56524426763546,
+      "lng": -7.5934885023773235,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.56524426763546,-7.5934885023773235",
+      "wazeUrl": "https://waze.com/ul?ll=33.56524426763546,-7.5934885023773235&navigate=yes"
+    },
+    {
+      "name": "Ets Noureddine",
+      "city": "Marrakech",
+      "brands": [
+        "Kymco",
+        "Yadea"
+      ],
+      "address": "432 rue boutouil kasbah",
+      "phones": [],
+      "lat": 31.628674,
+      "lng": -7.992047,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.628674,-7.992047",
+      "wazeUrl": "https://waze.com/ul?ll=31.628674,-7.992047&navigate=yes"
+    },
+    {
+      "name": "Ets Samouh",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "67-69 bd khouribga",
+      "phones": [],
+      "lat": 33.59006696564931,
+      "lng": -7.604889963754273,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.59006696564931,-7.604889963754273",
+      "wazeUrl": "https://waze.com/ul?ll=33.59006696564931,-7.604889963754273&navigate=yes"
+    },
+    {
+      "name": "Elta Espace",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "88 bd abdellah senhaji hay el amal i",
+      "phones": [],
+      "lat": 33.57085143779753,
+      "lng": -7.593187779098513,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.57085143779753,-7.593187779098513",
+      "wazeUrl": "https://waze.com/ul?ll=33.57085143779753,-7.593187779098513&navigate=yes"
+    },
+    {
+      "name": "GMC MOB (General Motocycle)",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "93 Av. Lalla Yacout, Casablanca 20250",
+      "phones": [
+        "06 77 71 86 70",
+        "06 61 97 79 37"
+      ],
+      "lat": 33.59045845015614,
+      "lng": -7.611556117665663,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.59045845015614,-7.611556117665663",
+      "wazeUrl": "https://waze.com/ul?ll=33.59045845015614,-7.611556117665663&navigate=yes"
+    },
+    {
+      "name": "Cycle Abdelmalek Essaidi",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Bd forces auxilliaires n° 85 bournazil",
+      "phones": [],
+      "lat": 33.575636809876286,
+      "lng": -7.555954474498023,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.575636809876286,-7.555954474498023",
+      "wazeUrl": "https://waze.com/ul?ll=33.575636809876286,-7.555954474498023&navigate=yes"
+    },
+    {
+      "name": "Equipement Jura",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Rue de jura",
+      "phones": [],
+      "lat": 33.58195091768193,
+      "lng": -7.633998325656136,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.58195091768193,-7.633998325656136",
+      "wazeUrl": "https://waze.com/ul?ll=33.58195091768193,-7.633998325656136&navigate=yes"
+    },
+    {
+      "name": "Cycle Inara",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Inara bd elqods n 26",
+      "phones": [],
+      "lat": 33.55184356362959,
+      "lng": -7.561568113052694,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.55184356362959,-7.561568113052694",
+      "wazeUrl": "https://waze.com/ul?ll=33.55184356362959,-7.561568113052694&navigate=yes"
+    },
+    {
+      "name": "Motocycles 2 Mars",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "1141,hay my abdellah ain chouk casa",
+      "phones": [],
+      "lat": 33.54340894535557,
+      "lng": -7.60065039311524,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.54340894535557,-7.60065039311524",
+      "wazeUrl": "https://waze.com/ul?ll=33.54340894535557,-7.60065039311524&navigate=yes"
+    },
+    {
+      "name": "Hard Moto",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Lot sanaa bd tah n 314 ain chock",
+      "phones": [],
+      "lat": 33.53281286074161,
+      "lng": -7.5834013232788084,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.53281286074161,-7.5834013232788084",
+      "wazeUrl": "https://waze.com/ul?ll=33.53281286074161,-7.5834013232788084&navigate=yes"
+    },
+    {
+      "name": "Ab Moto",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "216 lot chaoui bd tah hay el ousra ain chock",
+      "phones": [],
+      "lat": 33.53445367603876,
+      "lng": -7.5796746851806684,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.53445367603876,-7.5796746851806684",
+      "wazeUrl": "https://waze.com/ul?ll=33.53445367603876,-7.5796746851806684&navigate=yes"
+    },
+    {
+      "name": "Espace Salama/ Electro Cycle Afouaar",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "80 rue ifni la gironde",
+      "phones": [],
+      "lat": 33.58419452398187,
+      "lng": -7.598103798672487,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.58419452398187,-7.598103798672487",
+      "wazeUrl": "https://waze.com/ul?ll=33.58419452398187,-7.598103798672487&navigate=yes"
+    },
+    {
+      "name": "Cycle Mohamed Bouziyane",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "751 av med bouziyane hay el baraka",
+      "phones": [],
+      "lat": 33.57279159072889,
+      "lng": -7.537551546557619,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.57279159072889,-7.537551546557619",
+      "wazeUrl": "https://waze.com/ul?ll=33.57279159072889,-7.537551546557619&navigate=yes"
+    },
+    {
+      "name": "Cyclo Mode Sport",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "120 bis la grande ceinture hay mohamedi",
+      "phones": [],
+      "lat": 33.58405702787785,
+      "lng": -7.552585604199249,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.58405702787785,-7.552585604199249",
+      "wazeUrl": "https://waze.com/ul?ll=33.58405702787785,-7.552585604199249&navigate=yes"
+    },
+    {
+      "name": "Cycle Drissia",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Hay drissia 1 rue 12 n° 22",
+      "phones": [],
+      "lat": 33.566343046765724,
+      "lng": -7.591948267731556,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.566343046765724,-7.591948267731556",
+      "wazeUrl": "https://waze.com/ul?ll=33.566343046765724,-7.591948267731556&navigate=yes"
+    },
+    {
+      "name": "Cyclo El Fadl",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "278 bd smara ain chok",
+      "phones": [],
+      "lat": 33.53713722726667,
+      "lng": -7.587654215869146,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.53713722726667,-7.587654215869146",
+      "wazeUrl": "https://waze.com/ul?ll=33.53713722726667,-7.587654215869146&navigate=yes"
+    },
+    {
+      "name": "Aran Moto",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Idrissia i rue 12 magasin n 14 et 16 casablanca",
+      "phones": [],
+      "lat": 33.568961512915955,
+      "lng": -7.590905440093591,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.568961512915955,-7.590905440093591",
+      "wazeUrl": "https://waze.com/ul?ll=33.568961512915955,-7.590905440093591&navigate=yes"
+    },
+    {
+      "name": "Moto Errahma",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Hdyat errahma gh 3 imm c mag 12 rdc ouled ahmed",
+      "phones": [],
+      "lat": 33.53902609255431,
+      "lng": -7.712143697295276,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.53902609255431,-7.712143697295276",
+      "wazeUrl": "https://waze.com/ul?ll=33.53902609255431,-7.712143697295276&navigate=yes"
+    },
+    {
+      "name": "Omr Bike",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Anassi",
+      "phones": [],
+      "lat": 33.590429361970216,
+      "lng": -7.496216264819331,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.590429361970216,-7.496216264819331",
+      "wazeUrl": "https://waze.com/ul?ll=33.590429361970216,-7.496216264819331&navigate=yes"
+    },
+    {
+      "name": "Mobi Nardo",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Rdc lot n 816 lot mayssane ouled saleh",
+      "phones": [],
+      "lat": 33.42597861695189,
+      "lng": -7.644123400524906,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.42597861695189,-7.644123400524906",
+      "wazeUrl": "https://waze.com/ul?ll=33.42597861695189,-7.644123400524906&navigate=yes"
+    },
+    {
+      "name": "Cycle Hamza Kassimi",
+      "city": "Lissasfa",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Op essalam gh 5 imm 31 apt 8 hay hassani",
+      "phones": [],
+      "lat": 33.533042521855506,
+      "lng": -7.675794245508331,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.533042521855506,-7.675794245508331",
+      "wazeUrl": "https://waze.com/ul?ll=33.533042521855506,-7.675794245508331&navigate=yes"
+    },
+    {
+      "name": "Moto Commerce",
+      "city": "Mohammedia",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Zineb 1 gh 1 lot oued eddahab res hajar bd sebta elia",
+      "phones": [],
+      "lat": 33.69005881011065,
+      "lng": -7.362913004229739,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.69005881011065,-7.362913004229739",
+      "wazeUrl": "https://waze.com/ul?ll=33.69005881011065,-7.362913004229739&navigate=yes"
+    },
+    {
+      "name": "Cycle El Nour",
+      "city": "Rabat",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "Amal 4 n° 357 hay yaacoub al mansour",
+      "phones": [],
+      "lat": 33.97753947879845,
+      "lng": -6.886416713491822,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.97753947879845,-6.886416713491822",
+      "wazeUrl": "https://waze.com/ul?ll=33.97753947879845,-6.886416713491822&navigate=yes"
+    },
+    {
+      "name": "Cycle Essaidi Yahya",
+      "city": "Tanger",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "25 bd mly youssef",
+      "phones": [],
+      "lat": 35.77088557176959,
+      "lng": -5.810163644180298,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.77088557176959,-5.810163644180298",
+      "wazeUrl": "https://waze.com/ul?ll=35.77088557176959,-5.810163644180298&navigate=yes"
+    },
+    {
+      "name": "Trial Sahel",
+      "city": "Had Soualem",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "123 lot elwahda 2 had soualem 26400",
+      "phones": [],
+      "lat": 33.42624920783595,
+      "lng": -7.84980379867249,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.42624920783595,-7.84980379867249",
+      "wazeUrl": "https://waze.com/ul?ll=33.42624920783595,-7.84980379867249&navigate=yes"
+    },
+    {
+      "name": "Motor Bike",
+      "city": "El Jadida",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "N° 81 lot de firdaous bd biranzarane",
+      "phones": [],
+      "lat": 33.230630262770376,
+      "lng": -8.47756565716036,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.230630262770376,-8.47756565716036",
+      "wazeUrl": "https://waze.com/ul?ll=33.230630262770376,-8.47756565716036&navigate=yes"
+    },
+    {
+      "name": "Cycle Bariy",
+      "city": "El Jadida",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "11, place sidi mohammed ben abdellah",
+      "phones": [],
+      "lat": 33.25542383802406,
+      "lng": -8.50338657168885,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.25542383802406,-8.50338657168885",
+      "wazeUrl": "https://waze.com/ul?ll=33.25542383802406,-8.50338657168885&navigate=yes"
+    },
+    {
+      "name": "Cycle Rline Motor",
+      "city": "Casablanca",
+      "brands": [
+        "Kymco"
+      ],
+      "address": "45 rue atlas",
+      "phones": [],
+      "lat": 33.58424994892875,
+      "lng": -7.633939203649205,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.58424994892875,-7.633939203649205",
+      "wazeUrl": "https://waze.com/ul?ll=33.58424994892875,-7.633939203649205&navigate=yes"
+    },
+    {
+      "name": "Cycle Oubakrim à Hay Amal",
+      "city": "Casablanca",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Hay Amal, Casablanca",
+      "phones": [
+        "+212 6 42 76 58 20"
+      ],
+      "lat": 33.57114385881385,
+      "lng": -7.593693202886896,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.57114385881385,-7.593693202886896",
+      "wazeUrl": "https://waze.com/ul?ll=33.57114385881385,-7.593693202886896&navigate=yes"
+    },
+    {
+      "name": "Yo Moto à Hay Moulay Abdellah",
+      "city": "Casablanca",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Hay Moulay Abdellah, Casablanca",
+      "phones": [
+        "+212 6 61 25 70 47"
+      ],
+      "lat": 33.53328408039565,
+      "lng": -7.585152799184319,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.53328408039565,-7.585152799184319",
+      "wazeUrl": "https://waze.com/ul?ll=33.53328408039565,-7.585152799184319&navigate=yes"
+    },
+    {
+      "name": "Garage Rayan à Hay Mohammedi",
+      "city": "Casablanca",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Hay Mohammedi, Casablanca",
+      "phones": [
+        "+212 6 65 06 00 00"
+      ],
+      "lat": 33.5841,
+      "lng": -7.5526,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.5841,-7.5526",
+      "wazeUrl": "https://waze.com/ul?ll=33.5841,-7.5526&navigate=yes"
+    },
+    {
+      "name": "Cycle Ibn Fkih à Souk Korea (Qri3a)",
+      "city": "Casablanca",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Souk Korea (Qri3a), Casablanca",
+      "phones": [
+        "+212 6 65 14 41 33"
+      ],
+      "lat": 33.5923,
+      "lng": -7.6112,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.5923,-7.6112",
+      "wazeUrl": "https://waze.com/ul?ll=33.5923,-7.6112&navigate=yes"
+    },
+    {
+      "name": "Srm à Ain Chok",
+      "city": "Casablanca",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Ain Chok, Casablanca",
+      "phones": [
+        "+212 6 67 78 80 99"
+      ],
+      "lat": 33.54568684805708,
+      "lng": -7.621078484592524,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.54568684805708,-7.621078484592524",
+      "wazeUrl": "https://waze.com/ul?ll=33.54568684805708,-7.621078484592524&navigate=yes"
+    },
+    {
+      "name": "Le coin moto Marrakech",
+      "city": "Marrakech",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Marrakech",
+      "phones": [
+        "+212 6 61 18 71 74"
+      ],
+      "lat": 31.670468903490303,
+      "lng": -8.030571930149733,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=31.670468903490303,-8.030571930149733",
+      "wazeUrl": "https://waze.com/ul?ll=31.670468903490303,-8.030571930149733&navigate=yes"
+    },
+    {
+      "name": "Rafik",
+      "city": "Rabat",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Rabat",
+      "phones": [
+        "+212 6 60 76 55 58"
+      ],
+      "lat": 33.9716,
+      "lng": -6.8498,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.9716,-6.8498",
+      "wazeUrl": "https://waze.com/ul?ll=33.9716,-6.8498&navigate=yes"
+    },
+    {
+      "name": "Al Mahdi S.O.S",
+      "city": "Salé",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Salé",
+      "phones": [
+        "+212 6 98 34 87 91"
+      ],
+      "lat": 34.0209,
+      "lng": -6.8326,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.0209,-6.8326",
+      "wazeUrl": "https://waze.com/ul?ll=34.0209,-6.8326&navigate=yes"
+    },
+    {
+      "name": "Moto Paco",
+      "city": "Témara",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Temara",
+      "phones": [
+        "+212 6 67 38 99 16"
+      ],
+      "lat": 33.91343483586114,
+      "lng": -6.980613420826368,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=33.91343483586114,-6.980613420826368",
+      "wazeUrl": "https://waze.com/ul?ll=33.91343483586114,-6.980613420826368&navigate=yes"
+    },
+    {
+      "name": "Moto House",
+      "city": "Kénitra",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Kenitra",
+      "phones": [
+        "+212 6 29 71 06 53"
+      ],
+      "lat": 34.26724567072973,
+      "lng": -6.59289761635559,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.26724567072973,-6.59289761635559",
+      "wazeUrl": "https://waze.com/ul?ll=34.26724567072973,-6.59289761635559&navigate=yes"
+    },
+    {
+      "name": "Moto Omar Alaoui",
+      "city": "Fès",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Fes",
+      "phones": [
+        "+212 6 19 01 30 13"
+      ],
+      "lat": 34.0181,
+      "lng": -5.0078,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=34.0181,-5.0078",
+      "wazeUrl": "https://waze.com/ul?ll=34.0181,-5.0078&navigate=yes"
+    },
+    {
+      "name": "MotSpeed",
+      "city": "Tanger",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Tanger",
+      "phones": [
+        "+212 6 62 25 42 18"
+      ],
+      "lat": 35.75215191928388,
+      "lng": -5.794226371164013,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.75215191928388,-5.794226371164013",
+      "wazeUrl": "https://waze.com/ul?ll=35.75215191928388,-5.794226371164013&navigate=yes"
+    },
+    {
+      "name": "Best Moto Tanger",
+      "city": "Tanger",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Bd Taha Hossain Abdellah, Tanger",
+      "phones": [],
+      "lat": 35.762951,
+      "lng": -5.842792,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.762951,-5.842792",
+      "wazeUrl": "https://waze.com/ul?ll=35.762951,-5.842792&navigate=yes"
+    },
+    {
+      "name": "Maxwel",
+      "city": "Tanger",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Tanger",
+      "phones": [
+        "+212 6 63 79 26 26"
+      ],
+      "lat": 35.776720538721,
+      "lng": -5.804629169312109,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.776720538721,-5.804629169312109",
+      "wazeUrl": "https://waze.com/ul?ll=35.776720538721,-5.804629169312109&navigate=yes"
+    },
+    {
+      "name": "Honda Moto Tanger",
+      "city": "Tanger",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Tanger",
+      "phones": [
+        "+212 5 39 94 48 44"
+      ],
+      "lat": 35.7765,
+      "lng": -5.8115,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.7765,-5.8115",
+      "wazeUrl": "https://waze.com/ul?ll=35.7765,-5.8115&navigate=yes"
+    },
+    {
+      "name": "Biker Hadda",
+      "city": "Tétouan",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Tetouan",
+      "phones": [
+        "+212 6 66 26 12 96"
+      ],
+      "lat": 35.589064818808474,
+      "lng": -5.3463924874740485,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.589064818808474,-5.3463924874740485",
+      "wazeUrl": "https://waze.com/ul?ll=35.589064818808474,-5.3463924874740485&navigate=yes"
+    },
+    {
+      "name": "Dora Moto",
+      "city": "Tétouan",
+      "brands": [
+        "Givi"
+      ],
+      "address": "Tetouan",
+      "phones": [
+        "+212 6 61 50 70 37"
+      ],
+      "lat": 35.59724,
+      "lng": -5.339691,
+      "isShowroom": false,
+      "isWorkshop": false,
+      "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=35.59724,-5.339691",
+      "wazeUrl": "https://waze.com/ul?ll=35.59724,-5.339691&navigate=yes"
+    }
+  ]
+}

@@ -65,6 +65,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.data.backup.PhotoStore
+import com.example.data.cloud.CloudBackupService
+import com.example.data.cloud.GoogleAuthManager
 import com.example.data.local.AppDatabase
 import com.example.data.local.Expense
 import com.example.data.local.FuelLog
@@ -72,6 +74,7 @@ import com.example.data.local.InsurancePolicy
 import com.example.data.local.MaintenanceTask
 import com.example.data.local.ServiceRecord
 import com.example.data.local.VehicleDocument
+import com.example.data.packs.ModelPackManager
 import com.example.data.permis.PermisProgress
 import com.example.data.permis.PermisQuestions
 import com.example.data.repository.ScooterRepository
@@ -149,11 +152,19 @@ class MainActivity : ComponentActivity() {
         val db = AppDatabase.getInstance(applicationContext)
         val photoStore = PhotoStore(applicationContext)
         val repository = ScooterRepository(db, photoStore)
+        val authManager = GoogleAuthManager(applicationContext)
+        val cloudBackupService = CloudBackupService(applicationContext)
+        val modelPackManager = ModelPackManager(applicationContext)
         com.example.data.reminders.ReminderScheduler.scheduleDaily(applicationContext)
 
         setContent {
             val viewModel: ScooterViewModel = viewModel(
-                factory = ScooterViewModel.Factory(repository)
+                factory = ScooterViewModel.Factory(
+                    repository = repository,
+                    authManager = authManager,
+                    cloudBackupService = cloudBackupService,
+                    modelPackManager = modelPackManager
+                )
             )
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             var appLanguage by remember { mutableStateOf(LanguagePrefs.load(applicationContext)) }
@@ -236,6 +247,8 @@ private fun ScooterCompanionApp(
     val context = LocalContext.current
     val permisQuestions = remember { PermisQuestions.load(context) }
     val restoreCount by viewModel.restoreCount.collectAsStateWithLifecycle()
+    val cloudBackupState by viewModel.cloudBackupState.collectAsStateWithLifecycle()
+    val activeModelPackState by viewModel.activeModelPack.collectAsStateWithLifecycle()
     val scooterPhoto = remember(restoreCount) { photoStore.path() }
     val importBackup = rememberBackupImporter(
         currentRecordCount = uiState.run {
@@ -546,7 +559,9 @@ private fun ScooterCompanionApp(
                             onOpenLogbook = { navController.navigate(ROUTE_LOGBOOK) },
                             onOpenDocuments = { navController.navigate(ROUTE_DOCUMENTS) },
                             onOpenPermis = { navController.navigate(ROUTE_PERMIS) },
-                            permisQuestionCount = permisQuestions.size
+                            permisQuestionCount = permisQuestions.size,
+                            modelPackState = activeModelPackState,
+                            onRefreshModelPack = { viewModel.refreshActiveModelPack() }
                         )
                     }
                     composable(ROUTE_PERMIS) {
@@ -614,7 +629,15 @@ private fun ScooterCompanionApp(
                             onChangeLanguage = onChangeLanguage,
                             onBuildExportText = { viewModel.buildExportSummary() },
                             onBuildJsonBackup = { viewModel.buildJsonBackup() },
-                            onImportBackup = importBackup
+                            onImportBackup = importBackup,
+                            cloudBackupState = cloudBackupState,
+                            onCloudSignIn = { viewModel.signInWithGoogle(context) },
+                            onCloudSignOut = { viewModel.signOutFromGoogle(context) },
+                            onCloudBackupNow = { viewModel.backupToCloudNow() },
+                            onCloudRequestRestore = { viewModel.requestCloudRestorePreview() },
+                            onCloudConfirmRestore = { viewModel.confirmCloudRestore() },
+                            onCloudDismissRestore = { viewModel.dismissCloudRestorePreview() },
+                            onCloudToggleAutoBackup = { viewModel.setCloudAutoBackupEnabled(it) }
                         )
                     }
                 }
@@ -761,7 +784,9 @@ private fun ScooterCompanionApp(
                 onViewMaintenanceGuide = {
                     careTab = 1
                     navigateTop(ROUTE_CARE)
-                }
+                },
+                modelPackState = activeModelPackState,
+                onRefreshModelPack = { viewModel.refreshActiveModelPack() }
             )
         }
     }

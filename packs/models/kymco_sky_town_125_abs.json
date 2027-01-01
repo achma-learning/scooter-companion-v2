@@ -1,0 +1,29 @@
+{
+  "model_id": "kymco_sky_town_125_abs",
+  "brand": "KYMCO",
+  "model": "Sky Town 125 ABS",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Culture Moto Maroc flagship 125cc urban commuter (34 900 DH; Sky Town 150 sibling shares chassis & fluids). Features 125 cc Green Power EFI engine, front & rear hydraulic discs with dual-channel ABS, 14\"/13\" wheels, and tall windscreen.",
+  "warranty_note": "Distributed & serviced in Morocco by Culture Moto (Casablanca 2 Mars, El Fida, GMC MOB, Mot'Art, Marrakech).",
+  "oil_and_fluids": "Engine: 0.80 L change / 0.90 L full SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.18 L SAE 80W-90 (IPONE Trans 4 111 MAD) • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 110/70-14 (2.0 bar) • Rear 130/70-13 (2.25–2.5 bar).",
+  "fuse_and_battery": "12V 7Ah MF (YTX7A-BS) • Dual-channel ABS fuses • Spark plug: NGK CR7E.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Gear oil drain & filler bolts", "value": "10–14 Nm" },
+    { "part": "Spark plug (NGK CR7E)", "value": "10–12 Nm" },
+    { "part": "Front / Rear caliper bolts", "value": "25–30 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Service", "details": "Replace engine oil (0.80 L) & gear oil (0.18 L); inspect ABS sensors & brake pads." },
+    { "interval_km": 3000, "task": "Engine Oil & Strainer", "details": "0.80 L SAE 10W-40 (IPONE R4000 Scoot 10W-40) + clean oil mesh strainer." },
+    { "interval_km": 6000, "task": "Air Filter & Gear Oil", "details": "Replace air filter element; change 0.18 L SAE 80W-90 final gear oil." },
+    { "interval_km": 12000, "task": "Spark Plug & Valves", "details": "Replace NGK CR7E; inspect valve clearance & brake fluid." },
+    { "interval_km": 16000, "task": "CVT Belt & Rollers", "details": "Inspect/replace CVT drive belt & variator rollers." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — KYMCO", "url": "https://culturemoto.ma/marque-kymco/" },
+    { "label": "Culture Moto — Points de Vente", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}

@@ -40,6 +40,12 @@ import com.example.ui.theme.BrandSymAccent
 import com.example.ui.theme.BrandSymBg
 import com.example.ui.theme.BrandYamahaAccent
 import com.example.ui.theme.BrandYamahaBg
+import com.example.ui.theme.BrandCfmotoAccent
+import com.example.ui.theme.BrandCfmotoBg
+import com.example.ui.theme.BrandTailgAccent
+import com.example.ui.theme.BrandTailgBg
+import com.example.ui.theme.BrandYadeaAccent
+import com.example.ui.theme.BrandYadeaBg
 import com.example.ui.theme.BrandZontesAccent
 import com.example.ui.theme.BrandZontesBg
 
@@ -53,7 +59,10 @@ fun brandPalette(brand: ScooterBrand): BrandPalette = when (brand) {
     ScooterBrand.SYM -> BrandPalette(BrandSymBg, BrandSymAccent)
     ScooterBrand.HONDA -> BrandPalette(BrandHondaBg, BrandHondaAccent)
     ScooterBrand.YAMAHA -> BrandPalette(BrandYamahaBg, BrandYamahaAccent)
+    ScooterBrand.CFMOTO -> BrandPalette(BrandCfmotoBg, BrandCfmotoAccent)
     ScooterBrand.ZONTES -> BrandPalette(BrandZontesBg, BrandZontesAccent)
+    ScooterBrand.YADEA -> BrandPalette(BrandYadeaBg, BrandYadeaAccent)
+    ScooterBrand.TAILG -> BrandPalette(BrandTailgBg, BrandTailgAccent)
 }
 
 private fun ScooterBrand.usesLightRasterBadge(): Boolean = when (this) {
@@ -61,7 +70,10 @@ private fun ScooterBrand.usesLightRasterBadge(): Boolean = when (this) {
     ScooterBrand.SYM,
     ScooterBrand.HONDA,
     ScooterBrand.YAMAHA -> true
-    ScooterBrand.ZONTES -> false
+    ScooterBrand.CFMOTO,
+    ScooterBrand.ZONTES,
+    ScooterBrand.YADEA,
+    ScooterBrand.TAILG -> false
 }
 
 /**
@@ -133,11 +145,16 @@ fun BrandLogoMark(
                 )
             }
             logoRes != null -> {
+                val vectorScale = when (brand) {
+                    ScooterBrand.YADEA -> 1.0f
+                    ScooterBrand.CFMOTO -> 0.84f
+                    else -> 0.72f
+                }
                 Image(
                     painter = painterResource(logoRes),
                     contentDescription = "${brand.displayName} logo",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(size * 0.72f)
+                    modifier = Modifier.size(size * vectorScale)
                 )
             }
             else -> {
@@ -269,11 +286,13 @@ fun partnerBrandLogoRes(brandName: String): Int? = when {
     brandName.contains("IPONE", ignoreCase = true) -> R.drawable.logo_brand_ipone
     brandName.contains("GIVI", ignoreCase = true) -> R.drawable.logo_brand_givi
     brandName.contains("NOLAN", ignoreCase = true) -> R.drawable.logo_brand_nolan
+    brandName.contains("LS2", ignoreCase = true) -> R.drawable.logo_brand_ls2
     brandName.contains("YADEA", ignoreCase = true) -> R.drawable.logo_brand_yadea
     brandName.contains("KYMCO", ignoreCase = true) -> R.drawable.logo_kymco
     brandName.contains("SYM", ignoreCase = true) -> R.drawable.logo_sym
     brandName.contains("HONDA", ignoreCase = true) -> R.drawable.logo_honda
     brandName.contains("YAMAHA", ignoreCase = true) -> R.drawable.logo_yamaha
+    brandName.contains("CFMOTO", ignoreCase = true) -> R.drawable.logo_cfmoto
     brandName.contains("ZONTES", ignoreCase = true) -> R.drawable.logo_zontes
     else -> null
 }

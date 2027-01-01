@@ -71,6 +71,29 @@ object DrivingLicenceCatalog {
         }
     }
 
+    /**
+     * Maps either a thermal scooter (engineCc) or an electric scooter (motorPowerKw)
+     * to the minimum Moroccan driving licence category under Law 52-05 / 116.14:
+     * - ≤50 cc thermal OR ≤4 kW electric (≤45 km/h) → AM (cyclomoteur)
+     * - 51–125 cc OR >4–11 kW electric → A1
+     * - >125 cc OR >11 kW electric → A
+     */
+    fun recommendedCategoryForSpec(
+        engineCc: Int?,
+        isElectric: Boolean = false,
+        motorPowerKw: Double? = null
+    ): String? {
+        if (isElectric) {
+            val kw = motorPowerKw ?: return "AM"
+            return when {
+                kw <= 4.0 -> "AM"
+                kw <= 11.0 -> "A1"
+                else -> "A"
+            }
+        }
+        return recommendedCategoryForCc(engineCc)
+    }
+
     val categories: List<LicenceCategoryRule> = listOf(
         LicenceCategoryRule(
             code = "AM",

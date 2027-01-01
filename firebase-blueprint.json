@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "CloudBackupDocument": {
+      "title": "CloudBackupDocument",
+      "description": "Private Scooter Companion v2 JSON backup stored for an authenticated Google user.",
+      "type": "object",
+      "properties": {
+        "payloadJson": {
+          "type": "string",
+          "description": "Serialized BackupCodec v2 JSON snapshot (bounded well under 1 MiB)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAtMillis": {
+          "type": "integer",
+          "description": "Client epoch milliseconds recorded when the backup snapshot was exported."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "Application versionName that created the backup."
+        },
+        "recordCount": {
+          "type": "integer",
+          "description": "Total number of fuel/charge, expense, insurance, service, and document records."
+        },
+        "scooterSummary": {
+          "type": "string",
+          "description": "Short display summary of the backed-up scooter (name, model, odometer)."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "BackupCodec schema version (currently 2)."
+        },
+        "photosOmitted": {
+          "type": "boolean",
+          "description": "True if an oversized inline base64 photo was stripped to fit Firestore's 1 MiB limit."
+        }
+      },
+      "required": [
+        "payloadJson",
+        "updatedAt",
+        "updatedAtMillis",
+        "appVersion",
+        "recordCount",
+        "scooterSummary",
+        "schemaVersion",
+        "photosOmitted"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/backups/{backupId}": {
+      "schema": {
+        "$ref": "#/entities/CloudBackupDocument"
+      },
+      "description": "Per-user private cloud backup slot (document id 'latest'). Strictly readable and writable only by the authenticated owner."
+    }
+  }
+}

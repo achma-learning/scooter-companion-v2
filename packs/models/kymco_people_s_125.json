@@ -1,0 +1,27 @@
+{
+  "model_id": "kymco_people_s_125",
+  "brand": "KYMCO",
+  "model": "People S 125 ABS",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "High-wheel 16\"/14\" premium city commuter distributed by Culture Moto Maroc (38 500 DH) with 125 cc 4-valve EFI engine, flat floorboard, full LED lighting, and front/rear disc brakes with Bosch ABS.",
+  "warranty_note": "Official KYMCO Morocco network via Culture Moto (Casablanca 2 Mars, El Fida, Marrakech, GMC MOB, Mot'Art).",
+  "oil_and_fluids": "Engine: 0.90 L change / 1.0 L full SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.18 L SAE 80W-90 (IPONE Trans 4 111 MAD) • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 100/80-16 (2.0 bar) • Rear 120/80-14 (2.25 bar).",
+  "fuse_and_battery": "12V 7Ah MF (YTX7A-BS) • Spark plug: NGK CR7E.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Gear oil bolts", "value": "10–14 Nm" },
+    { "part": "Spark plug (NGK CR7E)", "value": "10–12 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Oil & Gear Oil", "details": "Replace engine oil (0.90 L) & gear oil (0.18 L); inspect ABS sensors." },
+    { "interval_km": 4000, "task": "Engine Oil Change", "details": "0.90 L SAE 10W-40 synthetic/semi-synthetic + clean mesh strainer." },
+    { "interval_km": 8000, "task": "Air Filter & Gear Oil", "details": "Replace air filter & final gear oil (0.18 L SAE 80W-90)." },
+    { "interval_km": 16000, "task": "CVT Belt & Spark Plug", "details": "Replace CVT belt & NGK CR7E spark plug; flush DOT 4 fluid every 2 years." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — KYMCO", "url": "https://culturemoto.ma/marque-kymco/" },
+    { "label": "Culture Moto — Points de Vente", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}

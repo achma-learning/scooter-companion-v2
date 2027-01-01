@@ -25,8 +25,10 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.outlined.Checkroom
 import androidx.compose.material.icons.outlined.DirectionsCar
+import androidx.compose.material.icons.outlined.HeadsetMic
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.OilBarrel
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SportsMotorsports
 import androidx.compose.material.icons.outlined.Storefront
@@ -61,11 +63,13 @@ import com.example.data.catalog.CultureMotoInfo
 import com.example.data.catalog.GearSuggestion
 import com.example.data.catalog.ScooterSpec
 import com.example.data.catalog.SuggestionGroup
+import com.example.data.dealers.MoroccoDealersRepository
 import com.example.data.local.Expense
 import com.example.data.local.ScooterProfile
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.localized
+import com.example.ui.i18n.pass3Strings
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusWarningAmber
 
@@ -122,6 +126,7 @@ fun CultureMotoPartnerBannerCard(
     testTagPrefix: String = "culture_moto"
 ) {
     val context = LocalContext.current
+    val p3 = pass3Strings
     var showContactSheet by remember { mutableStateOf(false) }
 
     ScooterCard(
@@ -149,19 +154,19 @@ fun CultureMotoPartnerBannerCard(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Storefront,
-                        contentDescription = "Culture Moto store",
+                        contentDescription = p3.dealersBannerTitle,
                         tint = MaterialTheme.colorScheme.onSecondary,
                         modifier = Modifier.size(22.dp)
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "${CultureMotoInfo.BRAND_TITLE} • ${CultureMotoInfo.SHOWROOM_NAME}",
+                        text = p3.dealersBannerTitle,
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "${CultureMotoInfo.TAGLINE} • ${CultureMotoInfo.ADDRESS}. Official YADEA, KYMCO, IPONE, GIVI & NOLAN Maroc partner (main Marrakech branch).",
+                        text = p3.dealersBannerSub,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -183,7 +188,7 @@ fun CultureMotoPartnerBannerCard(
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(Modifier.size(6.dp))
-                Text(LocalCareFormsStrings.current.bookRdvMarrakech, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(p3.dealersBannerAction, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
 
             Row(
@@ -213,7 +218,10 @@ fun CultureMotoPartnerBannerCard(
 
                 OutlinedButton(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(CULTURE_MOTO_MARRAKECH_MAPS_URL))
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse(MoroccoDealersRepository.ONLINE_POINTS_DE_VENTE_URL)
+                        )
                         runCatching { context.startActivity(intent) }
                     },
                     shape = RoundedCornerShape(10.dp),
@@ -229,7 +237,7 @@ fun CultureMotoPartnerBannerCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(Modifier.size(6.dp))
-                    Text(LocalCareFormsStrings.current.marrakechMap, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(p3.dealersViewAllOnlineBtn, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -318,6 +326,72 @@ fun HelmetBuyingGuideCard() {
 }
 
 @Composable
+fun IntercomBuyingGuideCard() {
+    val cf = LocalCareFormsStrings.current
+    ScooterCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("intercom_buying_guide_card"),
+        containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.42f)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.HeadsetMic,
+                        contentDescription = "Intercom buying guide",
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = cf.intercomGuideTitle,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = cf.intercomGuideSub,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            Text(
+                text = cf.intercomGuideBullets,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = cf.intercomLawNote,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
 fun SuggestionGroupFilterRow(
     selectedGroup: SuggestionGroup?,
     onSelectGroup: (SuggestionGroup?) -> Unit
@@ -363,6 +437,8 @@ fun GearSuggestionCard(
     val isMad = profile.currencyCode.equals("MAD", ignoreCase = true)
     val accentColor = when {
         suggestion.group == SuggestionGroup.HELMET -> StatusOkGreen
+        suggestion.group == SuggestionGroup.INTERCOM -> MaterialTheme.colorScheme.tertiary
+        suggestion.group == SuggestionGroup.OIL_CARE -> StatusWarningAmber
         suggestion.id == "top_case_33l" -> StatusWarningAmber
         isHighlighted -> MaterialTheme.colorScheme.primary
         else -> MaterialTheme.colorScheme.secondary
@@ -392,6 +468,8 @@ fun GearSuggestionCard(
                 val matchedPartnerBrand = when {
                     suggestion.title.contains("GIVI", ignoreCase = true) -> "GIVI"
                     suggestion.title.contains("Nolan", ignoreCase = true) -> "NOLAN"
+                    suggestion.title.contains("IPONE", ignoreCase = true) -> "IPONE"
+                    suggestion.title.contains("LS2", ignoreCase = true) -> "LS2"
                     else -> null
                 }
                 if (matchedPartnerBrand != null) {
@@ -444,6 +522,13 @@ fun GearSuggestionCard(
                             if (suggestion.group == SuggestionGroup.HELMET) {
                                 Icon(
                                     imageVector = Icons.Rounded.VerifiedUser,
+                                    contentDescription = null,
+                                    tint = accentColor,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            } else if (suggestion.group == SuggestionGroup.INTERCOM) {
+                                Icon(
+                                    imageVector = Icons.Outlined.HeadsetMic,
                                     contentDescription = null,
                                     tint = accentColor,
                                     modifier = Modifier.size(12.dp)
@@ -581,7 +666,9 @@ fun GearSuggestionCard(
 private fun suggestionIcon(group: SuggestionGroup): ImageVector = when (group) {
     SuggestionGroup.TOP_CASE -> Icons.Outlined.Inventory2
     SuggestionGroup.HELMET -> Icons.Outlined.SportsMotorsports
+    SuggestionGroup.INTERCOM -> Icons.Outlined.HeadsetMic
     SuggestionGroup.GLOVES -> Icons.Outlined.Shield
     SuggestionGroup.JACKET -> Icons.Outlined.Checkroom
     SuggestionGroup.TIRES -> Icons.Outlined.DirectionsCar
+    SuggestionGroup.OIL_CARE -> Icons.Outlined.OilBarrel
 }

@@ -60,12 +60,12 @@ sealed interface PackFetchResult<out T> {
 }
 
 object CommunityPackService {
-    const val REPO_HTML_URL = "https://github.com/achma-learning/Scooter-companion"
+    const val REPO_HTML_URL = "https://github.com/achma-learning/scooter-companion-v2"
     const val CONTRIBUTE_PACKS_URL =
-        "https://github.com/achma-learning/Scooter-companion/tree/main/community-data"
+        "https://github.com/achma-learning/scooter-companion-v2/tree/main/community-data"
 
     private const val RAW_BASE_URL =
-        "https://raw.githubusercontent.com/achma-learning/Scooter-companion/main/community-data"
+        "https://raw.githubusercontent.com/achma-learning/scooter-companion-v2/main/community-data"
     private const val CACHE_DIR_NAME = "community_packs"
     private const val COUNTRIES_DIR = "countries"
     private const val SCOOTERS_DIR = "scooters"
@@ -200,9 +200,20 @@ object CommunityPackService {
                     if (length > MAX_JSON_BYTES) {
                         return HttpGetOutcome.Failure("Pack exceeds 512 KB safety limit")
                     }
-                    val body = conn.inputStream.bufferedReader().use { it.readText() }
-                    if (body.length > MAX_JSON_BYTES) {
-                        return HttpGetOutcome.Failure("Pack exceeds 512 KB safety limit")
+                    val body = conn.inputStream.use { input ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buffer = ByteArray(8192)
+                        var total = 0
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read == -1) break
+                            total += read
+                            if (total > MAX_JSON_BYTES) {
+                                return HttpGetOutcome.Failure("Pack exceeds 512 KB safety limit")
+                            }
+                            out.write(buffer, 0, read)
+                        }
+                        String(out.toByteArray(), Charsets.UTF_8)
                     }
                     HttpGetOutcome.Ok(body)
                 }

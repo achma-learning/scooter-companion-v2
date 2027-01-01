@@ -396,7 +396,7 @@ fun EngineOilCareSheet(
                             modifier = Modifier.weight(0.45f)
                         )
                         Text(
-                            text = "300 km, 1,000 km, 3,000 km • 15W-50 / 15W-40",
+                            text = com.example.ui.i18n.CareDetailStrings.engineOilBreakInSpec(lang),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(0.55f)

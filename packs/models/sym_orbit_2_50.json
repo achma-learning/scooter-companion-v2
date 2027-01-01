@@ -1,0 +1,28 @@
+{
+  "model_id": "sym_orbit_2_50",
+  "brand": "SYM",
+  "model": "Orbit II 50",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "49.5 cc air-cooled 4-stroke urban scooter (12-inch wheels, 5.2 L tank, 190 mm front disc / 130 mm rear drum). Break-in oil change at 300 km & check at 1,000 km, then 0.70–0.80 L SAE 10W-40 every 2,000–3,000 km and 0.11 L SAE 85W-140 gear oil every 5,000 km.",
+  "warranty_note": "SYM Maroc 50cc official warranty: 4 years or 30,000 km (whichever comes first) when serviced on schedule.",
+  "oil_and_fluids": "Engine: 0.70–0.80 L (SAE 10W-40 API SJ / JASO MB, IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L (SAE 85W-140 / 80W-90, IPONE Transcoot 125 ml 47 MAD).",
+  "tire_and_pressure": "Front 120/70-12 (1.75–2.0 bar) • Rear 130/70-12 (2.0–2.25 bar).",
+  "fuse_and_battery": "12V 6Ah MF (YTX7A-BS) • Fuses: 15A main / 10A lighting • Spark plug: NGK CR7HSA.",
+  "torque_specs": [
+    { "part": "Engine oil drain plug", "value": "20–25 Nm (clean mesh screen spring carefully)" },
+    { "part": "Gear oil drain bolt", "value": "10–14 Nm" },
+    { "part": "Spark plug (NGK CR7HSA)", "value": "10–12 Nm" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.08–0.12 mm • Exhaust 0.08–0.12 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Oil & Gear Oil", "details": "Replace factory engine oil & gear oil, verify brakes, lights, and idle." },
+    { "interval_km": 2000, "task": "Engine Oil Change", "details": "0.70–0.80 L SAE 10W-40 (API SJ / JASO MB)." },
+    { "interval_km": 3000, "task": "Air Filter Inspection", "details": "Clean air filter (replace every 6,000 km or sooner on dusty Moroccan roads)." },
+    { "interval_km": 5000, "task": "Final Gear Oil", "details": "0.11 L SAE 85W-140 / 80W-90." },
+    { "interval_km": 12000, "task": "CVT Belt & Rollers", "details": "Inspect/replace CVT drive belt, rollers, and check spark plug (8,000 km)." }
+  ],
+  "official_urls": [
+    { "label": "SYM Maroc — Modèles", "url": "https://symaroc.com/modeles/" }
+  ]
+}

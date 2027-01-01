@@ -108,10 +108,16 @@ object CareDetailStrings {
         return if (breakInNote.isNotBlank()) "$base $breakInNote" else base
     }
 
+    fun engineOilBreakInSpec(lang: AppLanguage): String = when (lang) {
+        AppLanguage.EN -> "300, 1,000, 3,000 km • Seller's Manual: SAE 15W-40 API SF/SG • Maroc Passport: 15W-50 early"
+        AppLanguage.FR -> "300, 1 000, 3 000 km • Manuel vendeur : SAE 15W-40 API SF/SG • Passeport Maroc : 15W-50 rodage"
+        AppLanguage.AR -> "300، 1,000، 3,000 كم • دليل البائع: SAE 15W-40 API SF/SG • دفتر المغرب: 15W-50 للتليين"
+    }
+
     fun engineOilRegularInterval(lang: AppLanguage): String = when (lang) {
-        AppLanguage.EN -> "Every 2,000 km • 10W-40 JASO MB • Check level every 1,000 km"
-        AppLanguage.FR -> "Tous les 2 000 km • 10W-40 JASO MB • Contrôler le niveau tous les 1 000 km"
-        AppLanguage.AR -> "كل 2,000 كم • 10W-40 JASO MB • فحص المستوى كل 1,000 كم"
+        AppLanguage.EN -> "Every 2,000 km (p.38 emission tip: 1,000 km) • SAE 15W-40 API SF/SG / Passport 10W-40 JASO MB from 5,000 km • Check dipstick every 1,000 km"
+        AppLanguage.FR -> "Tous les 2 000 km (p.38 conseil émissions : 1 000 km) • SAE 15W-40 API SF/SG / Passeport 10W-40 JASO MB dès 5 000 km • Jauge tous les 1 000 km"
+        AppLanguage.AR -> "كل 2,000 كم (ص 38 نصيحة الانبعاثات: 1,000 كم) • SAE 15W-40 API SF/SG أو دفتر 10W-40 JASO MB من 5,000 كم • فحص المقياس كل 1,000 كم"
     }
 
     // ---- Transmission Gear Oil Care Sheet ----
@@ -171,15 +177,15 @@ object CareDetailStrings {
     }
 
     fun driversManualTitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.EN -> "Owner's Manual (p.33)"
-        AppLanguage.FR -> "Manuel conducteur (p.33)"
-        AppLanguage.AR -> "دليل المالك (ص 33)"
+        AppLanguage.EN -> "Seller's Manual (p.33 / p.39)"
+        AppLanguage.FR -> "Manuel vendeur (p.33 / p.39)"
+        AppLanguage.AR -> "دليل البائع الممسوح (ص 33 / 39)"
     }
 
     fun driversManualSpec(lang: AppLanguage): String = when (lang) {
-        AppLanguage.EN -> "First 300 km, then every 5,000 km • SAE 90"
-        AppLanguage.FR -> "1er à 300 km, puis tous les 5 000 km • SAE 90"
-        AppLanguage.AR -> "أول مرة عند 300 كم، ثم كل 5,000 كم • SAE 90"
+        AppLanguage.EN -> "300 km (p.39 also 1,000 km), then every 5,000 km • SAE 90 (100 ml / 110 ml full)"
+        AppLanguage.FR -> "300 km (p.39 aussi 1 000 km), puis tous les 5 000 km • SAE 90 (100 ml / 110 ml total)"
+        AppLanguage.AR -> "300 كم (ص 39 أيضًا 1,000 كم)، ثم كل 5,000 كم • SAE 90 (100 مل / 110 مل كلي)"
     }
 
     fun marocPassportTitle(lang: AppLanguage): String = when (lang) {

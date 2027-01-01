@@ -1,0 +1,28 @@
+{
+  "model_id": "sym_symphony_st_50",
+  "brand": "SYM",
+  "model": "Symphony ST 50",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Premium 49.5 cc 16\" high-wheel commuter with dual hydraulic disc brakes (260 mm front / 240 mm rear), larger 6.5–7.0 L tank, and LED signature lighting. Change 0.70–0.80 L SAE 10W-40 every 2,000–3,000 km and 0.11 L SAE 85W-140 gear oil every 5,000 km.",
+  "warranty_note": "SYM Maroc 50cc official warranty: 4 years or 30,000 km (whichever comes first).",
+  "oil_and_fluids": "Engine: 0.70–0.80 L SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L SAE 85W-140 (IPONE Transcoot 125 ml 47 MAD) • Brake fluid: DOT 4 front & rear.",
+  "tire_and_pressure": "Front 110/70-16 (2.0 bar) • Rear 110/70-16 (2.25 bar).",
+  "fuse_and_battery": "12V 6Ah MF (YTX7A-BS) • Fuses: 15A main / 10A lighting • Spark plug: NGK CR7HSA.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Gear oil bolts", "value": "10–14 Nm" },
+    { "part": "Brake caliper mounting bolts", "value": "25–30 Nm" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.08–0.12 mm • Exhaust 0.08–0.12 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Oil & Brake Check", "details": "Replace factory oil & gear oil; check front & rear disc pad bedding." },
+    { "interval_km": 2000, "task": "Engine Oil Change", "details": "0.70–0.80 L SAE 10W-40 API SJ / JASO MB." },
+    { "interval_km": 5000, "task": "Gear Oil & Brake Pads", "details": "0.11 L SAE 85W-140 gear oil; inspect front 260 mm & rear 240 mm disc pads." },
+    { "interval_km": 8000, "task": "Spark Plug & Valves", "details": "Replace NGK CR7HSA; check cold valve clearance (0.08–0.12 mm)." },
+    { "interval_km": 12000, "task": "CVT Drive Belt & Rollers", "details": "Inspect/replace CVT belt & rollers; flush DOT 4 brake fluid every 2 years." }
+  ],
+  "official_urls": [
+    { "label": "SYM Maroc — Modèles", "url": "https://symaroc.com/modeles/" }
+  ]
+}

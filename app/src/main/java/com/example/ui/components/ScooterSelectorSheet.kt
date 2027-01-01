@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.LocalGasStation
 import androidx.compose.material.icons.rounded.TwoWheeler
@@ -68,12 +70,27 @@ import com.example.data.catalog.ScooterSpec
 import com.example.data.local.ScooterProfile
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.pass3Strings
 
 private enum class SelectorStep(val index: Int, val label: String) {
     BRAND(0, "Brand"),
     MODEL(1, "Model"),
     YEAR(2, "Year"),
     CONFIRM(3, "Specs")
+}
+
+private enum class CatalogSegmentFilter {
+    ALL,
+    CC_50,
+    ELECTRIC_4KW,
+    CC_125_PLUS;
+
+    fun matches(spec: ScooterSpec): Boolean = when (this) {
+        ALL -> true
+        CC_50 -> !spec.isElectric && spec.engineCc in 1..50
+        ELECTRIC_4KW -> spec.isElectric && (spec.motorPowerKw ?: 0.0) <= 4.0
+        CC_125_PLUS -> !spec.isElectric && spec.engineCc > 50
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -96,6 +113,7 @@ fun ScooterSelectorSheet(
     val initialSpec = remember(profile.catalogId) { ScooterCatalog.findById(profile.catalogId) }
 
     var step by remember { mutableStateOf(SelectorStep.BRAND) }
+    var segmentFilter by remember { mutableStateOf(CatalogSegmentFilter.ALL) }
     var selectedBrand by remember { mutableStateOf(initialSpec?.brand) }
     var selectedSpec by remember { mutableStateOf(initialSpec) }
     var selectedYear by remember {
@@ -203,12 +221,56 @@ fun ScooterSelectorSheet(
             // Step Progress Pills
             SelectorStepIndicator(currentStep = step)
 
+            if (step == SelectorStep.BRAND || step == SelectorStep.MODEL) {
+                val filterChips = listOf(
+                    CatalogSegmentFilter.ALL to cf.filterAllModels,
+                    CatalogSegmentFilter.CC_50 to cf.filter50cc,
+                    CatalogSegmentFilter.ELECTRIC_4KW to cf.filterElectric4kw,
+                    CatalogSegmentFilter.CC_125_PLUS to cf.filter125Plus
+                )
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(filterChips) { (filter, label) ->
+                        FilterChip(
+                            selected = segmentFilter == filter,
+                            onClick = { segmentFilter = filter },
+                            label = {
+                                Text(
+                                    text = label,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            leadingIcon = if (filter == CatalogSegmentFilter.ELECTRIC_4KW) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Bolt,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            } else null,
+                            modifier = Modifier.testTag("selector_filter_${filter.name.lowercase()}")
+                        )
+                    }
+                }
+            }
+
             AnimatedContent(
                 targetState = step,
                 label = "selector_step_transition"
             ) { current ->
                 when (current) {
                     SelectorStep.BRAND -> {
+                        val matchingBrands = remember(segmentFilter) {
+                            ScooterBrand.entries.mapNotNull { brand ->
+                                val count = ScooterCatalog.modelsForBrand(brand)
+                                    .count { segmentFilter.matches(it) }
+                                if (count > 0) brand to count else null
+                            }
+                        }
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -216,10 +278,7 @@ fun ScooterSelectorSheet(
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                             contentPadding = PaddingValues(vertical = 4.dp)
                         ) {
-                            items(ScooterBrand.entries) { brand ->
-                                val modelCount = remember(brand) {
-                                    ScooterCatalog.modelsForBrand(brand).size
-                                }
+                            items(matchingBrands, key = { it.first.name }) { (brand, modelCount) ->
                                 val isCurrent = initialSpec?.brand == brand
                                 BrandRowCard(
                                     brand = brand,
@@ -238,31 +297,54 @@ fun ScooterSelectorSheet(
                     }
 
                     SelectorStep.MODEL -> {
-                        val models = remember(selectedBrand) {
-                            selectedBrand?.let { ScooterCatalog.modelsForBrand(it) }.orEmpty()
+                        val models = remember(selectedBrand, segmentFilter) {
+                            selectedBrand?.let { ScooterCatalog.modelsForBrand(it) }
+                                .orEmpty()
+                                .filter { segmentFilter.matches(it) }
                         }
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = 440.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                            contentPadding = PaddingValues(vertical = 4.dp)
-                        ) {
-                            items(models, key = { it.id }) { spec ->
-                                val isCurrent = initialSpec?.id == spec.id
-                                ModelRowCard(
-                                    spec = spec,
-                                    isSelected = isCurrent,
-                                    onClick = {
-                                        selectedSpec = spec
-                                        selectedYear = if (profile.year in spec.yearFrom..spec.yearTo) {
-                                            profile.year
-                                        } else {
-                                            spec.yearTo
-                                        }
-                                        step = SelectorStep.YEAR
-                                    }
+                        if (models.isEmpty()) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = cf.noModelsMatchFilter,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                                FilterChip(
+                                    selected = false,
+                                    onClick = { segmentFilter = CatalogSegmentFilter.ALL },
+                                    label = { Text(cf.filterAllModels) }
+                                )
+                            }
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 440.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                contentPadding = PaddingValues(vertical = 4.dp)
+                            ) {
+                                items(models, key = { it.id }) { spec ->
+                                    val isCurrent = initialSpec?.id == spec.id
+                                    ModelRowCard(
+                                        spec = spec,
+                                        isSelected = isCurrent,
+                                        onClick = {
+                                            selectedSpec = spec
+                                            selectedYear = if (profile.year in spec.yearFrom..spec.yearTo) {
+                                                profile.year
+                                            } else {
+                                                spec.yearTo
+                                            }
+                                            step = SelectorStep.YEAR
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
@@ -288,12 +370,17 @@ fun ScooterSelectorSheet(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.LocalGasStation,
+                                            imageVector = if (spec.isElectric) Icons.Rounded.Bolt else Icons.Rounded.LocalGasStation,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.primary
                                         )
                                         Text(
-                                            text = "${spec.engineCc}cc • ${spec.cooling} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L",
+                                            text = if (spec.isElectric) {
+                                                val rangePart = spec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
+                                                "${spec.shortPowerLabel} • ${spec.batteryPackSummary}$rangePart"
+                                            } else {
+                                                "${spec.engineCc}cc • ${spec.cooling} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L"
+                                            },
                                             style = MaterialTheme.typography.bodyMedium
                                         )
                                     }
@@ -345,24 +432,46 @@ fun ScooterSelectorSheet(
                                         modifier = Modifier.padding(14.dp),
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        SpecPreviewRow(cf.specEngine, "${spec.engineCc}cc • ${spec.cooling}")
-                                        SpecPreviewRow(cf.specTank, "${spec.tankCapacityLiters} L")
-                                        if (spec.fuelRecommendation.isNotBlank()) {
-                                            SpecPreviewRow(cf.specFuelType, spec.fuelRecommendation)
+                                        if (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs) {
+                                            SpecTechBadgesRow(spec = spec)
                                         }
-                                        SpecPreviewRow(cf.specEngineOilCap, spec.engineOilCapacity)
-                                        SpecPreviewRow(cf.specEngineOilSpec, spec.engineOilSpec)
-                                        SpecPreviewRow(cf.specGearOil, spec.gearOilSpec)
-                                        SpecPreviewRow(cf.specSparkPlug, spec.sparkPlug)
-                                        SpecPreviewRow(cf.specFrontRearTire, "${spec.frontTireSize}  /  ${spec.rearTireSize}")
-                                        SpecPreviewRow(cf.specTirePressure, spec.tirePressureNote)
-                                        if (spec.batterySpec.isNotBlank()) {
-                                            SpecPreviewRow(cf.specBattery, spec.batterySpec)
+                                        if (spec.isElectric) {
+                                            SpecPreviewRow(cf.specMotor, "${spec.shortPowerLabel} • ${spec.cooling}")
+                                            if (spec.batteryPackSummary.isNotBlank()) {
+                                                SpecPreviewRow(cf.specBatteryPack, spec.batteryPackSummary)
+                                            }
+                                            spec.estimatedRangeKm?.let { range ->
+                                                SpecPreviewRow(cf.specEstimatedRange, "~$range km")
+                                            }
+                                            if (spec.chargeTimeHours.isNotBlank()) {
+                                                SpecPreviewRow(cf.specChargeTime, spec.chargeTimeHours)
+                                            }
+                                            spec.maxSpeedKmh?.let { maxSpd ->
+                                                SpecPreviewRow(cf.specMaxSpeed, "$maxSpd km/h")
+                                            }
+                                            SpecPreviewRow(cf.specFrontRearTire, "${spec.frontTireSize}  /  ${spec.rearTireSize}")
+                                            SpecPreviewRow(cf.specTirePressure, spec.tirePressureNote)
+                                            SpecPreviewRow(cf.specBrakeFluid, spec.brakeFluidSpec)
+                                        } else {
+                                            SpecPreviewRow(cf.specEngine, "${spec.engineCc}cc • ${spec.cooling}")
+                                            SpecPreviewRow(cf.specTank, "${spec.tankCapacityLiters} L")
+                                            if (spec.fuelRecommendation.isNotBlank()) {
+                                                SpecPreviewRow(cf.specFuelType, spec.fuelRecommendation)
+                                            }
+                                            SpecPreviewRow(cf.specEngineOilCap, spec.engineOilCapacity)
+                                            SpecPreviewRow(cf.specEngineOilSpec, spec.engineOilSpec)
+                                            SpecPreviewRow(cf.specGearOil, spec.gearOilSpec)
+                                            SpecPreviewRow(cf.specSparkPlug, spec.sparkPlug)
+                                            SpecPreviewRow(cf.specFrontRearTire, "${spec.frontTireSize}  /  ${spec.rearTireSize}")
+                                            SpecPreviewRow(cf.specTirePressure, spec.tirePressureNote)
+                                            if (spec.batterySpec.isNotBlank()) {
+                                                SpecPreviewRow(cf.specBattery, spec.batterySpec)
+                                            }
+                                            if (spec.fuseSpec.isNotBlank()) {
+                                                SpecPreviewRow(cf.specFuse, spec.fuseSpec)
+                                            }
+                                            SpecPreviewRow(cf.specBrakeFluid, spec.brakeFluidSpec)
                                         }
-                                        if (spec.fuseSpec.isNotBlank()) {
-                                            SpecPreviewRow(cf.specFuse, spec.fuseSpec)
-                                        }
-                                        SpecPreviewRow(cf.specBrakeFluid, spec.brakeFluidSpec)
                                         if (spec.sourceLabel.isNotBlank()) {
                                             Text(
                                                 text = spec.sourceLabel,
@@ -643,6 +752,7 @@ private fun ModelRowCard(
     onClick: () -> Unit
 ) {
     val xs = LocalExtraStrings.current
+    val cf = LocalCareFormsStrings.current
     val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     Row(
         modifier = Modifier
@@ -661,35 +771,149 @@ private fun ModelRowCard(
     ) {
         Surface(
             shape = RoundedCornerShape(10.dp),
-            color = MaterialTheme.colorScheme.secondaryContainer
+            color = if (spec.isElectric) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer
         ) {
-            Text(
-                text = "${spec.engineCc}cc",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
+            ) {
+                if (spec.isElectric) {
+                    Icon(
+                        imageVector = Icons.Rounded.Bolt,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+                Text(
+                    text = spec.shortPowerLabel,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (spec.isElectric) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            }
         }
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = spec.model,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (spec.isCyclomoteurCategory) {
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = if (spec.isElectric) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
+                        } else {
+                            MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f)
+                        }
+                    ) {
+                        Text(
+                            text = if (spec.isElectric) cf.badgeEv4kw else cf.badge50cc,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (spec.isElectric) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onTertiaryContainer
+                            },
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
             Text(
-                text = spec.model,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = "${spec.yearFrom}–${spec.yearTo} • ${spec.cooling} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L",
+                text = if (spec.isElectric) {
+                    val rangePart = spec.estimatedRangeKm?.let { " • ~$it km" } ?: ""
+                    "${spec.yearFrom}–${spec.yearTo} • ${spec.batteryPackSummary}$rangePart"
+                } else {
+                    "${spec.yearFrom}–${spec.yearTo} • ${spec.cooling} • ${xs.tankPrefix} ${spec.tankCapacityLiters} L"
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            if (!spec.isElectric && (spec.isEfi || spec.isLiquidCooled || spec.isDualDiscAbs || spec.isTcs)) {
+                SpecTechBadgesRow(spec = spec, modifier = Modifier.padding(top = 4.dp))
+            }
         }
         Icon(
             imageVector = if (isSelected) Icons.Rounded.Check else Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,
             tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun SpecTechBadgesRow(
+    spec: ScooterSpec,
+    modifier: Modifier = Modifier
+) {
+    val p3 = pass3Strings
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        if (spec.isEfi) {
+            TechSpecChip(
+                label = p3.badgeEfi,
+                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+        if (spec.isLiquidCooled) {
+            TechSpecChip(
+                label = p3.badgeLiquidCooled,
+                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.78f),
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
+        if (spec.isDualDiscAbs) {
+            TechSpecChip(
+                label = p3.badgeDualDiscAbs,
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.78f),
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+            )
+        }
+        if (spec.isTcs) {
+            TechSpecChip(
+                label = p3.badgeTcs,
+                containerColor = StatusWarningAmber.copy(alpha = 0.22f),
+                contentColor = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}
+
+@Composable
+private fun TechSpecChip(
+    label: String,
+    containerColor: androidx.compose.ui.graphics.Color,
+    contentColor: androidx.compose.ui.graphics.Color
+) {
+    Surface(
+        shape = RoundedCornerShape(6.dp),
+        color = containerColor
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = contentColor,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
         )
     }
 }

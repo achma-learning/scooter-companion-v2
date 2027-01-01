@@ -48,7 +48,9 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,9 +62,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.data.cloud.CloudBackupUiState
 import com.example.data.fuel.CountryCatalog
 import com.example.ui.components.AppUpdatesCard
 import com.example.ui.components.BrandLogoMark
+import com.example.ui.components.CloudBackupCard
 import com.example.ui.components.CountryGuidesCard
 import com.example.ui.components.DrivingLicenceGuideSheet
 import com.example.ui.components.Formatters
@@ -94,6 +98,14 @@ fun SettingsScreen(
     onBuildExportText: () -> String,
     onBuildJsonBackup: (suspend () -> String)? = null,
     onImportBackup: (() -> Unit)? = null,
+    cloudBackupState: CloudBackupUiState = CloudBackupUiState(),
+    onCloudSignIn: () -> Unit = {},
+    onCloudSignOut: () -> Unit = {},
+    onCloudBackupNow: () -> Unit = {},
+    onCloudRequestRestore: () -> Unit = {},
+    onCloudConfirmRestore: () -> Unit = {},
+    onCloudDismissRestore: () -> Unit = {},
+    onCloudToggleAutoBackup: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -127,10 +139,12 @@ fun SettingsScreen(
         if (uri != null && onBuildJsonBackup != null) {
             scope.launch {
                 val result = runCatching {
-                    val json = onBuildJsonBackup()
-                    context.contentResolver.openOutputStream(uri)?.use { out ->
-                        out.write(json.toByteArray(Charsets.UTF_8))
-                    } ?: error("Cannot write to file")
+                    withContext(Dispatchers.IO) {
+                        val json = onBuildJsonBackup()
+                        context.contentResolver.openOutputStream(uri)?.use { out ->
+                            out.write(json.toByteArray(Charsets.UTF_8))
+                        } ?: error("Cannot write to file")
+                    }
                 }
                 backupFeedback = if (result.isSuccess) {
                     when (lang) {
@@ -271,7 +285,7 @@ fun SettingsScreen(
                         )
                         Text(
                             text = if (selectedSpec != null) {
-                                "${selectedSpec.fullName} (${profile.year}) • ${selectedSpec.engineCc}cc"
+                                "${selectedSpec.fullName} (${profile.year}) • ${selectedSpec.shortPowerLabel}"
                             } else {
                                 xs.pickModelHint
                             },
@@ -683,6 +697,23 @@ fun SettingsScreen(
             }
         }
 
+        // Optional Google Account & Cloud Backup (right alongside Local JSON Backup)
+        item {
+            CloudBackupCard(
+                cloudState = cloudBackupState,
+                currentRecordCount = uiState.run {
+                    rawFuelLogs.size + expenses.size + insuranceStatuses.size + serviceRecords.size + documents.size
+                },
+                onSignIn = onCloudSignIn,
+                onSignOut = onCloudSignOut,
+                onBackupNow = onCloudBackupNow,
+                onRequestRestore = onCloudRequestRestore,
+                onConfirmRestore = onCloudConfirmRestore,
+                onDismissRestore = onCloudDismissRestore,
+                onToggleAutoBackup = onCloudToggleAutoBackup
+            )
+        }
+
         // Daily Background Reminder Notifications
         item {
             ScooterCard(modifier = Modifier.fillMaxWidth()) {
@@ -773,6 +804,8 @@ fun SettingsScreen(
     if (showDrivingLicenceGuide) {
         DrivingLicenceGuideSheet(
             selectedEngineCc = uiState.selectedSpec?.engineCc,
+            isElectric = uiState.selectedSpec?.isElectric == true,
+            motorPowerKw = uiState.selectedSpec?.motorPowerKw,
             onDismiss = { showDrivingLicenceGuide = false }
         )
     }

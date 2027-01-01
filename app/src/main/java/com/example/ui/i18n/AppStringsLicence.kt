@@ -40,6 +40,8 @@ data class LicenceUiStrings(
     val disclaimer: String,
 
     // Tab 0: Permis Categories
+    val cyclomoteurCalloutTitle: String,
+    val cyclomoteurCalloutBody: String,
     val yourScooterBadge: String,
     val minAgeFmt: (Int) -> String,
     val exemptPracticalBadge: String,
@@ -144,28 +146,30 @@ private val EnLicenceStrings = LicenceUiStrings(
     tabSafety = "Safety",
     disclaimer = "Reference summary from Morocco Law 52-05 / 116.14 (BO n° 6490, Aug 2016) and Ministry of Transport motorcycle training cards. Always verify recent regulatory updates.",
 
+    cyclomoteurCalloutTitle = "Morocco Cyclomoteur Category (≤ 50cc & ≤ 4 kW EV)",
+    cyclomoteurCalloutBody = "In Morocco, petrol scooters ≤ 50cc and electric scooters ≤ 4 kW (≤ 45 km/h) share the exact same Cyclomoteur legal rules: mandatory cyclomoteur RC insurance, certified helmet, ownership deed (titre de propriété / carte grise), and Permis AM (or B / A1 / A).",
     yourScooterBadge = "Your scooter",
     minAgeFmt = { age -> "Age $age+" },
     exemptPracticalBadge = "No practical test",
     probationBadgeFmt = { yrs, pts -> "$yrs-yr probation • $pts pts" },
     grantsBadgeFmt = { g -> "Includes: $g" },
     catTitleMap = mapOf(
-        "AM" to "Mopeds (≤50 cc)",
+        "AM" to "Cyclomoteurs (≤50 cc / ≤4 kW EV)",
         "A1" to "Light Motorcycles (≤125 cc)",
         "A" to "All Motorcycles (>125 cc)",
         "B" to "Cars + AM Mopeds"
     ),
     catDescMap = mapOf(
-        "AM" to "Mopeds (≤50 cc or ≤4 kW) and light quadricycles (≤350 kg empty, ≤200 kg payload, ≤50 cc / ≤4 kW).",
+        "AM" to "Thermal mopeds ≤50 cc and electric scooters ≤4 kW (≤45 km/h), plus light quadricycles (≤350 kg empty, ≤200 kg payload).",
         "A1" to "Light motorcycles up to 125 cc or 15 kW. Legacy 'J' licence also grants A1.",
         "A" to "All motorcycles without engine displacement or power limit.",
-        "B" to "Passenger cars (≤8 seats, ≤3,500 kg PTC), motor tricycles, heavy quadricycles, plus AM mopeds."
+        "B" to "Passenger cars (≤8 seats, ≤3,500 kg PTC), motor tricycles, heavy quadricycles, plus AM mopeds (≤50 cc & ≤4 kW EV)."
     ),
     catNoteMap = mapOf(
-        "AM" to "Exempt from practical driving test (theory exam still required).",
+        "AM" to "Exempt from practical driving test (theory exam still required). Applies to both ≤50 cc & ≤4 kW electric.",
         "A1" to "Applicants aged 16–17 require legal guardian consent.",
         "A" to "Unlocks A1 and AM automatically.",
-        "B" to "Handy if you already hold a car licence and ride a 50 cc scooter."
+        "B" to "Handy if you already hold a car licence and ride a 50 cc or ≤4 kW electric scooter."
     ),
     foreignTitle = "Foreign & MRE Licences",
     foreignBody = "Moroccans living abroad (MRE) and foreign residents may ride on a valid foreign licence for up to 1 year from residency start. After 1 year, exchange it (if bilateral agreement exists) or take the Moroccan exam.",
@@ -221,7 +225,7 @@ private val EnLicenceStrings = LicenceUiStrings(
     radarTitle = "Radar Speed Tolerance",
     radarBody = "Measured speed has a 10% tolerance margin, capped at 7 km/h (Art. 195).",
     carriedDocsTitle = "Mandatory Carried Documents",
-    carriedDocsBody = "Licence (AM / A1 / A / B), Registration (Carte Grise) or 50 cc Ownership Deed (Titre de propriété), valid Insurance Certificate, and Technical Inspection certificate if applicable.",
+    carriedDocsBody = "Licence (AM / A1 / A / B), Registration (Carte Grise) or Cyclomoteur Ownership Deed (Titre de propriété — required for ≤50 cc & ≤4 kW EV), valid Insurance Certificate, and Technical Inspection certificate if applicable.",
     impoundTitle = "Immediate Impound Triggers (Art. 111)",
     impoundBody = "No/wrong licence, expired/no insurance, missing or fake plate, forged documents, unapproved modifications, hit-and-run, or radar detector.",
 
@@ -300,28 +304,30 @@ private val FrLicenceStrings = LicenceUiStrings(
     tabSafety = "Sécurité",
     disclaimer = "Synthèse indicative issue de la loi 52-05 / 116.14 (BO n° 6490, août 2016) et du guide moto du Ministère du Transport. Vérifiez toujours les mises à jour réglementaires.",
 
+    cyclomoteurCalloutTitle = "Catégorie Cyclomoteur au Maroc (≤ 50 cm³ & Élec. ≤ 4 kW)",
+    cyclomoteurCalloutBody = "Au Maroc, les scooters thermiques ≤ 50 cm³ et électriques ≤ 4 kW (≤ 45 km/h) relèvent de la même catégorie Cyclomoteur : assurance RC cyclomoteur obligatoire, casque homologué, titre de propriété / carte grise et Permis AM (ou B / A1 / A).",
     yourScooterBadge = "Votre scooter",
     minAgeFmt = { age -> "$age ans min." },
     exemptPracticalBadge = "Sans épreuve pratique",
     probationBadgeFmt = { yrs, pts -> "Probatoire $yrs ans • $pts pts" },
     grantsBadgeFmt = { g -> "Inclut : $g" },
     catTitleMap = mapOf(
-        "AM" to "Cyclomoteurs (≤50 cm³)",
+        "AM" to "Cyclomoteurs (≤50 cm³ / ≤4 kW)",
         "A1" to "Motocyclettes légères (≤125 cm³)",
         "A" to "Toutes motos (>125 cm³)",
         "B" to "Auto + Cyclomoteurs AM"
     ),
     catDescMap = mapOf(
-        "AM" to "Cyclomoteurs (≤50 cm³ ou ≤4 kW) et quadricycles légers (≤350 kg à vide, ≤200 kg charge utile, ≤50 cm³ / ≤4 kW).",
+        "AM" to "Cyclomoteurs thermiques ≤50 cm³ et électriques ≤4 kW (≤45 km/h), ainsi que quadricycles légers (≤350 kg à vide, ≤200 kg charge utile).",
         "A1" to "Motocyclettes légères ≤125 cm³ ou ≤15 kW. L’ancien permis « J » ouvre droit à A1.",
         "A" to "Toutes les motocyclettes sans limite de cylindrée ni de puissance.",
-        "B" to "Voitures (≤8 places, ≤3 500 kg PTC), tricycles à moteur, quadricycles lourds et cyclomoteurs AM."
+        "B" to "Voitures (≤8 places, ≤3 500 kg PTC), tricycles à moteur, quadricycles lourds et cyclomoteurs AM (≤50 cm³ & ≤4 kW élec.)."
     ),
     catNoteMap = mapOf(
-        "AM" to "Dispensé de l’épreuve pratique (épreuve théorique obligatoire).",
+        "AM" to "Dispensé de l’épreuve pratique (épreuve théorique obligatoire). Valable pour 50 cm³ et électrique ≤4 kW.",
         "A1" to "Mineurs 16–17 ans : accord du représentant légal requis.",
         "A" to "Donne automatiquement droit aux catégories A1 et AM.",
-        "B" to "Pratique si vous avez déjà le permis B pour conduire un 50 cm³."
+        "B" to "Pratique si vous avez déjà le permis B pour conduire un 50 cm³ ou un électrique ≤4 kW."
     ),
     foreignTitle = "Permis étrangers & MRE",
     foreignBody = "Les MRE et résidents étrangers peuvent conduire avec un permis étranger valide pendant 1 an max à compter de leur résidence au Maroc. Ensuite : échange (si accord bilatéral) ou examen marocain.",
@@ -377,7 +383,7 @@ private val FrLicenceStrings = LicenceUiStrings(
     radarTitle = "Marge de tolérance radar",
     radarBody = "La vitesse mesurée bénéficie d’une marge de 10 %, plafonnée à 7 km/h (Art. 195).",
     carriedDocsTitle = "Documents obligatoires à présenter",
-    carriedDocsBody = "Permis (AM / A1 / A / B), Carte grise ou titre de propriété (50 cm³), Attestation d’assurance valide et visite technique si applicable.",
+    carriedDocsBody = "Permis (AM / A1 / A / B), Carte grise ou titre de propriété (obligatoire pour 50 cm³ & électrique ≤4 kW), Attestation d’assurance valide et visite technique si applicable.",
     impoundTitle = "Mise en fourrière immédiate (Art. 111)",
     impoundBody = "Défaut/mauvais permis, défaut d’assurance, plaque absente/fausse, faux documents, modifications non homologuées, délit de fuite ou détecteur de radar.",
 
@@ -456,28 +462,30 @@ private val ArLicenceStrings = LicenceUiStrings(
     tabSafety = "السلامة",
     disclaimer = "ملخص مرجعي من القانون 52.05 / 116.14 (الجريدة الرسمية 6490، غشت 2016) ودليل مدرب الدراجات النارية لوزارة التجهيز والنقل. يُرجى التحقق دائماً من آخر التعديلات القانونية.",
 
+    cyclomoteurCalloutTitle = "فئة الدراجة بمحرك بالمغرب (≤ 50 سم³ و ≤ 4 kW كهربائي)",
+    cyclomoteurCalloutBody = "بالمغرب، تخضع الدراجات الحرارية ≤ 50 سم³ والكهربائية ≤ 4 كيلوواط (≤ 45 كلم/س) لنفس قواعد فئة الدراجة بمحرك (Cyclomoteur): تأمين المسؤولية المدنية إلزامي، خوذة معتمدة، سند الملكية / البطاقة الرمادية، ورخصة AM (أو B / A1 / A).",
     yourScooterBadge = "دراجتك",
     minAgeFmt = { age -> "$age سنة+" },
     exemptPracticalBadge = "معفى من الامتحان التطبيقي",
     probationBadgeFmt = { yrs, pts -> "اختبارية $yrs سنوات • $pts نقطة" },
     grantsBadgeFmt = { g -> "تخوّل أيضاً: $g" },
     catTitleMap = mapOf(
-        "AM" to "الدراجات بمحرك (≤50 سم³)",
+        "AM" to "الدراجات بمحرك (≤50 سم³ / ≤4 kW)",
         "A1" to "الدراجات النارية الخفيفة (≤125 سم³)",
         "A" to "جميع الدراجات النارية (>125 سم³)",
         "B" to "السيارات + دراجات AM"
     ),
     catDescMap = mapOf(
-        "AM" to "دراجة بمحرك (≤50 سم³ أو ≤4 كيلوواط) ودراجة رباعية خفيفة (≤350 كغ فارغة، ≤200 كغ حمولة).",
+        "AM" to "الدراجات بمحرك حراري ≤50 سم³ والكهربائية ≤4 كيلوواط (≤45 كلم/س) والدراجات الرباعية الخفيفة (≤350 كغ فارغة).",
         "A1" to "الدراجات النارية الخفيفة التي لا تتجاوز 125 سم³ أو 15 كيلوواط. الرخصة القديمة «J» تخول A1.",
         "A" to "جميع الدراجات النارية دون حد لأسطوانة المحرك أو القوة.",
-        "B" to "السيارات (≤8 مقاعد، ≤3500 كغ)، ثلاثيات ورباعيات ثقيلة، وتخول أيضاً سياقة صنف AM."
+        "B" to "السيارات (≤8 مقاعد، ≤3500 كغ)، ثلاثيات ورباعيات ثقيلة، وتخول أيضاً سياقة صنف AM (≤50 سم³ و ≤4 kW كهربائي)."
     ),
     catNoteMap = mapOf(
-        "AM" to "معفاة من الاختبار التطبيقي (الاختبار النظري إجباري).",
+        "AM" to "معفاة من الاختبار التطبيقي (الاختبار النظري إجباري). تشمل الحراري ≤50 سم³ والكهربائي ≤4 kW.",
         "A1" to "القاصرون من 16 إلى 17 سنة يشترط موافقة النائب الشرعي.",
         "A" to "تخول تلقائياً سياقة صنفي A1 و AM.",
-        "B" to "مفيدة إذا كنت تتوفر على رخصة السيارة وتقود سكوتر 50 سم³."
+        "B" to "مفيدة إذا كنت تتوفر على رخصة السيارة وتقود سكوتر 50 سم³ أو كهربائي ≤4 kW."
     ),
     foreignTitle = "الرخص الأجنبية ومغاربة العالم",
     foreignBody = "يمكن للمغاربة القاطنين بالخارج والمقيمين الأجانب السياقة برخصة أجنبية صالحة لمدة أقصاها سنة واحدة من بدء الإقامة، وبعدها يجب استبدالها (عند وجود اتفاقية) أو اجتياز الامتحان المغربي.",
@@ -533,7 +541,7 @@ private val ArLicenceStrings = LicenceUiStrings(
     radarTitle = "هامش خطأ الرادار",
     radarBody = "تُعتمد نسبة هامش 10% من السرعة المقاسة بحد أقصى لا يتجاوز 7 كلم/س (المادة 195).",
     carriedDocsTitle = "الوثائق الإجبارية أثناء السير",
-    carriedDocsBody = "رخصة السياقة (AM / A1 / A / B)، البطاقة الرمادية أو سند الملكية (50 سم³)، شهادة التأمين السارية، وشهادة المراقبة التقنية عند الاقتضاء.",
+    carriedDocsBody = "رخصة السياقة (AM / A1 / A / B)، البطاقة الرمادية أو سند الملكية (إلزامي لـ ≤50 سم³ والكهربائي ≤4 kW)، شهادة التأمين السارية، وشهادة المراقبة التقنية عند الاقتضاء.",
     impoundTitle = "حالات الإيداع الفوري بالمحجز (المادة 111)",
     impoundBody = "غياب الرخصة أو صنف غير مطابق، انعدام التأمين، صفيحة مفقودة أو مزورة، وثائق مزورة، تعديلات غير مصادق عليها، الفرار، أو كاشف الرادار.",
 

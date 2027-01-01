@@ -1,0 +1,29 @@
+{
+  "model_id": "yamaha_neos_50",
+  "brand": "Yamaha",
+  "model": "Neo's 4 (50cc Petrol)",
+  "version": "1.0.0",
+  "updated_at": "2027-01-01",
+  "manual_summary": "49 cc liquid-cooled 4-stroke SOHC EFI (Euro 4) urban scooter (2.3 kW / ~3.1 CH @ 7,000 rpm, 3.15 Nm @ 7,000 rpm, CVT, 5.4 L tank, 95 kg wet, 790 mm seat, 12-inch wheels, 190 mm front disc / 110 mm rear drum). Break-in oil & gear oil at 1,000 km, then 0.78 L SAE 10W-40 every 3,000 km, 0.11 L SAE 80W-90 gear oil every 6,000 km, and coolant flush every 2 years / 12,000 km.",
+  "warranty_note": "Yamaha engineering note: liquid-cooled 50cc 4-stroke EFI thrives on clean air filters, on-time 3,000 km 10W-40 oil changes, and fresh ethylene-glycol coolant every 2 years in Moroccan summer traffic.",
+  "oil_and_fluids": "Engine: 0.78 L change / 0.85 L total (SAE 10W-40 API SJ+ / JASO MB — IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L (SAE 80W-90 — IPONE Transcoot 125 ml 47 MAD) • Coolant: silicate-free ethylene-glycol (flush every 2 years / 12,000 km) • Front brake: DOT 4.",
+  "tire_and_pressure": "Front 120/70-12 (1.75–2.0 bar) • Rear 130/70-12 (2.0–2.25 bar).",
+  "fuse_and_battery": "12V 6Ah MF (YTX7A-BS / YT7B-BS) • Fuses: 15A main / 7.5A–10A aux • Spark plug: NGK CR7E (0.7–0.8 mm).",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–23 Nm (clean mesh screen gently)" },
+    { "part": "Final gear oil drain bolt", "value": "12–15 Nm (0.11 L fill)" },
+    { "part": "Spark plug (NGK CR7E)", "value": "12–13 Nm" },
+    { "part": "Rear axle nut", "value": "90–105 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Service", "details": "Replace factory engine oil (0.78 L) & gear oil (0.11 L); verify coolant level, brakes, and idle." },
+    { "interval_km": 3000, "task": "Engine Oil Change", "details": "0.78 L SAE 10W-40 (IPONE R4000 Scoot / Yamalube) and inspect oil strainer." },
+    { "interval_km": 6000, "task": "Gear Oil & Air Filter", "details": "0.11 L SAE 80W-90 (IPONE Transcoot 125 ml) and replace air filter element." },
+    { "interval_km": 8000, "task": "Spark Plug Replacement", "details": "Install fresh NGK CR7E (gap 0.7–0.8 mm)." },
+    { "interval_km": 12000, "task": "Coolant Flush & CVT Belt", "details": "Replace engine coolant (every 2 years / 12,000 km), inspect/replace CVT belt & variator rollers, flush DOT 4 front brake fluid." }
+  ],
+  "official_urls": [
+    { "label": "Yamaha Motor Europe — Support & Manuals", "url": "https://www.yamaha-motor.eu/" },
+    { "label": "Culture Moto — Huiles IPONE Maroc", "url": "https://culturemoto.ma/marque-ipone/" }
+  ]
+}

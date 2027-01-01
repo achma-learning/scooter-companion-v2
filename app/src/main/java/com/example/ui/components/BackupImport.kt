@@ -56,8 +56,22 @@ fun rememberBackupImporter(
         scope.launch {
             runCatching {
                 withContext(Dispatchers.IO) {
-                    val raw = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
-                        ?: error("Cannot read file")
+                    val maxBackupBytes = 10 * 1024 * 1024
+                    val raw = context.contentResolver.openInputStream(uri)?.use { input ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buffer = ByteArray(8192)
+                        var total = 0
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read == -1) break
+                            total += read
+                            if (total > maxBackupBytes) {
+                                throw IllegalArgumentException("Backup file too large")
+                            }
+                            out.write(buffer, 0, read)
+                        }
+                        String(out.toByteArray(), Charsets.UTF_8)
+                    } ?: error("Cannot read file")
                     BackupCodec.decode(raw)
                 }
             }.onSuccess { pending = it }.onFailure { onMessage(gs.importInvalid) }

@@ -1,0 +1,26 @@
+{
+  "model_id": "tailg_d3000",
+  "brand": "TAILG",
+  "model": "D3000",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Punchy 3.0 kW electric cyclomoteur distributed by Electrika Motors Maroc (≤ 4 kW legal bracket, Permis AM & cyclomoteur insurance). Powered by a 72V 30Ah Lithium-ion battery (2.16 kWh, ~110 km urban range, 5–6h charge, ~3.0 MAD/charge).",
+  "warranty_note": "Keep Lithium battery SOC between 20% and 80% for daily commuting and charge in a shaded, ventilated spot after hot rides.",
+  "oil_and_fluids": "Zero engine or gearbox oil. Front & rear hydraulic disc brakes use DOT 4 fluid (flush every 2 years).",
+  "tire_and_pressure": "Front 110/70-12 (2.25 bar cold) • Rear 120/70-12 (2.50 bar cold).",
+  "fuse_and_battery": "72V 30Ah Lithium-ion (2.16 kWh) • Integrated BMS + main under-seat circuit breaker.",
+  "torque_specs": [
+    { "part": "Hub motor rear axle nuts", "value": "55–65 Nm" },
+    { "part": "Front axle nut", "value": "45–55 Nm" },
+    { "part": "Brake caliper bolts", "value": "22–26 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Fasteners & Tire Check", "details": "Verify 2.25/2.50 bar pressures, hub axle nuts, and brake lever alignment." },
+    { "interval_km": 4000, "task": "Brake Pads & Steering Check", "details": "Inspect front & rear hydraulic disc pads; verify smooth steering bearings." },
+    { "interval_km": 8000, "task": "Harness & Charger Inspection", "details": "Inspect charging port, main circuit breaker, and weatherproofing seals." },
+    { "interval_km": 12000, "task": "DOT 4 Fluid & Wheel Bearings", "details": "Flush DOT 4 brake fluid (every 2 years) and inspect wheel bearings & tires." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto — Points de Vente Maroc", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}

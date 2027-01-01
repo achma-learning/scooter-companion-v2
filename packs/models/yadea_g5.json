@@ -1,0 +1,27 @@
+{
+  "model_id": "yadea_g5",
+  "brand": "YADEA",
+  "model": "G5",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Premium urban electric cyclomoteur (≤ 4 kW, ≤ 45 km/h) featuring a 2.3 kW GTR 3.0 brushless hub motor and removable 60V 32Ah Panasonic 18650 Lithium-ion pack (1.92 kWh, ~65 km range, 4–6h charge, ~2.7 MAD/charge).",
+  "warranty_note": "Ideal for apartment riders in Casablanca/Rabat. Store removable Lithium pack indoors away from > 40°C summer heat and keep daily SOC between 20% and 80%.",
+  "oil_and_fluids": "Zero engine oil or transmission oil. Hydraulic front & rear disc brakes use DOT 4 fluid (flush every 2 years).",
+  "tire_and_pressure": "Front 90/90-12 (2.20 bar cold) • Rear 100/80-12 (2.40 bar cold).",
+  "fuse_and_battery": "60V 32Ah Removable Lithium-ion (IP57 casing) • Integrated BMS + main circuit breaker.",
+  "torque_specs": [
+    { "part": "Hub motor rear axle nuts", "value": "55–65 Nm" },
+    { "part": "Front axle nut", "value": "45–55 Nm" },
+    { "part": "Brake caliper mounting bolts", "value": "22–26 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Battery Contacts & Tires", "details": "Keep removable battery connector clean & dry; check 2.2/2.4 bar cold pressures." },
+    { "interval_km": 3000, "task": "Hydraulic Disc Brakes", "details": "Inspect front (220 mm rotor) & rear hydraulic pads and lever feel." },
+    { "interval_km": 6000, "task": "BMS & Chassis Fasteners", "details": "Verify charger cable insulation, steering bearings, and suspension bolts." },
+    { "interval_km": 12000, "task": "DOT 4 Flush & Tires", "details": "Replace DOT 4 brake fluid (every 2 years) and inspect tire tread wear." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — YADEA", "url": "https://culturemoto.ma/marque-yadea/" },
+    { "label": "Culture Moto — Points de Vente", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}

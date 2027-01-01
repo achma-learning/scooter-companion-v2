@@ -410,11 +410,27 @@ private suspend fun checkLatestGitHubRelease(installedVersion: String, xs: Extra
             val code = conn.responseCode
             when (code) {
                 HttpURLConnection.HTTP_OK -> {
-                    val body = conn.inputStream.bufferedReader().use { it.readText() }
+                    val maxBytes = 512 * 1024
+                    val body = conn.inputStream.use { input ->
+                        val out = java.io.ByteArrayOutputStream()
+                        val buffer = ByteArray(8192)
+                        var total = 0
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read == -1) break
+                            total += read
+                            if (total > maxBytes) {
+                                throw IllegalStateException("Response too large")
+                            }
+                            out.write(buffer, 0, read)
+                        }
+                        String(out.toByteArray(), Charsets.UTF_8)
+                    }
                     val json = JSONObject(body)
                     val tag = json.optString("tag_name").trim()
                     val cleanTag = tag.removePrefix("v").removePrefix("V")
-                    val htmlUrl = json.optString("html_url").ifBlank { GITHUB_RELEASES_PAGE }
+                    val rawHtmlUrl = json.optString("html_url").trim()
+                    val htmlUrl = if (rawHtmlUrl.startsWith("https://")) rawHtmlUrl else GITHUB_RELEASES_PAGE
                     val releaseNotes = json.optString("body").trim()
                     if (cleanTag.isBlank()) {
                         UpdateCheckState.Notice(xs.noVersionTagMsg)

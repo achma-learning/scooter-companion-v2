@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "updated_at": "2027-01-01",
+  "base_url": "https://raw.githubusercontent.com/achma-learning/scooter-companion-v2/main/packs/models/",
+  "models": [
+    { "model_id": "kymco_agility_50", "brand": "KYMCO", "model": "Agility 50 4T (12\")", "version": "1.0.0", "file": "kymco_agility_50.json" },
+    { "model_id": "sym_orbit_2_50", "brand": "SYM", "model": "Orbit II 50", "version": "1.0.0", "file": "sym_orbit_2_50.json" },
+    { "model_id": "sym_symphony_s_50", "brand": "SYM", "model": "Symphony S 50", "version": "1.0.0", "file": "sym_symphony_s_50.json" },
+    { "model_id": "sym_symphony_st_50", "brand": "SYM", "model": "Symphony ST 50", "version": "1.0.0", "file": "sym_symphony_st_50.json" },
+    { "model_id": "sym_dx_50", "brand": "SYM", "model": "DX 50", "version": "1.0.0", "file": "sym_dx_50.json" },
+    { "model_id": "sym_fiddle_3_50", "brand": "SYM", "model": "Fiddle III 50", "version": "1.0.0", "file": "sym_fiddle_3_50.json" },
+    { "model_id": "sym_jet_14_50", "brand": "SYM", "model": "Jet 14 50", "version": "1.0.0", "file": "sym_jet_14_50.json" },
+    { "model_id": "sym_xpro_50", "brand": "SYM", "model": "X'Pro 50", "version": "1.0.0", "file": "sym_xpro_50.json" },
+    { "model_id": "yamaha_neos_50", "brand": "Yamaha", "model": "Neo's 4 (50cc Petrol)", "version": "1.0.0", "file": "yamaha_neos_50.json" },
+    { "model_id": "yamaha_aerox_50", "brand": "Yamaha", "model": "Aerox 4 (50cc)", "version": "1.0.0", "file": "yamaha_aerox_50.json" },
+    { "model_id": "kymco_sky_town_125_abs", "brand": "KYMCO", "model": "Sky Town 125 ABS", "version": "1.0.0", "file": "kymco_sky_town_125_abs.json" },
+    { "model_id": "kymco_people_s_125", "brand": "KYMCO", "model": "People S 125 ABS", "version": "1.0.0", "file": "kymco_people_s_125.json" },
+    { "model_id": "kymco_xtown_300", "brand": "KYMCO", "model": "X-Town 300i ABS", "version": "1.0.0", "file": "kymco_xtown_300.json" },
+    { "model_id": "kymco_dtx_300", "brand": "KYMCO", "model": "DTX 300", "version": "1.0.0", "file": "kymco_dtx_300.json" },
+    { "model_id": "yadea_e8s", "brand": "YADEA", "model": "E8S (E8S-200)", "version": "1.0.0", "file": "yadea_e8s.json" },
+    { "model_id": "yadea_g5", "brand": "YADEA", "model": "G5", "version": "1.0.0", "file": "yadea_g5.json" },
+    { "model_id": "tailg_d3000", "brand": "TAILG", "model": "D3000", "version": "1.0.0", "file": "tailg_d3000.json" },
+    { "model_id": "cfmoto_150_aura", "brand": "CFMOTO", "model": "150 AURA", "version": "1.0.0", "file": "cfmoto_150_aura.json" }
+  ]
+}

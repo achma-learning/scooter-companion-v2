@@ -1,0 +1,26 @@
+{
+  "model_id": "sym_dx_50",
+  "brand": "SYM",
+  "model": "DX 50",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Official SYM Maroc 49.6 cc air-cooled 4-stroke urban scooter (14 500 DH, 2.35 kW, 12\" wheels, 5.3 L tank, 100 kg dry). Compact, economical city commuter with 226 mm front disc & 130 mm rear drum.",
+  "warranty_note": "SYM Maroc 50cc official warranty: 4 years or 30,000 km (whichever comes first).",
+  "oil_and_fluids": "Engine: 0.70–0.80 L SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L SAE 85W-140 / 80W-90 (IPONE Transcoot 47 MAD).",
+  "tire_and_pressure": "Front 110/70-12 (1.75–2.0 bar) • Rear 120/70-12 (2.0–2.25 bar).",
+  "fuse_and_battery": "12V 6Ah MF • Fuses: 15A main / 10A lighting • Spark plug: NGK CR7HSA.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Gear oil bolts", "value": "10–14 Nm" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.08–0.12 mm • Exhaust 0.08–0.12 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Service", "details": "Initial oil & gear oil change after break-in." },
+    { "interval_km": 2000, "task": "Engine Oil Change", "details": "0.70–0.80 L SAE 10W-40 JASO MB." },
+    { "interval_km": 5000, "task": "Gear Oil & Air Filter", "details": "0.11 L SAE 85W-140; clean/replace air filter." },
+    { "interval_km": 12000, "task": "CVT Belt & Rollers", "details": "Inspect/replace CVT drive belt, rollers & rear brake shoes." }
+  ],
+  "official_urls": [
+    { "label": "SYM Maroc — DX 50", "url": "https://symaroc.com/modeles/" }
+  ]
+}

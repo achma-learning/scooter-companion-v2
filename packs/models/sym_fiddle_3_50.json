@@ -1,0 +1,26 @@
+{
+  "model_id": "sym_fiddle_3_50",
+  "brand": "SYM",
+  "model": "Fiddle III 50",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Neo-retro 49.5 cc air-cooled 4-stroke scooter (2.6 kW, generous 6.5 L tank, 12\" wheels, 107 kg). Comfortable classic styling with 190 mm front disc & 130 mm rear drum.",
+  "warranty_note": "SYM Maroc 50cc official warranty: 4 years or 30,000 km (whichever comes first).",
+  "oil_and_fluids": "Engine: 0.70–0.80 L SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L SAE 85W-140 (IPONE Transcoot 47 MAD).",
+  "tire_and_pressure": "Front 110/70-12 (1.75–2.0 bar) • Rear 120/70-12 (2.0–2.25 bar).",
+  "fuse_and_battery": "12V 6Ah MF • Fuses: 15A main / 10A lighting • Spark plug: NGK CR7HSA.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Gear oil bolts", "value": "10–14 Nm" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.08–0.12 mm • Exhaust 0.08–0.12 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Oil & Gear Oil", "details": "Replace factory engine & gear oil after break-in." },
+    { "interval_km": 2000, "task": "Engine Oil Change", "details": "0.70–0.80 L SAE 10W-40 JASO MB." },
+    { "interval_km": 5000, "task": "Gear Oil & Air Filter", "details": "0.11 L SAE 85W-140; clean/replace air filter." },
+    { "interval_km": 12000, "task": "CVT Drive Belt & Rollers", "details": "Inspect/replace CVT drive belt & rollers; check NGK CR7HSA spark plug." }
+  ],
+  "official_urls": [
+    { "label": "SYM Maroc — Fiddle III 50", "url": "https://symaroc.com/modeles/" }
+  ]
+}

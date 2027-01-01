@@ -430,20 +430,21 @@ class ScooterRepository(
         return sb.toString()
     }
 
-    /** Exports the entire local database into a portable, versioned JSON backup string. */
-    suspend fun exportJsonBackup(): String = BackupCodec.encode(
-        BackupSnapshot(
-            profile = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile(),
-            fuelLogs = db.fuelLogDao().getAllOnce(),
-            expenses = db.expenseDao().getAllOnce(),
-            maintenanceTasks = db.maintenanceDao().getAllOnce(),
-            insurancePolicies = db.insuranceDao().getAllOnce(),
-            serviceRecords = db.serviceRecordDao().getAllOnce(),
-            documents = db.documentDao().getAllOnce(),
-            odometerReadings = db.odometerDao().getAllOnce(),
-            photoBase64 = photoStore?.toBase64().orEmpty()
-        )
+    /** Builds a complete point-in-time snapshot of all local tables plus any saved scooter photo. */
+    suspend fun buildBackupSnapshot(): BackupSnapshot = BackupSnapshot(
+        profile = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile(),
+        fuelLogs = db.fuelLogDao().getAllOnce(),
+        expenses = db.expenseDao().getAllOnce(),
+        maintenanceTasks = db.maintenanceDao().getAllOnce(),
+        insurancePolicies = db.insuranceDao().getAllOnce(),
+        serviceRecords = db.serviceRecordDao().getAllOnce(),
+        documents = db.documentDao().getAllOnce(),
+        odometerReadings = db.odometerDao().getAllOnce(),
+        photoBase64 = photoStore?.let { store -> withContext(Dispatchers.IO) { store.toBase64() } }.orEmpty()
     )
+
+    /** Exports the entire local database into a portable, versioned JSON backup string. */
+    suspend fun exportJsonBackup(): String = BackupCodec.encode(buildBackupSnapshot())
 
     /**
      * Atomically replaces every table with [snapshot] (see [BackupCodec.decode]): either all of

@@ -1,0 +1,28 @@
+{
+  "model_id": "kymco_xtown_300",
+  "brand": "KYMCO",
+  "model": "X-Town 300i ABS",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "GT highway maxi-scooter distributed by Culture Moto Maroc (~58 900–64 990 DH) with 276 cc liquid-cooled EFI engine, 13.0 L tank, dual-channel Bosch ABS, and twin-helmet under-seat bay.",
+  "warranty_note": "Official KYMCO Morocco network via Culture Moto. Use synthetic 10W-40 and replace oil filter every 5,000 km.",
+  "oil_and_fluids": "Engine: 1.3 L change / 1.5 L with filter (SAE 10W-40, IPONE R4000 RS 100 MAD/L — buy 2× 1 L) • Gear: 0.21–0.23 L (SAE 80W-90, IPONE Trans 4 111 MAD) • Coolant: ~1.2 L.",
+  "tire_and_pressure": "Front 120/80-14 (2.0 bar) • Rear 150/70-13 (2.25–2.5 bar).",
+  "fuse_and_battery": "12V 10Ah MF (YTX12-BS) • Spark plug: NGK CR7E.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "24–28 Nm" },
+    { "part": "Gear oil bolts", "value": "12–15 Nm" },
+    { "part": "Rear wheel axle nut", "value": "110–130 Nm" },
+    { "part": "Spark plug (NGK CR7E)", "value": "10–12 Nm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 1000, "task": "Break-in Oil & Filter", "details": "Replace 1.5 L SAE 10W-40 + oil filter + 0.21 L gear oil; check coolant & ABS." },
+    { "interval_km": 5000, "task": "Engine Oil & Filter", "details": "1.3–1.5 L SAE 10W-40 (IPONE R4000 RS 10W-40) + paper oil filter." },
+    { "interval_km": 10000, "task": "Gear Oil, Air Filter & Spark Plug", "details": "0.21 L SAE 80W-90 gear oil, air filter element, and NGK CR7E spark plug." },
+    { "interval_km": 20000, "task": "CVT Belt, Coolant & Brake Fluid", "details": "Replace CVT drive belt & rollers; flush coolant & DOT 4 brake fluid." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — KYMCO", "url": "https://culturemoto.ma/marque-kymco/" },
+    { "label": "Culture Moto — Points de Vente", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}

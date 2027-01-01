@@ -1,0 +1,28 @@
+{
+  "model_id": "sym_symphony_s_50",
+  "brand": "SYM",
+  "model": "Symphony S 50",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "49.5 cc air-cooled 4-stroke high-wheel (16\") urban commuter prized on Moroccan roads for stability over potholes (226 mm front disc, rear drum/disc, 100 kg). Service engine oil every 2,000–3,000 km (0.70–0.80 L SAE 10W-40) and gear oil every 5,000 km (0.11 L SAE 85W-140).",
+  "warranty_note": "SYM Maroc 50cc official warranty: 4 years or 30,000 km (whichever comes first).",
+  "oil_and_fluids": "Engine: 0.70–0.80 L SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L SAE 85W-140 / 80W-90 (IPONE Transcoot 125 ml 47 MAD).",
+  "tire_and_pressure": "Front 110/70-16 (2.0 bar) • Rear 110/70-16 (2.25 bar). Note: Classic AY05W8-EU Morocco spec has 4.8–5.4 L fuel tank.",
+  "fuse_and_battery": "12V 6Ah MF (YTX7A-BS) • Fuses: 15A main / 10A lighting • Spark plug: NGK CR7HSA.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Gear oil drain & filler bolts", "value": "10–14 Nm" },
+    { "part": "Spark plug (NGK CR7HSA)", "value": "10–12 Nm" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.08–0.12 mm • Exhaust 0.08–0.12 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Service", "details": "Drain factory engine & gear oil, check brake levers and 16\" tire pressures." },
+    { "interval_km": 2000, "task": "Engine Oil Change", "details": "0.70–0.80 L SAE 10W-40 JASO MB." },
+    { "interval_km": 5000, "task": "Gear Oil & Air Filter", "details": "0.11 L SAE 85W-140 gear oil; clean/replace air filter element." },
+    { "interval_km": 8000, "task": "Spark Plug", "details": "Replace NGK CR7HSA spark plug and inspect valve clearance." },
+    { "interval_km": 12000, "task": "CVT Belt & Rollers", "details": "Inspect/replace CVT drive belt & rollers; flush DOT 4 brake fluid every 2 years." }
+  ],
+  "official_urls": [
+    { "label": "SYM Maroc — Modèles", "url": "https://symaroc.com/modeles/" }
+  ]
+}

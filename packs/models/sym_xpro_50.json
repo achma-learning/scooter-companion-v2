@@ -1,0 +1,26 @@
+{
+  "model_id": "sym_xpro_50",
+  "brand": "SYM",
+  "model": "X'Pro 50",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "Heavy-duty delivery & utility 49.46 cc scooter with XL 9.0 L fuel tank, reinforced rear cargo rack, dual rear shocks, and 12\" wheels (114 kg). Shorten oil intervals to 1,500–2,000 km under commercial delivery duty.",
+  "warranty_note": "SYM Maroc 50cc official warranty: 4 years or 30,000 km (check commercial delivery coverage terms).",
+  "oil_and_fluids": "Engine: 0.70–0.80 L SAE 10W-40 (IPONE R4000 Scoot 91 MAD) • Gear: 0.11 L SAE 85W-140 (IPONE Transcoot 47 MAD).",
+  "tire_and_pressure": "Front 110/70-12 (2.0 bar) • Rear 120/70-12 (2.25–2.5 bar under cargo load).",
+  "fuse_and_battery": "12V 6Ah MF • Fuses: 15A main / 10A lighting • Spark plug: NGK CR7HSA.",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm" },
+    { "part": "Rear cargo rack bolts", "value": "22–28 Nm (inspect monthly for delivery use)" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.08–0.12 mm • Exhaust 0.08–0.12 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Oil & Cargo Check", "details": "Replace factory engine & gear oil; check rack bolts and brake tension." },
+    { "interval_km": 2000, "task": "Engine Oil Change", "details": "0.70–0.80 L SAE 10W-40 (use 1,500 km interval under heavy stop-and-go delivery)." },
+    { "interval_km": 4000, "task": "Air Filter & Brakes", "details": "Clean/replace air filter; inspect front disc pads & rear drum shoes." },
+    { "interval_km": 10000, "task": "CVT Belt & Clutch", "details": "Inspect CVT drive belt, rollers, and centrifugal clutch shoes." }
+  ],
+  "official_urls": [
+    { "label": "SYM Maroc — X'Pro 50", "url": "https://symaroc.com/modeles/" }
+  ]
+}

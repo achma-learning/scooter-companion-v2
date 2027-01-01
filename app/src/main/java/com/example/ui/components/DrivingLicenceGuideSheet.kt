@@ -61,14 +61,20 @@ import kotlin.math.roundToInt
 @Composable
 fun DrivingLicenceGuideSheet(
     selectedEngineCc: Int?,
+    isElectric: Boolean = false,
+    motorPowerKw: Double? = null,
     initialTab: Int = 0,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val ls = LocalLicenceUiStrings.current
     var selectedTab by remember(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
-    val recommendedCat = remember(selectedEngineCc) {
-        DrivingLicenceCatalog.recommendedCategoryForCc(selectedEngineCc)
+    val recommendedCat = remember(selectedEngineCc, isElectric, motorPowerKw) {
+        DrivingLicenceCatalog.recommendedCategoryForSpec(
+            engineCc = selectedEngineCc,
+            isElectric = isElectric,
+            motorPowerKw = motorPowerKw
+        )
     }
     val tabs = listOf(ls.tabPermis, ls.tabPoints, ls.tabFines, ls.tabSafety)
 
@@ -141,6 +147,30 @@ fun DrivingLicenceGuideSheet(
 @Composable
 private fun PermisTabContent(recommendedCat: String?) {
     val ls = LocalLicenceUiStrings.current
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("licence_cyclomoteur_callout")
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = ls.cyclomoteurCalloutTitle,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+            Text(
+                text = ls.cyclomoteurCalloutBody,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
 
     DrivingLicenceCatalog.categories.forEach { cat ->
         val isMatch = recommendedCat == cat.code

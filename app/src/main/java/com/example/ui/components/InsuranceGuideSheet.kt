@@ -148,6 +148,30 @@ private fun GuaranteesTabContent() {
     val ins = LocalInsuranceUiStrings.current
     Surface(
         shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("insurance_cyclomoteur_callout")
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = ins.cyclomoteurLawTitle,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                text = ins.cyclomoteurLawBody,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
         color = StatusWarningAmber.copy(alpha = 0.14f),
         modifier = Modifier.fillMaxWidth()
     ) {

@@ -61,6 +61,7 @@ import com.example.ui.components.EmptyGarageState
 import com.example.ui.components.Formatters
 import com.example.ui.components.GearSuggestionCard
 import com.example.ui.components.HelmetBuyingGuideCard
+import com.example.ui.components.IntercomBuyingGuideCard
 import com.example.ui.components.ScooterCard
 import com.example.ui.components.SuggestionGroupFilterRow
 import com.example.ui.components.SuggestionsIntroCard
@@ -296,6 +297,11 @@ fun ExpensesScreen(
             if (selectedSuggestionGroup == SuggestionGroup.HELMET) {
                 item {
                     HelmetBuyingGuideCard()
+                }
+            }
+            if (selectedSuggestionGroup == SuggestionGroup.INTERCOM) {
+                item {
+                    IntercomBuyingGuideCard()
                 }
             }
             items(filteredSuggestions, key = { it.id }) { suggestion ->

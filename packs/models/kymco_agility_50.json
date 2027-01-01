@@ -1,0 +1,30 @@
+{
+  "model_id": "kymco_agility_50",
+  "brand": "KYMCO",
+  "model": "Agility 50 4T (12\")",
+  "version": "1.0.0",
+  "updated_at": "2026-04-12",
+  "manual_summary": "49.5 cc air-cooled 4-stroke GY6/139QMB scooter (Morocco seller manual). Break-in oil & gear oil change at 300 km, then every 2,000 km with 0.7 L SAE 10W-40 (API SJ / JASO MB) and 0.18 L SAE 90 / 80W-90 gear oil every 5,000 km. Check oil level on the center stand without screwing in the dipstick.",
+  "warranty_note": "Distributed in Morocco by Culture Moto (Casablanca 2 Mars, El Fida, Marrakech, GMC MOB, Mot'Art). Keep stamped break-in & 2,000 km service receipts.",
+  "oil_and_fluids": "Engine: 0.70 L change / 0.80 L full (SAE 10W-40, IPONE R4000 Scoot 91 MAD) • Gear: 0.18 L change / 0.20 L full (SAE 80W-90 / 90, IPONE Trans 4 111 MAD) • Brake fluid: DOT 4.",
+  "tire_and_pressure": "Front 120/70-12 (1.50 bar solo / 1.75 bar pillion) • Rear 130/70-12 (2.00 bar solo / 2.25 bar pillion).",
+  "fuse_and_battery": "12V 6Ah MF (YTX7A-BS / GTX7A-BS) • Fuses: 15A main / 10A sub • Spark plug: NGK CR7HSA (0.6–0.7 mm).",
+  "torque_specs": [
+    { "part": "Engine oil drain bolt", "value": "20–25 Nm (do not overtighten aluminum crankcase)" },
+    { "part": "Gear oil drain & filler bolts", "value": "10–14 Nm (replace copper/aluminum crush washer)" },
+    { "part": "Spark plug (NGK CR7HSA)", "value": "10–12 Nm (hand-tight + 1/4 turn)" },
+    { "part": "Front / Rear axle nut", "value": "Front 55–65 Nm • Rear 100–120 Nm" },
+    { "part": "Valve clearance (cold)", "value": "Intake 0.04 mm • Exhaust 0.04–0.06 mm" }
+  ],
+  "maintenance_table": [
+    { "interval_km": 300, "task": "Break-in Oil & Gear Oil Change", "details": "Drain factory oil, clean mesh oil strainer, replace gear oil (0.18 L), inspect brakes & idle." },
+    { "interval_km": 2000, "task": "Engine Oil & Strainer", "details": "0.70 L SAE 10W-40 (IPONE R4000 Scoot 10W-40) + clean oil mesh screen." },
+    { "interval_km": 4000, "task": "Air Filter & Spark Plug", "details": "Replace dry paper air filter element; inspect/clean NGK CR7HSA (gap 0.6–0.7 mm)." },
+    { "interval_km": 5000, "task": "Transmission Gear Oil", "details": "0.18 L SAE 80W-90 / 90 hypoid gear oil." },
+    { "interval_km": 10000, "task": "CVT Belt, Rollers & Valves", "details": "Inspect/replace drive belt & rollers; check cold valve clearance and brake fluid." }
+  ],
+  "official_urls": [
+    { "label": "Culture Moto Maroc — KYMCO", "url": "https://culturemoto.ma/marque-kymco/" },
+    { "label": "Culture Moto — Points de Vente", "url": "https://culturemoto.ma/points-de-vente/" }
+  ]
+}
