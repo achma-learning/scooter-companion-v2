@@ -1,5 +1,5 @@
 # Scooter Companion v2 — AI Context File
-_Last synced: 2027-01-01 @ 5a5a25a_
+_Last synced: 2027-01-01 @ c9b4fd2_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** an Android app that remembers everything about your scooter (fuel, repairs,
@@ -21,7 +21,7 @@ _Last synced: 2027-01-01 @ 5a5a25a_
   keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
   ```
 - **Run dev:** `./gradlew assembleDebug`, then install `app/build/outputs/apk/debug/app-debug.apk`.
-- **Tests:** `./gradlew testDebugUnitTest` (46 tests, no phone needed). Add `SCREENSHOTS_DIR=/some/folder`
+- **Tests:** `./gradlew testDebugUnitTest` (53 tests, no phone needed). Add `SCREENSHOTS_DIR=/some/folder`
   in front to also get a picture of each screen.
 - **Build / deploy:** a release build needs the upload key and its passwords; AI Studio supplies them
   (`app/build.gradle.kts`). There is no CI in this repo.
@@ -54,6 +54,8 @@ All under `app/src/main/java/com/example/`. Open `MainActivity.kt` first.
 - `domain/CalendarDays.kt` — day and month arithmetic. `domain/BreakInService.kt` — the one-time first service.
 - `data/reminders/` — daily check at about 9:00 and its notification.
 - `data/catalog/ScooterCatalog.kt` — 30 models with specs and maintenance guide.
+- `data/permis/` + `app/src/main/assets/permis/questions.json` — permis A practice: 115 questions (FR/AR), mock exam,
+  progress. Screen: `ui/screens/PermisScreen.kt`; signs are drawn in `ui/components/RoadSign.kt`.
 - `data/packs/DrivingLicenceCatalog.kt` — Morocco licence categories (AM, A1, A, B), points, fines.
 - `ui/i18n/` — all text, one Kotlin data class per area, each in EN / FR / AR.
 - `public/assets/aistudio/` — 46 MB of source documents given to AI Studio. Not in the APK.
@@ -67,6 +69,8 @@ All under `app/src/main/java/com/example/`. Open `MainActivity.kt` first.
 - **A price that is only a reference is never spending** (`newPrice`, insurance benchmarks).
 - **New text goes in `ui/i18n/`, in all three languages.** The `res/values*/strings.xml` texts are
   unused except the app name.
+- **Permis questions are original and sourced.** Never copy from NARSA's bank, Perminou, an app or a video: copyright, and
+  unchecked answers. Each one cites its article or card (`D38`, `L99`, `G17`); the first answer is the right one. Run `PermisTest`.
 - **Dates:** compare days with `CalendarDays`, never with milliseconds ÷ 24 h. Date-picker values go
   through `CalendarDays.fromPicker` / `toPicker`.
 - **Dates and numbers on screen** go through `Formatters`, which follows the app's language.
@@ -83,6 +87,9 @@ All under `app/src/main/java/com/example/`. Open `MainActivity.kt` first.
 - **Cleaning is not replacing:** v1's `air-filter-clean` and `plug-clean` become their own reminders and
   must not reset "Air Filter Element" or "Spark Plug" (`V1TaskCatalog.kt`).
 - **Theft-only insurance must not silence the mandatory one** (`InsuranceTimeline.replaces`).
+
+- **The law text in `public/assets/aistudio/` extracts badly:** tables lose their row order. Read article 99 (points) as an
+  image. The traffic rules are in decree 2-10-420, which is not in the repo: [French text, 2010](https://mtl.fornetmaroc.com/sites/default/files/reglementation/transport-routier/D%C3%A9cret%202.10.420%20Fr.pdf) (scanned).
 
 **Hard-won fixes**
 - Renewing creates a *new* contract. It used to overwrite the old one and its price.
@@ -105,7 +112,7 @@ All under `app/src/main/java/com/example/`. Open `MainActivity.kt` first.
 ## 7. Current State
 - **Last shipped:** AI Studio's app 5.0 (Dec 2026).
 - **Working on now:** moving what was good in v1 into v2: save-file import, service logbook, documents,
-  monthly target, French and Morocco by default (`2e02121`, `5a5a25a`). Tested with v1's sample files; not yet tried
+  monthly target, French and Morocco by default (`2e02121`, `5a5a25a`), and permis A practice (`c9b4fd2`). Tested with v1's sample files; not yet tried
   with the owner's real save file.
 - **Still English in the French and Arabic app:** maintenance job titles, guide details, most snackbars,
   the insurance key numbers, the country name.

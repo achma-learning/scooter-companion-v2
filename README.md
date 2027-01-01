@@ -43,6 +43,12 @@ No API key is needed. To run the tests:
 ./gradlew testDebugUnitTest
 ```
 
+## Practise for the permis A
+
+**Entretien → Assurance → Examen du permis A.** 115 questions in French or Arabic, by topic or as a 46-question mock exam
+like NARSA's. Every answer is explained and names its article of law. They are original questions, not the official exam
+bank, so use your driving school and [Perminou](https://perminou.narsa.gov.ma/) as well.
+
 ## Usage
 
 A stop at the petrol station, start to finish:
@@ -67,7 +73,7 @@ replaces what is already in v2. Save files from the older Agility Companion work
 ## What's new
 
 **Unreleased** — import your v1 save file, a service logbook with costs, documents with expiry reminders, and a
-monthly target. [Full changelog →](./CHANGELOG.md)
+monthly target, and practice for the permis A theory test. [Full changelog →](./CHANGELOG.md)
 
 ## Why I built this
 

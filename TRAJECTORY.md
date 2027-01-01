@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2027-01-01 @ 5a5a25a · built from: my requests (chat) + GitHub issues (none in this repo; v1 repo #16)_
+_Last synced: 2027-01-01 @ c9b4fd2 · built from: my requests (chat) + GitHub issues (none in this repo; v1 repo #16)_
 
 ## 🎯 Destination (Final Desired Version)
 Scooter Companion v2 is the only app I use and update. It has what was good in v1 and all my data, with what v2
@@ -11,7 +11,7 @@ and it also helps people study for the motorcycle licence (permis A).
 - [ ] v1 is uninstalled and nothing is missed from it
 - [ ] An update made in AI Studio or here reaches my phone through the Play Store
 - [ ] The French app has no English left in it
-- [ ] The permis A study guide is in the app
+- [ ] I pass the permis A theory test after practising in the app
 
 ## 🗺️ Route Overview — Milestones (Bird's-Eye View)
 | Status | Milestone | Goal (reached when…) | Tasks |
@@ -20,7 +20,7 @@ and it also helps people study for the motorcycle licence (permis A).
 | 📍 | **M2 — My data moves to v2** | my real save file is in v2, published on the Play Store | `T002–T007, T010–T011` |
 | ⏭️ | **M3 — French and Morocco everywhere** | nothing is left in English in the French app | `T008, T012–T013` |
 | ⏭️ | **M4 — The rest of what is good in v1** | I no longer open v1 for anything | `T009, T014–T019` |
-| ⏭️ | **M5 — Permis A** | I can study for the motorcycle licence in the app | `T020` |
+| 📍 | **M5 — Permis A** | I can study for the motorcycle licence in the app | `T020, T022–T023` |
 
 ## 🧭 Current To-Do List (Turn-by-Turn)
 
@@ -32,6 +32,7 @@ and it also helps people study for the motorcycle licence (permis A).
 - [ ] **T011** `[M2]` — Pull this code into AI Studio and publish it — that is how the update reaches my phone · `(chat)`
 
 ### Next _(upcoming turns — max 7, in order)_
+- [ ] **T022** `[M5]` — More permis A questions, above all road signs — 115 now, the official bank has about 1,000 · `(chat)`
 - [ ] **T012** `[M3]` — Translate maintenance jobs, guide details and snackbars — French is now the default and these are still English · `(chat, CONTEXT §7)`
 - [ ] **T014** `[M4]` — Count never-done jobs from the first registration date — a used scooter is older than my purchase date · `(v1 #16)`
 - [ ] **T015** `[M4]` — Statistics screen from v1 — see where the money goes over time · `(chat)`
@@ -42,15 +43,16 @@ and it also helps people study for the motorcycle licence (permis A).
 - [ ] **T018** `[M4]` — Pre-ride checklist and last month's report from v1 · start when: M3 is done · `(chat)`
 - [ ] **T019** `[M4]` — Choose or change the scooter photo — v2 only shows the one imported from v1 · start when: M3 is done · `(chat)`
 - [ ] **T013** `[M3]` — Community packs: publish them in this repo or remove the button · start when: the question below is answered · `(CHANGELOG Broken)`
-- [ ] **T020** `[M5]` — Resources for permis A: study guide — the official 103-page motorcycle guide is already in `public/assets/aistudio/` · start when: M2 is done · `(chat)`
+- [ ] **T023** `[M5]` — Permis A study guide: short lessons by topic, from the same sources as the questions · start when: T022 is under way · `(chat)`
 
 ## 🚧 Questions & Roadblocks
-- **Permis A:** my message stopped at "study guide and…". And what else: practice questions, road signs, the practical test?
-- **Permis A source:** the official guide is in Arabic, marked as a draft ("مشروع"), and written for instructors. Is it the right base?
+- **Permis A rules:** the decree used is the 2010 text. Has anything changed since for motorcycles? A driving school should confirm.
+- **Permis A exam:** can a question have several right answers, and how long is allowed for each? NARSA's public page doesn't say.
 - **Community packs:** does anyone need downloadable packs, or is the built-in Morocco guide enough?
 - **License:** v1 is MIT; this repo has no `LICENSE`. Same license here?
 
 ## ✔️ Passed — Done (latest 10)
+- [x] **T020** `[M5]` — Question bank and mock exam for permis A · `(c9b4fd2)`
 - [x] **T009** `[M4]` — A top-up is no longer saved as a full tank, as in v1 · `(5a5a25a)`
 - [x] **T008** `[M3]` — French and Morocco on a new install, dates in the app's language · `(2e02121)`
 - [x] **T007** `[M2]` — Insurance renewals keep the old contract; no alerts for replaced ones · `(2e02121)`

@@ -14,9 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ---
 
 ## [Unreleased]
-_Changes since the last version. "Verified" = the 46 unit tests passed; not yet tried on a phone._
+_Changes since the last version. "Verified" = the unit tests passed; not yet tried on a phone._
 
 ### Added
+- Permis A practice: 115 original questions in French and Arabic, each with its explanation and legal source. NARSA's bank needs a driving-school account. `(c9b4fd2)` ✅ verified (c9b4fd2)
+- Mock exam in NARSA's format for A and A1 (46 questions, 38 to pass), a list of mistakes to review, links to Perminou and YouTube. `(c9b4fd2)` ✅ verified (c9b4fd2)
 - Import of Scooter Companion v1 and Agility Companion save files, so the owner's real history can move to v2. Shows what the file holds and asks before replacing. `(2e02121)` ✅ verified (2e02121)
 - Import card on an empty Garage, with the path to v1's export button. `(2e02121)` ✅ verified (2e02121)
 - Service logbook: every job with date, km, parts, labour, garage, product. v2 only kept the last time a job was done. `(2e02121)` ✅ verified (2e02121)
@@ -42,6 +44,8 @@ _Changes since the last version. "Verified" = the 46 unit tests passed; not yet 
 - Cost per km could be absurdly high (12.38 MAD/km on test data) — caused by dividing by the km between fill-ups only. `(2e02121)` ✅ verified (2e02121)
 - The Guide tab ignored an interval the owner had changed — caused by reading only the catalogue's interval. `(2e02121)`
 - The update card opened the v1 app's releases — caused by a link to the v1 repo in `AppUpdatesCard.kt`. `(2e02121)`
+
+- The stopping-distance calculator showed a "wet road" figure that is really for bends — caused by misreading card 18 of the ministry's guide. `(c9b4fd2)`
 
 ### Broken
 - "Community packs" downloads always answer "not published yet": `community-data/` does not exist in the v1 repo (HTTP 404). Built-in Morocco guide unaffected. `(2dd1cb5)`
