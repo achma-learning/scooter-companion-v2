@@ -10,7 +10,10 @@ enum class AppLanguage(val code: String, val label: String, val nativeName: Stri
 
     companion object {
         fun fromCode(code: String?): AppLanguage =
-            entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: EN
+            entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: DEFAULT
+
+        /** A fresh install speaks French; the owner can switch in Settings. */
+        val DEFAULT = FR
     }
 }
 
@@ -20,7 +23,7 @@ object LanguagePrefs {
 
     fun load(context: Context): AppLanguage {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return AppLanguage.fromCode(prefs.getString(KEY_LANGUAGE, AppLanguage.EN.code))
+        return AppLanguage.fromCode(prefs.getString(KEY_LANGUAGE, AppLanguage.DEFAULT.code))
     }
 
     fun save(context: Context, language: AppLanguage) {
@@ -94,7 +97,7 @@ data class AppStrings(
     val careTabGuide: String,
     val careTabInsurance: String,
     val doneBtn: String,
-    val renewPlus1Y: String,
+    val renewBtn: String,
     val viewGuideBtn: String,
     val attestationTitle: String,
     val attestationLawSub: String,
@@ -179,7 +182,7 @@ private val EnglishStrings = AppStrings(
     careTabGuide = "Guide",
     careTabInsurance = "Insurance",
     doneBtn = "Done",
-    renewPlus1Y = "Renew +1Y",
+    renewBtn = "Renew",
     viewGuideBtn = "View Guide",
     attestationTitle = "Keep Insurance Certificate With You",
     attestationLawSub = "Mandatory under Law n° 17-99 (Morocco)",
@@ -263,7 +266,7 @@ private val FrenchStrings = AppStrings(
     careTabGuide = "Guide",
     careTabInsurance = "Assurance",
     doneBtn = "Fait",
-    renewPlus1Y = "Renouveler +1A",
+    renewBtn = "Renouveler",
     viewGuideBtn = "Voir guide",
     attestationTitle = "Gardez l'attestation sur le scooter",
     attestationLawSub = "Obligatoire selon la loi n° 17-99 (Maroc)",
@@ -361,7 +364,7 @@ private val ArabicStrings = AppStrings(
     careTabGuide = "الدليل",
     careTabInsurance = "التأمين",
     doneBtn = "تم",
-    renewPlus1Y = "تجديد +سنة",
+    renewBtn = "تجديد",
     viewGuideBtn = "عرض الدليل",
     attestationTitle = "احتفظ بشهادة التأمين على السكوتر",
     attestationLawSub = "إلزامية بموجب القانون 17-99 (المغرب)",

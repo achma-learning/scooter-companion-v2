@@ -72,6 +72,9 @@ import com.example.ui.components.ScooterCard
 import com.example.ui.i18n.AppLanguage
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.garageStrings
+import com.example.ui.i18n.shownModel
+import com.example.ui.i18n.shownName
 import com.example.ui.viewmodel.ScooterUiState
 
 @Composable
@@ -90,7 +93,7 @@ fun SettingsScreen(
     onChangeLanguage: (AppLanguage) -> Unit,
     onBuildExportText: () -> String,
     onBuildJsonBackup: (suspend () -> String)? = null,
-    onRestoreJsonBackup: (suspend (String) -> Result<com.example.data.backup.BackupSnapshot>)? = null,
+    onImportBackup: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -140,36 +143,6 @@ fun SettingsScreen(
                         AppLanguage.EN -> "Could not save backup file."
                         AppLanguage.FR -> "Impossible d'enregistrer le fichier de sauvegarde."
                         AppLanguage.AR -> "تعذر حفظ ملف النسخة الاحتياطية."
-                    }
-                }
-            }
-        }
-    }
-
-    val openBackupLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
-        contract = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri != null && onRestoreJsonBackup != null) {
-            scope.launch {
-                val result = runCatching {
-                    val raw = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
-                        ?: error("Cannot read file")
-                    onRestoreJsonBackup(raw).getOrThrow()
-                }
-                backupFeedback = if (result.isSuccess) {
-                    val snap = result.getOrNull()
-                    val count = (snap?.fuelLogs?.size ?: 0) + (snap?.expenses?.size ?: 0) +
-                        (snap?.maintenanceTasks?.size ?: 0) + (snap?.insurancePolicies?.size ?: 0)
-                    when (lang) {
-                        AppLanguage.EN -> "Backup restored ($count records)."
-                        AppLanguage.FR -> "Sauvegarde restaurée ($count entrées)."
-                        AppLanguage.AR -> "تمت استعادة النسخة الاحتياطية ($count سجل)."
-                    }
-                } else {
-                    when (lang) {
-                        AppLanguage.EN -> "Invalid backup file. Please select a Scooter Companion JSON backup."
-                        AppLanguage.FR -> "Fichier invalide. Sélectionnez une sauvegarde JSON Scooter Companion."
-                        AppLanguage.AR -> "ملف غير صالح. يرجى اختيار ملف نسخ احتياطي JSON من التطبيق."
                     }
                 }
             }
@@ -232,9 +205,9 @@ fun SettingsScreen(
                         )
                     }
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(profile.name, style = MaterialTheme.typography.titleMedium)
+                        Text(profile.shownName(), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${profile.makeModel} • ${profile.year}",
+                            "${profile.shownModel()} • ${profile.year}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -609,7 +582,11 @@ fun SettingsScreen(
                         )
                     }
                     Spacer(Modifier.height(4.dp))
-                    if (onBuildJsonBackup != null && onRestoreJsonBackup != null) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(garageStrings.logbookTitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("${uiState.serviceRecords.size}", style = MaterialTheme.typography.titleSmall)
+                    }
+                    if (onBuildJsonBackup != null && onImportBackup != null) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -642,7 +619,7 @@ fun SettingsScreen(
                             OutlinedButton(
                                 onClick = {
                                     backupFeedback = null
-                                    openBackupLauncher.launch(arrayOf("application/json", "*/*"))
+                                    onImportBackup()
                                 },
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier
@@ -665,6 +642,11 @@ fun SettingsScreen(
                                 )
                             }
                         }
+                        Text(
+                            text = garageStrings.importBody,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         backupFeedback?.let { msg ->
                             Text(
                                 text = msg,

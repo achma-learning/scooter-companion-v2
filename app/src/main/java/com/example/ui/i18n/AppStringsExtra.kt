@@ -304,10 +304,13 @@ private val FrenchExtra = ExtraStrings(
         ExpenseCategory.REPAIR to "Réparation",
         ExpenseCategory.PARTS to "Pièces",
         ExpenseCategory.GEAR to "Équipement",
+        ExpenseCategory.ACCESSORY to "Accessoires",
         ExpenseCategory.TIRES to "Pneus",
         ExpenseCategory.PARKING to "Parking",
         ExpenseCategory.WASH to "Lavage",
         ExpenseCategory.TAXES to "Taxes / Papiers",
+        ExpenseCategory.FINE to "Amendes",
+        ExpenseCategory.CHARGING to "Recharge",
         ExpenseCategory.OTHER to "Autre"
     ),
     maintCatLabels = mapOf(
@@ -425,10 +428,13 @@ private val ArabicExtra = ExtraStrings(
         ExpenseCategory.REPAIR to "إصلاح",
         ExpenseCategory.PARTS to "قطع غيار",
         ExpenseCategory.GEAR to "تجهيزات",
+        ExpenseCategory.ACCESSORY to "إكسسوارات",
         ExpenseCategory.TIRES to "إطارات",
         ExpenseCategory.PARKING to "موقف",
         ExpenseCategory.WASH to "غسيل",
         ExpenseCategory.TAXES to "ضرائب ووثائق",
+        ExpenseCategory.FINE to "مخالفات",
+        ExpenseCategory.CHARGING to "شحن",
         ExpenseCategory.OTHER to "أخرى"
     ),
     maintCatLabels = mapOf(

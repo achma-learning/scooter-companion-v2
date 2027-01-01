@@ -110,6 +110,15 @@ object ReminderScheduler {
                     }
                 )
             }
+            digest.expiringDocuments.firstOrNull()?.let { (title, days) ->
+                add(
+                    when (lang) {
+                        AppLanguage.EN -> if (days < 0) "$title expired" else "$title expires in $days d"
+                        AppLanguage.FR -> if (days < 0) "$title : expiré" else "$title : $days j restants"
+                        AppLanguage.AR -> if (days < 0) "$title: منتهي الصلاحية" else "$title: متبقي $days يوم"
+                    }
+                )
+            }
             if (digest.overdueMaintenance.isNotEmpty()) {
                 val preview = digest.overdueMaintenance.take(2).joinToString(", ")
                 add(

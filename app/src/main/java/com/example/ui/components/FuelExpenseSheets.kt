@@ -47,6 +47,7 @@ import com.example.data.local.FuelLog
 import com.example.data.local.ScooterProfile
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.domain.CalendarDays
 import com.example.ui.i18n.localized
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,12 +96,12 @@ fun DatePickerField(
     }
 
     if (showPicker) {
-        val state = rememberDatePickerState(initialSelectedDateMillis = timestamp)
+        val state = rememberDatePickerState(initialSelectedDateMillis = CalendarDays.toPicker(timestamp))
         DatePickerDialog(
             onDismissRequest = { showPicker = false },
             confirmButton = {
                 TextButton(onClick = {
-                    state.selectedDateMillis?.let(onDateSelected)
+                    state.selectedDateMillis?.let { onDateSelected(CalendarDays.fromPicker(it)) }
                     showPicker = false
                 }) {
                     Text(xs.ok)
@@ -637,7 +638,8 @@ fun ExpenseSheet(
                                         category = category.name,
                                         amount = amt,
                                         odometerKm = odo,
-                                        notes = notes.trim()
+                                        notes = notes.trim(),
+                                        quantity = existing?.quantity
                                     )
                                 )
                                 onDismiss()

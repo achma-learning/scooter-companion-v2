@@ -63,27 +63,37 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.data.backup.PhotoStore
 import com.example.data.local.AppDatabase
 import com.example.data.local.Expense
 import com.example.data.local.FuelLog
 import com.example.data.local.InsurancePolicy
 import com.example.data.local.MaintenanceTask
+import com.example.data.local.ServiceRecord
+import com.example.data.local.VehicleDocument
 import com.example.data.repository.ScooterRepository
+import com.example.domain.CalendarDays
+import com.example.domain.InsuranceTimeline
 import com.example.ui.components.CountryPickerSheet
 import com.example.ui.components.CurrencyPickerSheet
+import com.example.ui.components.DocumentSheet
 import com.example.ui.components.EngineOilCareSheet
 import com.example.ui.components.ExpenseSheet
+import com.example.ui.components.Formatters
 import com.example.ui.components.FuelLogSheet
 import com.example.ui.components.InsuranceSheet
 import com.example.ui.components.MaintenanceSheet
-import com.example.ui.components.MarkServiceDoneDialog
 import com.example.ui.components.ScooterProfileSheet
 import com.example.ui.components.ScooterSelectorSheet
 import com.example.ui.components.ScooterSpecsSheet
+import com.example.ui.components.ServiceRecordSheet
 import com.example.ui.components.TransmissionCareSheet
 import com.example.ui.components.UpdateOdometerDialog
+import com.example.ui.components.rememberBackupImporter
 import kotlinx.coroutines.launch
 import com.example.ui.screens.CareScreen
+import com.example.ui.screens.DocumentsScreen
+import com.example.ui.screens.LogbookScreen
 import com.example.ui.screens.ExpensesScreen
 import com.example.ui.screens.FuelScreen
 import com.example.ui.screens.HomeScreen
@@ -102,13 +112,14 @@ import com.example.ui.i18n.licenceStringsFor
 import com.example.ui.i18n.stringsFor
 import com.example.ui.theme.ScooterCompanionTheme
 import com.example.ui.viewmodel.ScooterViewModel
-import java.util.concurrent.TimeUnit
 
 const val ROUTE_GARAGE = "garage"
 const val ROUTE_FUEL = "fuel"
 const val ROUTE_EXPENSES = "expenses"
 const val ROUTE_CARE = "care"
 const val ROUTE_SETTINGS = "settings"
+const val ROUTE_LOGBOOK = "logbook"
+const val ROUTE_DOCUMENTS = "documents"
 
 private data class NavDestination(
     val route: String,
@@ -131,7 +142,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val db = AppDatabase.getInstance(applicationContext)
-        val repository = ScooterRepository(db)
+        val photoStore = PhotoStore(applicationContext)
+        val repository = ScooterRepository(db, photoStore)
         com.example.data.reminders.ReminderScheduler.scheduleDaily(applicationContext)
 
         setContent {
@@ -147,6 +159,7 @@ class MainActivity : ComponentActivity() {
             val licenceStrings = remember(appLanguage) { licenceStringsFor(appLanguage) }
             val layoutDirection = if (appLanguage.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
 
+            Formatters.language = appLanguage
             CompositionLocalProvider(
                 LocalAppStrings provides appStrings,
                 LocalExtraStrings provides extraStrings,
@@ -159,6 +172,7 @@ class MainActivity : ComponentActivity() {
                     ScooterCompanionApp(
                         viewModel = viewModel,
                         uiState = uiState,
+                        photoStore = photoStore,
                         currentLanguage = appLanguage,
                         onChangeLanguage = { lang ->
                             appLanguage = lang
@@ -176,6 +190,7 @@ class MainActivity : ComponentActivity() {
 private fun ScooterCompanionApp(
     viewModel: ScooterViewModel,
     uiState: com.example.ui.viewmodel.ScooterUiState,
+    photoStore: PhotoStore,
     currentLanguage: AppLanguage,
     onChangeLanguage: (AppLanguage) -> Unit
 ) {
@@ -194,7 +209,10 @@ private fun ScooterCompanionApp(
     var editingExpense by remember { mutableStateOf<Expense?>(null) }
     var showMaintenanceSheet by remember { mutableStateOf(false) }
     var editingMaintenance by remember { mutableStateOf<MaintenanceTask?>(null) }
-    var completingTask by remember { mutableStateOf<MaintenanceTask?>(null) }
+    var showServiceSheet by remember { mutableStateOf(false) }
+    var editingService by remember { mutableStateOf<ServiceRecord?>(null) }
+    var showDocumentSheet by remember { mutableStateOf(false) }
+    var editingDocument by remember { mutableStateOf<VehicleDocument?>(null) }
     var showInsuranceSheet by remember { mutableStateOf(false) }
     var editingInsurance by remember { mutableStateOf<InsurancePolicy?>(null) }
     var showOdoDialog by remember { mutableStateOf(false) }
@@ -209,7 +227,16 @@ private fun ScooterCompanionApp(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    val showChrome = currentRoute != ROUTE_SETTINGS
+    val showChrome = mainDestinations.any { it.route == currentRoute }
+    val restoreCount by viewModel.restoreCount.collectAsStateWithLifecycle()
+    val scooterPhoto = remember(restoreCount) { photoStore.path() }
+    val importBackup = rememberBackupImporter(
+        currentRecordCount = uiState.run {
+            rawFuelLogs.size + expenses.size + insuranceStatuses.size + serviceRecords.size + documents.size
+        },
+        onRestore = viewModel::restoreBackup,
+        onMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } }
+    )
 
     fun navigateTop(route: String) {
         navController.navigate(route) {
@@ -401,7 +428,10 @@ private fun ScooterCompanionApp(
                             },
                             onChangeCountry = { showCountrySheet = true },
                             onChangeCurrency = { showCurrencySheet = true },
-                            onRefreshFuelPrice = { viewModel.refreshFuelPrice() }
+                            onRefreshFuelPrice = { viewModel.refreshFuelPrice() },
+                            onImportBackup = importBackup,
+                            onSaveMonthlyBudget = { viewModel.updateMonthlyBudget(it) },
+                            scooterPhoto = scooterPhoto
                         )
                     }
                     composable(ROUTE_FUEL) {
@@ -453,7 +483,14 @@ private fun ScooterCompanionApp(
                                 editingMaintenance = it
                                 showMaintenanceSheet = true
                             },
-                            onMarkDone = { completingTask = it },
+                            onMarkDone = { task ->
+                                editingService = ServiceRecord(
+                                    timestamp = System.currentTimeMillis(),
+                                    odometerKm = uiState.profile.odometerKm,
+                                    taskTitles = ServiceRecord.joinTasks(listOf(task.title))
+                                )
+                                showServiceSheet = true
+                            },
                             onDeleteMaintenance = { viewModel.deleteMaintenanceTask(it) },
                             onOpenScooterSelector = { showScooterSelectorSheet = true },
                             onOpenSpecs = { showSpecsSheet = true },
@@ -494,16 +531,43 @@ private fun ScooterCompanionApp(
                                 showInsuranceSheet = true
                             },
                             onRenewInsurance = { policy ->
-                                val now = System.currentTimeMillis()
-                                val base = if (policy.expiryDate > now) policy.expiryDate else now
-                                viewModel.renewInsurancePolicy(
-                                    policy = policy,
-                                    newStart = base,
-                                    newExpiry = base + TimeUnit.DAYS.toMillis(365),
-                                    newPremium = policy.premiumAmount
-                                )
+                                // A new contract, so the old one and its price stay in the history.
+                                editingInsurance = InsuranceTimeline.renewalDraft(policy, System.currentTimeMillis())
+                                showInsuranceSheet = true
                             },
-                            onDeleteInsurance = { viewModel.deleteInsurancePolicy(it) }
+                            onDeleteInsurance = { viewModel.deleteInsurancePolicy(it) },
+                            onOpenLogbook = { navController.navigate(ROUTE_LOGBOOK) },
+                            onOpenDocuments = { navController.navigate(ROUTE_DOCUMENTS) }
+                        )
+                    }
+                    composable(ROUTE_LOGBOOK) {
+                        LogbookScreen(
+                            uiState = uiState,
+                            onBack = { navController.popBackStack() },
+                            onAdd = {
+                                editingService = null
+                                showServiceSheet = true
+                            },
+                            onEdit = {
+                                editingService = it
+                                showServiceSheet = true
+                            },
+                            onDelete = { viewModel.deleteServiceRecord(it) }
+                        )
+                    }
+                    composable(ROUTE_DOCUMENTS) {
+                        DocumentsScreen(
+                            uiState = uiState,
+                            onBack = { navController.popBackStack() },
+                            onAdd = {
+                                editingDocument = null
+                                showDocumentSheet = true
+                            },
+                            onEdit = {
+                                editingDocument = it
+                                showDocumentSheet = true
+                            },
+                            onDelete = { viewModel.deleteDocument(it) }
                         )
                     }
                     composable(ROUTE_SETTINGS) {
@@ -524,7 +588,7 @@ private fun ScooterCompanionApp(
                             onChangeLanguage = onChangeLanguage,
                             onBuildExportText = { viewModel.buildExportSummary() },
                             onBuildJsonBackup = { viewModel.buildJsonBackup() },
-                            onRestoreJsonBackup = { viewModel.restoreJsonBackup(it) }
+                            onImportBackup = importBackup
                         )
                     }
                 }
@@ -580,14 +644,14 @@ private fun ScooterCompanionApp(
 
     if (showPurchaseDateDialog) {
         val pickerState = rememberDatePickerState(
-            initialSelectedDateMillis = uiState.profile.purchaseDateMillis ?: System.currentTimeMillis()
+            initialSelectedDateMillis = CalendarDays.toPicker(uiState.profile.purchaseDateMillis ?: System.currentTimeMillis())
         )
         DatePickerDialog(
             onDismissRequest = { showPurchaseDateDialog = false },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.updatePurchaseDate(pickerState.selectedDateMillis)
+                        viewModel.updatePurchaseDate(pickerState.selectedDateMillis?.let(CalendarDays::fromPicker))
                         showPurchaseDateDialog = false
                         scope.launch {
                             snackbarHostState.showSnackbar("Updated date de mise en circulation — Care schedule personalized")
@@ -608,12 +672,22 @@ private fun ScooterCompanionApp(
         }
     }
 
-    completingTask?.let { task ->
-        MarkServiceDoneDialog(
-            task = task,
+    if (showServiceSheet) {
+        ServiceRecordSheet(
             profile = uiState.profile,
-            onDismiss = { completingTask = null },
-            onConfirm = { km -> viewModel.markMaintenanceDone(task, km) }
+            initial = editingService,
+            jobTitles = (uiState.maintenanceStatuses.map { it.task.title } +
+                uiState.selectedSpec?.maintenanceGuide.orEmpty().map { it.title }).distinct(),
+            onDismiss = { showServiceSheet = false },
+            onSave = { viewModel.saveServiceRecord(it) }
+        )
+    }
+
+    if (showDocumentSheet) {
+        DocumentSheet(
+            existing = editingDocument,
+            onDismiss = { showDocumentSheet = false },
+            onSave = { viewModel.saveDocument(it) }
         )
     }
 

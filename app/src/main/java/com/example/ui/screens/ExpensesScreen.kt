@@ -18,7 +18,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AddBox
 import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.EvStation
+import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Checkroom
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DirectionsCar
@@ -405,5 +408,8 @@ private fun categoryIcon(category: ExpenseCategory): ImageVector = when (categor
     ExpenseCategory.TIRES -> Icons.Outlined.DirectionsCar
     ExpenseCategory.PARKING -> Icons.Outlined.LocalParking
     ExpenseCategory.WASH -> Icons.Outlined.WaterDrop
+    ExpenseCategory.ACCESSORY -> Icons.Outlined.AddBox
+    ExpenseCategory.FINE -> Icons.Outlined.Gavel
+    ExpenseCategory.CHARGING -> Icons.Outlined.EvStation
     ExpenseCategory.TAXES, ExpenseCategory.OTHER -> Icons.Outlined.ReceiptLong
 }

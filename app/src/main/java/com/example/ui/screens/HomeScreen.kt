@@ -64,6 +64,8 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.ui.components.BrandHeaderPill
+import com.example.ui.components.BudgetCard
+import com.example.ui.components.ImportFromV1Card
 import com.example.ui.components.BrandLogoMark
 import com.example.ui.components.InsurerLogoMark
 import com.example.ui.components.insurerLogoRes
@@ -76,6 +78,8 @@ import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.shownModel
+import com.example.ui.i18n.shownName
 import com.example.ui.theme.HeroAccentAmber
 import com.example.ui.theme.HeroAccentMint
 import com.example.ui.theme.HeroDarkSlate
@@ -86,6 +90,7 @@ import com.example.ui.viewmodel.ActivityType
 import com.example.ui.viewmodel.InsuranceStatus
 import com.example.ui.viewmodel.ReminderUrgency
 import com.example.ui.viewmodel.ScooterUiState
+import java.io.File
 
 @Composable
 fun HomeScreen(
@@ -104,6 +109,9 @@ fun HomeScreen(
     onChangeCountry: () -> Unit,
     onChangeCurrency: () -> Unit,
     onRefreshFuelPrice: () -> Unit,
+    onImportBackup: () -> Unit,
+    onSaveMonthlyBudget: (Double?) -> Unit,
+    scooterPhoto: File?,
     modifier: Modifier = Modifier
 ) {
     val profile = uiState.profile
@@ -203,10 +211,15 @@ fun HomeScreen(
             }
         }
 
+        if (uiState.isEmptyGarage) {
+            item { ImportFromV1Card(onImport = onImportBackup) }
+        }
+
         // Hero Garage Banner Card
         item {
             HeroGarageCard(
                 uiState = uiState,
+                photo = scooterPhoto,
                 onEditProfile = onEditProfile,
                 onUpdateOdometer = onUpdateOdometer
             )
@@ -253,11 +266,18 @@ fun HomeScreen(
             }
         }
 
+        item {
+            BudgetCard(
+                budget = uiState.budget,
+                currencySymbol = profile.currencySymbol,
+                onSave = onSaveMonthlyBudget
+            )
+        }
+
         // Insurance Countdown Card (RED when < 30 days remaining!)
         item {
-            val soonestInsurance = uiState.insuranceStatuses.minByOrNull { it.daysRemaining }
             HomeInsuranceCountdownCard(
-                status = soonestInsurance,
+                status = uiState.currentInsurance,
                 onOpenInsurance = onNavigateToInsurance,
                 onAddInsurance = onQuickInsurance
             )
@@ -292,7 +312,7 @@ fun HomeScreen(
                     MetricTile(
                         label = s.thisMonth,
                         value = Formatters.currency(uiState.thisMonthSpend, profile.currencySymbol),
-                        subtitle = "${uiState.rawFuelLogs.size + uiState.expenses.size} ${s.totalLogsSuffix}",
+                        subtitle = "${uiState.rawFuelLogs.size + uiState.expenses.size + uiState.serviceRecords.size} ${s.totalLogsSuffix}",
                         icon = Icons.Rounded.AccountBalanceWallet,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.weight(1f)
@@ -362,7 +382,7 @@ fun HomeScreen(
             )
         }
 
-        val urgentInsurance = uiState.insuranceStatuses.take(2)
+        val urgentInsurance = uiState.insuranceStatuses.filterNot { it.isHistory }.take(2)
         val urgentTasks = uiState.maintenanceStatuses.take(2)
 
         if (urgentInsurance.isEmpty() && urgentTasks.isEmpty()) {
@@ -548,6 +568,7 @@ fun HomeScreen(
 @Composable
 private fun HeroGarageCard(
     uiState: ScooterUiState,
+    photo: File?,
     onEditProfile: () -> Unit,
     onUpdateOdometer: () -> Unit
 ) {
@@ -566,8 +587,8 @@ private fun HeroGarageCard(
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             AsyncImage(
-                model = R.drawable.img_scooter_hero_1798421209720,
-                contentDescription = "Modern urban scooter parked at dusk",
+                model = photo ?: R.drawable.img_scooter_hero_1798421209720,
+                contentDescription = if (photo != null) profile.name else "Modern urban scooter parked at dusk",
                 placeholder = previewPainter,
                 error = previewPainter,
                 contentScale = ContentScale.Crop,
@@ -600,7 +621,7 @@ private fun HeroGarageCard(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = profile.name,
+                            text = profile.shownName(),
                             style = MaterialTheme.typography.headlineMedium,
                             color = Color.White,
                             maxLines = 1,
@@ -608,7 +629,7 @@ private fun HeroGarageCard(
                         )
                         Text(
                             text = buildString {
-                                append(profile.makeModel)
+                                append(profile.shownModel())
                                 append(" • ")
                                 append(profile.year)
                                 if (profile.isUsed) {

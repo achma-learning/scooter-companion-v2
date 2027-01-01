@@ -1,21 +1,33 @@
 package com.example.data.repository
 
 import androidx.room.withTransaction
+import com.example.data.backup.BackupCodec
+import com.example.data.backup.BackupSnapshot
+import com.example.data.backup.PhotoStore
 import com.example.data.catalog.MaintenanceGuideItem
+import com.example.data.catalog.ScooterCatalog
 import com.example.data.catalog.ScooterSpec
 import com.example.data.local.AppDatabase
 import com.example.data.local.Expense
 import com.example.data.local.FuelLog
 import com.example.data.local.InsurancePolicy
 import com.example.data.local.MaintenanceTask
+import com.example.data.local.OdometerReading
 import com.example.data.local.ScooterProfile
+import com.example.data.local.ServiceRecord
+import com.example.data.local.VehicleDocument
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class ScooterRepository(private val db: AppDatabase) {
+class ScooterRepository(
+    private val db: AppDatabase,
+    private val photoStore: PhotoStore? = null
+) {
 
     val profile: Flow<ScooterProfile> = db.scooterProfileDao().observeProfile()
         .map { it ?: ScooterProfile() }
@@ -24,6 +36,8 @@ class ScooterRepository(private val db: AppDatabase) {
     val expenses: Flow<List<Expense>> = db.expenseDao().observeAll()
     val maintenanceTasks: Flow<List<MaintenanceTask>> = db.maintenanceDao().observeAll()
     val insurancePolicies: Flow<List<InsurancePolicy>> = db.insuranceDao().observeAll()
+    val serviceRecords: Flow<List<ServiceRecord>> = db.serviceRecordDao().observeAll()
+    val documents: Flow<List<VehicleDocument>> = db.documentDao().observeAll()
 
     suspend fun saveProfile(profile: ScooterProfile) {
         db.scooterProfileDao().upsertProfile(profile.copy(id = 1))
@@ -32,6 +46,7 @@ class ScooterRepository(private val db: AppDatabase) {
     suspend fun updateOdometer(newOdometerKm: Double) {
         val existing = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
         db.scooterProfileDao().upsertProfile(existing.copy(odometerKm = newOdometerKm))
+        db.odometerDao().insert(OdometerReading(timestamp = System.currentTimeMillis(), odometerKm = newOdometerKm))
     }
 
     suspend fun updatePurchaseDate(purchaseDateMillis: Long?) {
@@ -39,31 +54,109 @@ class ScooterRepository(private val db: AppDatabase) {
         db.scooterProfileDao().upsertProfile(existing.copy(purchaseDateMillis = purchaseDateMillis))
     }
 
-    suspend fun markGuideItemDone(item: MaintenanceGuideItem, doneAtKm: Double, doneAtDate: Long = System.currentTimeMillis()) {
-        val key = item.title.trim().lowercase(Locale.ROOT)
-        val existingTask = db.maintenanceDao().getAllOnce()
-            .firstOrNull { it.title.trim().lowercase(Locale.ROOT) == key }
-        if (existingTask != null) {
-            db.maintenanceDao().update(
-                existingTask.copy(lastServiceKm = doneAtKm, lastServiceDate = doneAtDate)
+    suspend fun markGuideItemDone(item: MaintenanceGuideItem, doneAtKm: Double, doneAtDate: Long = System.currentTimeMillis()) =
+        markTaskDone(
+            MaintenanceTask(
+                title = item.title,
+                category = item.category.name,
+                lastServiceDate = doneAtDate,
+                lastServiceKm = doneAtKm,
+                intervalKm = item.intervalKm,
+                intervalDays = item.intervalDays,
+                notes = "${item.action}: ${item.details}"
             )
+        )
+
+    /** Resets the reminder titled like [done] (or creates it) and writes the job in the logbook. */
+    private suspend fun markTaskDone(done: MaintenanceTask) = db.withTransaction {
+        val existing = findTask(done.title)
+        if (existing == null) {
+            db.maintenanceDao().insert(done)
         } else {
-            db.maintenanceDao().insert(
-                MaintenanceTask(
-                    title = item.title,
-                    category = item.category.name,
-                    lastServiceDate = doneAtDate,
-                    lastServiceKm = doneAtKm,
-                    intervalKm = item.intervalKm,
-                    intervalDays = item.intervalDays,
-                    notes = "${item.action}: ${item.details}"
-                )
+            db.maintenanceDao().update(
+                existing.copy(lastServiceKm = done.lastServiceKm, lastServiceDate = done.lastServiceDate)
             )
         }
+        db.serviceRecordDao().insert(
+            ServiceRecord(
+                timestamp = done.lastServiceDate,
+                odometerKm = done.lastServiceKm,
+                taskTitles = ServiceRecord.joinTasks(listOf(existing?.title ?: done.title))
+            )
+        )
+        raiseOdometer(done.lastServiceKm)
+    }
+
+    private suspend fun findTask(title: String): MaintenanceTask? {
+        val key = title.trim().lowercase(Locale.ROOT)
+        return db.maintenanceDao().getAllOnce().firstOrNull { it.title.trim().lowercase(Locale.ROOT) == key }
+    }
+
+    private suspend fun raiseOdometer(km: Double) {
         val current = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
-        if (doneAtKm > current.odometerKm) {
-            db.scooterProfileDao().upsertProfile(current.copy(odometerKm = doneAtKm))
+        if (km > current.odometerKm) db.scooterProfileDao().upsertProfile(current.copy(odometerKm = km))
+    }
+
+    /**
+     * Saves a logbook entry and keeps the reminders in step: a job done later than its reminder
+     * knows resets it, an older visit entered afterwards changes nothing, and correcting a visit
+     * corrects the reminders that were counted from it.
+     */
+    suspend fun saveServiceRecord(record: ServiceRecord) = db.withTransaction {
+        val before = if (record.id == 0L) null else db.serviceRecordDao().getAllOnce().firstOrNull { it.id == record.id }
+        db.serviceRecordDao().insert(record)
+        if (before != null) recountFrom(before)
+        val guide = ScooterCatalog.findById(db.scooterProfileDao().getProfileOnce()?.catalogId)?.maintenanceGuide.orEmpty()
+        record.tasks.forEach { title ->
+            val task = findTask(title)
+            if (task == null) {
+                guide.firstOrNull { it.title.equals(title, ignoreCase = true) }?.let { item ->
+                    db.maintenanceDao().insert(
+                        MaintenanceTask(
+                            title = item.title,
+                            category = item.category.name,
+                            lastServiceDate = record.timestamp,
+                            lastServiceKm = record.odometerKm,
+                            intervalKm = item.intervalKm,
+                            intervalDays = item.intervalDays,
+                            notes = "${item.action}: ${item.details}"
+                        )
+                    )
+                }
+            } else if (record.odometerKm > task.lastServiceKm ||
+                (record.odometerKm == task.lastServiceKm && record.timestamp > task.lastServiceDate)
+            ) {
+                db.maintenanceDao().update(task.copy(lastServiceKm = record.odometerKm, lastServiceDate = record.timestamp))
+            }
         }
+        raiseOdometer(record.odometerKm)
+    }
+
+    suspend fun deleteServiceRecord(id: Long) = db.withTransaction {
+        val record = db.serviceRecordDao().getAllOnce().firstOrNull { it.id == id } ?: return@withTransaction
+        db.serviceRecordDao().deleteById(id)
+        recountFrom(record)
+    }
+
+    /** [old] changed or went away: reminders counted from it fall back to the latest visit left. */
+    private suspend fun recountFrom(old: ServiceRecord) {
+        val records = db.serviceRecordDao().getAllOnce()
+        old.tasks.forEach { title ->
+            val task = findTask(title) ?: return@forEach
+            if (task.lastServiceKm != old.odometerKm || task.lastServiceDate != old.timestamp) return@forEach
+            val latest = records.filter { r -> r.tasks.any { it.equals(title, ignoreCase = true) } }
+                .maxWithOrNull(compareBy({ it.odometerKm }, { it.timestamp })) ?: return@forEach
+            db.maintenanceDao().update(task.copy(lastServiceKm = latest.odometerKm, lastServiceDate = latest.timestamp))
+        }
+    }
+
+    suspend fun saveDocument(document: VehicleDocument) { db.documentDao().insert(document) }
+
+    suspend fun deleteDocument(id: Long) = db.documentDao().deleteById(id)
+
+    suspend fun updateMonthlyBudget(target: Double?) {
+        val existing = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
+        db.scooterProfileDao().upsertProfile(existing.copy(monthlyBudget = target?.takeIf { it > 0.0 }))
     }
 
     suspend fun applyCatalogScooter(
@@ -75,7 +168,7 @@ class ScooterRepository(private val db: AppDatabase) {
         odometerAtPurchaseKm: Double? = null
     ): Int {
         val existing = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
-        val updatedName = if (existing.name.isBlank() || existing.name == "My Scooter") {
+        val updatedName = if (existing.name.isBlank() || existing.name == ScooterProfile.DEFAULT_NAME) {
             spec.fullName
         } else {
             existing.name
@@ -121,30 +214,17 @@ class ScooterRepository(private val db: AppDatabase) {
         doneAtKm: Double,
         doneAtDate: Long = System.currentTimeMillis()
     ) {
-        val key = title.trim().lowercase(Locale.ROOT)
-        val existingTask = db.maintenanceDao().getAllOnce()
-            .firstOrNull { it.title.trim().lowercase(Locale.ROOT) == key }
-        if (existingTask != null) {
-            db.maintenanceDao().update(
-                existingTask.copy(lastServiceKm = doneAtKm, lastServiceDate = doneAtDate)
+        markTaskDone(
+            MaintenanceTask(
+                title = title,
+                category = category.name,
+                lastServiceDate = doneAtDate,
+                lastServiceKm = doneAtKm,
+                intervalKm = intervalKm,
+                intervalDays = intervalDays,
+                notes = notes
             )
-        } else {
-            db.maintenanceDao().insert(
-                MaintenanceTask(
-                    title = title,
-                    category = category.name,
-                    lastServiceDate = doneAtDate,
-                    lastServiceKm = doneAtKm,
-                    intervalKm = intervalKm,
-                    intervalDays = intervalDays,
-                    notes = notes
-                )
-            )
-        }
-        val current = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
-        if (doneAtKm > current.odometerKm) {
-            db.scooterProfileDao().upsertProfile(current.copy(odometerKm = doneAtKm))
-        }
+        )
     }
 
     suspend fun importMaintenanceGuide(spec: ScooterSpec): Int {
@@ -276,19 +356,6 @@ class ScooterRepository(private val db: AppDatabase) {
         }
     }
 
-    suspend fun markMaintenanceDone(task: MaintenanceTask, doneAtKm: Double, doneAtDate: Long) {
-        db.maintenanceDao().update(
-            task.copy(
-                lastServiceKm = doneAtKm,
-                lastServiceDate = doneAtDate
-            )
-        )
-        val current = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
-        if (doneAtKm > current.odometerKm) {
-            db.scooterProfileDao().upsertProfile(current.copy(odometerKm = doneAtKm))
-        }
-    }
-
     suspend fun deleteMaintenanceTask(id: Long) = db.maintenanceDao().deleteById(id)
 
     suspend fun addOrUpdateInsurancePolicy(policy: InsurancePolicy) {
@@ -299,16 +366,6 @@ class ScooterRepository(private val db: AppDatabase) {
         }
     }
 
-    suspend fun renewInsurancePolicy(policy: InsurancePolicy, newStart: Long, newExpiry: Long, newPremium: Double) {
-        db.insuranceDao().update(
-            policy.copy(
-                startDate = newStart,
-                expiryDate = newExpiry,
-                premiumAmount = newPremium
-            )
-        )
-    }
-
     suspend fun deleteInsurancePolicy(id: Long) = db.insuranceDao().deleteById(id)
 
     fun buildTextSummary(
@@ -316,7 +373,8 @@ class ScooterRepository(private val db: AppDatabase) {
         fuelLogs: List<FuelLog>,
         expenses: List<Expense>,
         tasks: List<MaintenanceTask>,
-        policies: List<InsurancePolicy>
+        policies: List<InsurancePolicy>,
+        services: List<ServiceRecord> = emptyList()
     ): String {
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val sb = StringBuilder()
@@ -331,7 +389,8 @@ class ScooterRepository(private val db: AppDatabase) {
         }
         if (profile.plateNumber.isNotBlank()) sb.appendLine("Plate: ${profile.plateNumber}")
         sb.appendLine("Odometer: ${"%.0f".format(profile.odometerKm)} ${profile.distanceUnit}")
-        val runningTotal = fuelLogs.sumOf { it.totalCost } + expenses.sumOf { it.amount } + policies.sumOf { it.premiumAmount }
+        val runningTotal = fuelLogs.sumOf { it.totalCost } + expenses.sumOf { it.amount } + policies.sumOf { it.premiumAmount } +
+            services.sumOf { it.cost ?: 0.0 }
         val ownershipTotal = runningTotal + (profile.purchasePrice ?: 0.0)
         sb.appendLine("Total Ownership Cost: ${profile.currencySymbol} ${"%.2f".format(ownershipTotal)}")
         sb.appendLine()
@@ -350,6 +409,14 @@ class ScooterRepository(private val db: AppDatabase) {
         }
         sb.appendLine()
 
+        sb.appendLine("SERVICE LOGBOOK (${services.size})")
+        sb.appendLine("Date,Odometer(${profile.distanceUnit}),Work,Product,Shop,Cost(${profile.currencySymbol})")
+        services.forEach { r ->
+            val cells = listOf(r.displayTitle, r.product, r.shop).joinToString(",") { it.replace(',', ' ') }
+            sb.appendLine("${dateFormat.format(Date(r.timestamp))},${r.odometerKm},$cells,${r.cost ?: ""}")
+        }
+        sb.appendLine()
+
         sb.appendLine("MAINTENANCE (${tasks.size})")
         tasks.forEach { t ->
             sb.appendLine("- ${t.title} (${t.category}): last ${t.lastServiceKm} ${profile.distanceUnit} on ${dateFormat.format(Date(t.lastServiceDate))}")
@@ -364,25 +431,31 @@ class ScooterRepository(private val db: AppDatabase) {
     }
 
     /** Exports the entire local database into a portable, versioned JSON backup string. */
-    suspend fun exportJsonBackup(): String {
-        val snapshot = com.example.data.backup.BackupSnapshot(
+    suspend fun exportJsonBackup(): String = BackupCodec.encode(
+        BackupSnapshot(
             profile = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile(),
             fuelLogs = db.fuelLogDao().getAllOnce(),
             expenses = db.expenseDao().getAllOnce(),
             maintenanceTasks = db.maintenanceDao().getAllOnce(),
-            insurancePolicies = db.insuranceDao().getAllOnce()
+            insurancePolicies = db.insuranceDao().getAllOnce(),
+            serviceRecords = db.serviceRecordDao().getAllOnce(),
+            documents = db.documentDao().getAllOnce(),
+            odometerReadings = db.odometerDao().getAllOnce(),
+            photoBase64 = photoStore?.toBase64().orEmpty()
         )
-        return com.example.data.backup.BackupCodec.encode(snapshot)
-    }
+    )
 
     /**
-     * Atomically restores all tables from a JSON backup string inside a Room transaction.
-     * Returns the decoded [com.example.data.backup.BackupSnapshot] on success, or an error Result.
+     * Atomically replaces every table with [snapshot] (see [BackupCodec.decode]): either all of
+     * it is in, or the garage is untouched.
      */
-    suspend fun restoreJsonBackup(rawJson: String): Result<com.example.data.backup.BackupSnapshot> = runCatching {
-        val snapshot = com.example.data.backup.BackupCodec.decode(rawJson)
+    suspend fun restore(snapshot: BackupSnapshot) {
+        val photo = photoStore?.decode(snapshot.photoBase64)
         db.withTransaction {
-            db.scooterProfileDao().upsertProfile(snapshot.profile.copy(id = 1))
+            // A v1 file knows nothing about v2's theme, so keep the one in use.
+            val theme = db.scooterProfileDao().getProfileOnce()?.themeMode
+            val profile = if (snapshot.isFromV1 && theme != null) snapshot.profile.copy(themeMode = theme) else snapshot.profile
+            db.scooterProfileDao().upsertProfile(profile.copy(id = 1))
             db.fuelLogDao().deleteAll()
             snapshot.fuelLogs.forEach { db.fuelLogDao().insert(it.copy(id = 0)) }
             db.expenseDao().deleteAll()
@@ -391,7 +464,13 @@ class ScooterRepository(private val db: AppDatabase) {
             snapshot.maintenanceTasks.forEach { db.maintenanceDao().insert(it.copy(id = 0)) }
             db.insuranceDao().deleteAll()
             snapshot.insurancePolicies.forEach { db.insuranceDao().insert(it.copy(id = 0)) }
+            db.serviceRecordDao().deleteAll()
+            snapshot.serviceRecords.forEach { db.serviceRecordDao().insert(it.copy(id = 0)) }
+            db.documentDao().deleteAll()
+            snapshot.documents.forEach { db.documentDao().insert(it.copy(id = 0)) }
+            db.odometerDao().deleteAll()
+            snapshot.odometerReadings.forEach { db.odometerDao().insert(it.copy(id = 0)) }
         }
-        snapshot
+        photoStore?.let { store -> withContext(Dispatchers.IO) { store.replace(photo) } }
     }
 }

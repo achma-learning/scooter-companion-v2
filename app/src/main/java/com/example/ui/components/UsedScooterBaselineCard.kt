@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.garageStrings
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusWarningAmber
 import com.example.ui.viewmodel.ScooterUiState
@@ -302,6 +303,12 @@ fun TotalOwnershipCostCard(
                     label = xs.fuelLabel,
                     value = Formatters.currency(uiState.totalFuelSpend, symbol)
                 )
+                if (uiState.totalServiceSpend > 0.0) {
+                    OwnershipBreakdownRow(
+                        label = garageStrings.logbookTitle,
+                        value = Formatters.currency(uiState.totalServiceSpend, symbol)
+                    )
+                }
                 OwnershipBreakdownRow(
                     label = xs.maintenanceGearOther,
                     value = Formatters.currency(uiState.totalExpenseSpend, symbol)

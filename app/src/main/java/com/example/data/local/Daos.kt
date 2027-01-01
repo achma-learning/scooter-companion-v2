@@ -105,3 +105,57 @@ interface InsuranceDao {
     @Query("DELETE FROM insurance_policies")
     suspend fun deleteAll()
 }
+
+@Dao
+interface ServiceRecordDao {
+    @Query("SELECT * FROM service_records ORDER BY timestamp DESC, odometerKm DESC")
+    fun observeAll(): Flow<List<ServiceRecord>>
+
+    @Query("SELECT * FROM service_records ORDER BY timestamp DESC, odometerKm DESC")
+    suspend fun getAllOnce(): List<ServiceRecord>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: ServiceRecord): Long
+
+    @Query("DELETE FROM service_records WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM service_records")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface DocumentDao {
+    @Query("SELECT * FROM vehicle_documents ORDER BY title ASC")
+    fun observeAll(): Flow<List<VehicleDocument>>
+
+    @Query("SELECT * FROM vehicle_documents ORDER BY title ASC")
+    suspend fun getAllOnce(): List<VehicleDocument>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: VehicleDocument): Long
+
+    @Query("DELETE FROM vehicle_documents WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM vehicle_documents")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface OdometerDao {
+    @Query("SELECT * FROM odometer_readings ORDER BY timestamp DESC")
+    fun observeAll(): Flow<List<OdometerReading>>
+
+    @Query("SELECT * FROM odometer_readings ORDER BY timestamp DESC")
+    suspend fun getAllOnce(): List<OdometerReading>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: OdometerReading): Long
+
+    @Query("DELETE FROM odometer_readings WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM odometer_readings")
+    suspend fun deleteAll()
+}

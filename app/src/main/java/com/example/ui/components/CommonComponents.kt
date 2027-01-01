@@ -329,7 +329,7 @@ fun MonthlySpendChart(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = bar.label,
+                        text = Formatters.month(bar.month),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

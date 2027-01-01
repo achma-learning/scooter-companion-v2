@@ -3,6 +3,7 @@ package com.example
 import com.example.data.fuel.CountryCatalog
 import com.example.data.fuel.DailyFuelsService
 import com.example.ui.components.Formatters
+import com.example.ui.i18n.AppLanguage
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -84,10 +85,15 @@ class DailyFuelsParserTest {
 
     @Test
     fun `formats currency with space between symbol and amount`() {
-        assertEquals("MAD 14.09", Formatters.currency(14.09, "MAD"))
-        assertEquals("$ 1.37", Formatters.currency(1.37, "$"))
-        assertEquals("MAD 14.09", Formatters.fuelUnitPrice(14.09, "MAD"))
-        assertEquals("USD 1.370", Formatters.fuelUnitPrice(1.37, "USD"))
-        assertEquals("MAD 1.173", Formatters.fuelUnitPrice(1.173, "MAD"))
+        Formatters.language = AppLanguage.EN
+        try {
+            assertEquals("MAD 14.09", Formatters.currency(14.09, "MAD"))
+            assertEquals("$ 1.37", Formatters.currency(1.37, "$"))
+            assertEquals("MAD 14.09", Formatters.fuelUnitPrice(14.09, "MAD"))
+            assertEquals("USD 1.370", Formatters.fuelUnitPrice(1.37, "USD"))
+            assertEquals("MAD 1.173", Formatters.fuelUnitPrice(1.173, "MAD"))
+        } finally {
+            Formatters.language = AppLanguage.DEFAULT
+        }
     }
 }
