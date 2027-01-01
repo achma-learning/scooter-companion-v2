@@ -153,7 +153,8 @@ fun FuelLogSheet(
     var costText by remember { mutableStateOf(existing?.totalCost?.cleanNumber() ?: "") }
     var station by remember { mutableStateOf(existing?.station ?: "") }
     var notes by remember { mutableStateOf(existing?.notes ?: "") }
-    var isFullTank by remember { mutableStateOf(existing?.isFullTank ?: true) }
+    // Most stops are a 20 or 30 DH top-up. Counting one as a full tank ruins the L/100 km.
+    var isFullTank by remember { mutableStateOf(existing?.isFullTank ?: false) }
     var dateMillis by remember { mutableLongStateOf(existing?.timestamp ?: System.currentTimeMillis()) }
     var errorText by remember { mutableStateOf<String?>(null) }
 

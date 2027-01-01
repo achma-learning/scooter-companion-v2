@@ -23,11 +23,13 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.backup.BackupCodec
+import com.example.data.local.FuelLog
 import com.example.data.local.InsurancePolicy
 import com.example.data.local.ScooterProfile
 import com.example.data.local.ServiceRecord
 import com.example.domain.CalendarDays
 import com.example.ui.components.Formatters
+import com.example.ui.components.FuelLogSheet
 import com.example.ui.components.ImportConfirmDialog
 import com.example.ui.components.ServiceRecordSheet
 import com.example.ui.i18n.AppLanguage
@@ -50,6 +52,7 @@ import com.example.ui.screens.LogbookScreen
 import com.example.ui.theme.ScooterCompanionTheme
 import com.example.ui.viewmodel.ScooterUiState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -226,5 +229,17 @@ class ScreensTest {
         assertEquals(230.5, saved!!.cost!!, 0.0)
         assertEquals(12100.0, saved!!.odometerKm, 0.0)
         assertEquals(listOf("Engine Oil Change", "Spark Plug"), saved!!.tasks)
+    }
+
+    @Test
+    fun aTopUpIsNotAFullTank() {
+        var saved: FuelLog? = null
+        show { FuelLogSheet(profile = imported.profile, lastPricePerUnit = 15.0, onDismiss = {}, onSave = { saved = it }) }
+        compose.onNodeWithTag("fuel_quick_cash_30").performScrollTo().performClick()
+        compose.onNodeWithTag("fuel_save_button").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals(30.0, saved!!.totalCost, 0.0)
+        assertEquals(2.0, saved!!.liters, 0.01)
+        assertFalse(saved!!.isFullTank)
     }
 }
