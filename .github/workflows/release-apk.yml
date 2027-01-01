@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Release tag (e.g. v9.1.0). Leave empty to derive from versionName."
+        description: "Release tag (e.g. v9.0.0). Leave empty to derive from versionName."
         required: false
         default: ""
 
@@ -21,19 +21,26 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
 
       - name: Set up Android SDK (API 37)
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "platform-tools platforms;android-37 build-tools;36.0.0"
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
+            || "$SDKMANAGER" --channel=3 "platform-tools" "platforms;android-37" "build-tools;36.0.0" \
+            || {
+              echo "Listing available android-37 / android-36 packages:"
+              "$SDKMANAGER" --list --channel=3 | grep -E "platforms;android-3[67]|build-tools;3[67]" || true
+              exit 1
+            }
 
       - name: Ensure Gradle wrapper is executable
         run: chmod +x ./gradlew
@@ -126,6 +133,7 @@ jobs:
           tag_name: ${{ steps.version.outputs.tag }}
           name: "Scooter Companion ${{ steps.version.outputs.tag }}"
           generate_release_notes: true
-          prerelease: ${{ steps.build_apk.outputs.build_kind == 'debug' }}
+          prerelease: false
+          make_latest: true
           files: |
             ${{ steps.build_apk.outputs.apk_path }}
