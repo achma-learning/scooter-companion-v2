@@ -59,9 +59,9 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 private const val GITHUB_LATEST_RELEASE_API =
-    "https://api.github.com/repos/achma-learning/Scooter-companion/releases/latest"
+    "https://api.github.com/repos/achma-learning/scooter-companion-v2/releases/latest"
 private const val GITHUB_RELEASES_PAGE =
-    "https://github.com/achma-learning/Scooter-companion/releases"
+    "https://github.com/achma-learning/scooter-companion-v2/releases"
 
 private data class InstalledAppVersion(
     val versionName: String,

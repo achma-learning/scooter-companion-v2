@@ -18,6 +18,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.OilBarrel
 import androidx.compose.material.icons.outlined.Shield
@@ -58,6 +61,7 @@ import com.example.data.catalog.GearOilRecommendation
 import com.example.data.catalog.MaintenanceGuideItem
 import com.example.data.catalog.ScooterSpec
 import com.example.data.local.InsurancePolicy
+import com.example.data.packs.DrivingLicenceCatalog
 import com.example.data.local.MaintenanceCategory
 import com.example.data.local.MaintenanceTask
 import com.example.ui.components.BrandLogoMark
@@ -75,12 +79,15 @@ import com.example.ui.components.InsuranceGuideSheet
 import com.example.ui.components.InsuranceKeyNumbersCard
 import com.example.ui.components.PersonalizedCareSummaryCard
 import com.example.ui.components.ScooterCard
+import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
 import com.example.ui.components.UsedScooterBaselineCard
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
+import com.example.ui.i18n.garageStrings
+import com.example.ui.i18n.permisStrings
 import com.example.ui.i18n.localized
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusOverdueRed
@@ -115,12 +122,17 @@ fun CareScreen(
     onEditInsurance: (InsurancePolicy) -> Unit,
     onRenewInsurance: (InsurancePolicy) -> Unit,
     onDeleteInsurance: (Long) -> Unit,
+    onOpenLogbook: () -> Unit,
+    onOpenDocuments: () -> Unit,
+    onOpenPermis: () -> Unit,
+    permisQuestionCount: Int,
     modifier: Modifier = Modifier
 ) {
     val profile = uiState.profile
     val selectedSpec = uiState.selectedSpec
     val s = LocalAppStrings.current
     val cf = LocalCareFormsStrings.current
+    val gs = garageStrings
     val tabs = listOf(s.careTabTasks, s.careTabGuide, s.careTabInsurance)
     var showInsuranceGuide by remember { mutableStateOf(false) }
     var insuranceGuideInitialTab by remember { mutableIntStateOf(0) }
@@ -208,6 +220,18 @@ fun CareScreen(
                             }
                         }
                     }
+                }
+                item {
+                    DetailLinkCard(
+                        icon = Icons.Outlined.History,
+                        title = gs.logbookTitle,
+                        subtitle = if (uiState.serviceRecords.isEmpty()) gs.logbookSub else {
+                            "${gs.logbookCountFmt(uiState.serviceRecords.size)} • " +
+                                Formatters.currency(uiState.totalServiceSpend, profile.currencySymbol)
+                        },
+                        testTag = "care_logbook_card",
+                        onClick = onOpenLogbook
+                    )
                 }
                 if (uiState.usedBaselineChecklist.isNotEmpty()) {
                     item {
@@ -364,19 +388,53 @@ fun CareScreen(
                         )
                     }
                 } else {
-                    val soonest = uiState.insuranceStatuses.minByOrNull { it.daysRemaining }
+                    val soonest = uiState.currentInsurance
                     if (soonest != null) {
                         item {
                             InsuranceContinuityCard(status = soonest)
                         }
                     }
-                    items(uiState.insuranceStatuses, key = { it.policy.id }) { status ->
+                    val (past, active) = uiState.insuranceStatuses.partition { it.isHistory }
+                    items(active, key = { it.policy.id }) { status ->
                         InsuranceCard(
                             status = status,
                             currencySymbol = profile.currencySymbol,
                             onClick = { onEditInsurance(status.policy) },
                             onRenew = { onRenewInsurance(status.policy) },
                             onDelete = { onDeleteInsurance(status.policy.id) }
+                        )
+                    }
+                    if (past.isNotEmpty()) {
+                        item { SectionHeader(title = "${gs.pastContracts} (${past.size})") }
+                        items(past, key = { it.policy.id }) { status ->
+                            InsuranceCard(
+                                status = status,
+                                currencySymbol = profile.currencySymbol,
+                                onClick = { onEditInsurance(status.policy) },
+                                onRenew = null,
+                                onDelete = { onDeleteInsurance(status.policy.id) }
+                            )
+                        }
+                    }
+                }
+                item {
+                    DetailLinkCard(
+                        icon = Icons.Outlined.Description,
+                        title = gs.documentsTitle,
+                        subtitle = gs.documentsSub,
+                        testTag = "care_documents_card",
+                        onClick = onOpenDocuments
+                    )
+                }
+                // The exam, its rules and its sources are Moroccan.
+                if (profile.countryCode == DrivingLicenceCatalog.BUNDLED_COUNTRY_CODE) {
+                    item {
+                        DetailLinkCard(
+                            icon = Icons.Outlined.School,
+                            title = permisStrings.title,
+                            subtitle = permisStrings.cardSubFmt(permisQuestionCount),
+                            testTag = "care_permis_card",
+                            onClick = onOpenPermis
                         )
                     }
                 }
@@ -1208,7 +1266,8 @@ private fun InsuranceCard(
     status: InsuranceStatus,
     currencySymbol: String,
     onClick: () -> Unit,
-    onRenew: () -> Unit,
+    /** Null for a past contract: it is kept for its cost, not to be renewed. */
+    onRenew: (() -> Unit)?,
     onDelete: () -> Unit
 ) {
     val policy = status.policy
@@ -1220,6 +1279,7 @@ private fun InsuranceCard(
         ReminderUrgency.OK -> StatusOkGreen
     }
     val statusLabel = when {
+        status.isHistory -> garageStrings.pastContract
         status.daysRemaining < 0 -> s.expiredDaysAgoFmt(-status.daysRemaining)
         status.daysRemaining == 0 -> s.expiresToday
         else -> ins.remainingShortFmt(status.daysRemaining)
@@ -1302,21 +1362,23 @@ private fun InsuranceCard(
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalButton(
-                        onClick = onRenew,
-                        shape = RoundedCornerShape(10.dp),
-                        contentPadding = PaddingValues(horizontal = 12.dp),
-                        modifier = Modifier
-                            .height(48.dp)
-                            .testTag("renew_insurance_${policy.id}")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Autorenew,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(Modifier.size(6.dp))
-                        Text(s.renewPlus1Y)
+                    if (onRenew != null) {
+                        FilledTonalButton(
+                            onClick = onRenew,
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(horizontal = 12.dp),
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("renew_insurance_${policy.id}")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Autorenew,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.size(6.dp))
+                            Text(s.renewBtn)
+                        }
                     }
                     IconButton(onClick = onDelete) {
                         Icon(

@@ -32,7 +32,13 @@ class ReminderReceiver : BroadcastReceiver() {
                 val profile = db.scooterProfileDao().getProfileOnce() ?: ScooterProfile()
                 val tasks = db.maintenanceDao().getAllOnce()
                 val policies = db.insuranceDao().getAllOnce()
-                val digest = ReminderEvaluator.evaluate(profile, tasks, policies)
+                val digest = ReminderEvaluator.evaluate(
+                    profile = profile,
+                    tasks = tasks,
+                    policies = policies,
+                    services = db.serviceRecordDao().getAllOnce(),
+                    documents = db.documentDao().getAllOnce()
+                )
                 ReminderScheduler.postNotificationIfNeeded(context.applicationContext, digest)
             } finally {
                 pendingResult.finish()

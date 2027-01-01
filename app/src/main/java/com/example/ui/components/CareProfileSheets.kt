@@ -41,6 +41,7 @@ import com.example.data.local.ScooterProfile
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.ui.i18n.garageStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
 import com.example.ui.i18n.localized
 import java.util.concurrent.TimeUnit
@@ -275,7 +276,7 @@ fun InsuranceSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = if (existing == null) insStr.addPolicyTitle else insStr.editPolicyTitle,
+                text = if (existing == null || existing.id == 0L) insStr.addPolicyTitle else insStr.editPolicyTitle,
                 style = MaterialTheme.typography.headlineSmall
             )
 
@@ -510,48 +511,6 @@ fun UpdateOdometerDialog(
     )
 }
 
-@Composable
-fun MarkServiceDoneDialog(
-    task: MaintenanceTask,
-    profile: ScooterProfile,
-    onDismiss: () -> Unit,
-    onConfirm: (Double) -> Unit
-) {
-    val xs = LocalExtraStrings.current
-    val cf = LocalCareFormsStrings.current
-    var kmText by remember { mutableStateOf(profile.odometerKm.cleanNumber()) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(cf.markDoneTitleFmt(task.title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    cf.markDoneBody,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                OutlinedTextField(
-                    value = kmText,
-                    onValueChange = { kmText = it },
-                    label = { Text(cf.completedAtFmt(profile.distanceUnit)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        },
-        confirmButton = {
-            Button(onClick = {
-                val km = kmText.replace(',', '.').toDoubleOrNull() ?: profile.odometerKm
-                onConfirm(km)
-                onDismiss()
-            }) { Text(xs.confirm) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(xs.cancel) }
-        }
-    )
-}
-
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ScooterProfileSheet(
@@ -580,6 +539,16 @@ fun ScooterProfileSheet(
     var purchaseOdoText by remember {
         mutableStateOf(profile.odometerAtPurchaseKm?.takeIf { it > 0.0 }?.cleanNumber() ?: "")
     }
+
+    val gs = garageStrings
+    var vin by remember { mutableStateOf(profile.vin) }
+    var engineNumber by remember { mutableStateOf(profile.engineNumber) }
+    var color by remember { mutableStateOf(profile.color) }
+    var dealer by remember { mutableStateOf(profile.dealer) }
+    var warrantyText by remember { mutableStateOf(profile.warrantyMonths?.toString().orEmpty()) }
+    var newPriceText by remember { mutableStateOf(profile.newPrice?.cleanNumber().orEmpty()) }
+    var firstRegistration by remember { mutableStateOf(profile.firstRegistrationMillis) }
+    var previousOwnersText by remember { mutableStateOf(profile.previousOwners?.toString().orEmpty()) }
 
     val quickCurrencies = listOf("USD", "EUR", "GBP", "MAD", "CAD", "CHF")
 
@@ -682,6 +651,31 @@ fun ScooterProfileSheet(
                 }
             }
 
+            Text(gs.paperwork, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            PairOfFields(gs.vin, vin, { vin = it }, gs.engineNumber, engineNumber, { engineNumber = it })
+            PairOfFields(gs.color, color, { color = it }, gs.dealer, dealer, { dealer = it })
+            OptionalDateField(
+                label = gs.firstRegistration,
+                emptyLabel = gs.noDate,
+                timestamp = firstRegistration,
+                onChange = { firstRegistration = it }
+            )
+            PairOfFields(
+                gs.warrantyMonths, warrantyText, { warrantyText = it },
+                gs.newPriceFmt(currency), newPriceText, { newPriceText = it },
+                keyboardType = KeyboardType.Decimal
+            )
+            if (isUsed) {
+                OutlinedTextField(
+                    value = previousOwnersText,
+                    onValueChange = { previousOwnersText = it },
+                    label = { Text(gs.previousOwners) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
             Text(s.defaultCurrency, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 quickCurrencies.forEach { code ->
@@ -733,8 +727,8 @@ fun ScooterProfileSheet(
                     onClick = {
                         onSave(
                             profile.copy(
-                                name = name.trim().ifBlank { "My Scooter" },
-                                makeModel = makeModel.trim().ifBlank { "Urban Commuter" },
+                                name = name.trim().ifBlank { ScooterProfile.DEFAULT_NAME },
+                                makeModel = makeModel.trim().ifBlank { ScooterProfile.DEFAULT_MAKE_MODEL },
                                 year = yearText.toIntOrNull() ?: profile.year,
                                 plateNumber = plate.trim(),
                                 odometerKm = odoText.replace(',', '.').toDoubleOrNull() ?: profile.odometerKm,
@@ -747,7 +741,15 @@ fun ScooterProfileSheet(
                                 purchasePrice = purchasePriceText.replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0.0 },
                                 odometerAtPurchaseKm = if (isUsed) {
                                     purchaseOdoText.replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0.0 }
-                                } else null
+                                } else null,
+                                vin = vin.trim(),
+                                engineNumber = engineNumber.trim(),
+                                color = color.trim(),
+                                dealer = dealer.trim(),
+                                warrantyMonths = warrantyText.trim().toIntOrNull()?.takeIf { it > 0 },
+                                newPrice = newPriceText.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0.0 },
+                                firstRegistrationMillis = firstRegistration,
+                                previousOwners = previousOwnersText.trim().toIntOrNull()?.takeIf { it >= 0 }
                             )
                         )
                         onDismiss()
@@ -758,6 +760,26 @@ fun ScooterProfileSheet(
                         .testTag("profile_save_button")
                 ) { Text(xs.save) }
             }
+        }
+    }
+}
+
+@Composable
+private fun PairOfFields(
+    label1: String, value1: String, onChange1: (String) -> Unit,
+    label2: String, value2: String, onChange2: (String) -> Unit,
+    keyboardType: KeyboardType = KeyboardType.Text
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        listOf(Triple(label1, value1, onChange1), Triple(label2, value2, onChange2)).forEach { (label, value, onChange) ->
+            OutlinedTextField(
+                value = value,
+                onValueChange = onChange,
+                label = { Text(label, maxLines = 1) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }

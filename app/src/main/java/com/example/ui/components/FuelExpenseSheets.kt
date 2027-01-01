@@ -47,6 +47,7 @@ import com.example.data.local.FuelLog
 import com.example.data.local.ScooterProfile
 import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
+import com.example.domain.CalendarDays
 import com.example.ui.i18n.localized
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,12 +96,12 @@ fun DatePickerField(
     }
 
     if (showPicker) {
-        val state = rememberDatePickerState(initialSelectedDateMillis = timestamp)
+        val state = rememberDatePickerState(initialSelectedDateMillis = CalendarDays.toPicker(timestamp))
         DatePickerDialog(
             onDismissRequest = { showPicker = false },
             confirmButton = {
                 TextButton(onClick = {
-                    state.selectedDateMillis?.let(onDateSelected)
+                    state.selectedDateMillis?.let { onDateSelected(CalendarDays.fromPicker(it)) }
                     showPicker = false
                 }) {
                     Text(xs.ok)
@@ -152,7 +153,8 @@ fun FuelLogSheet(
     var costText by remember { mutableStateOf(existing?.totalCost?.cleanNumber() ?: "") }
     var station by remember { mutableStateOf(existing?.station ?: "") }
     var notes by remember { mutableStateOf(existing?.notes ?: "") }
-    var isFullTank by remember { mutableStateOf(existing?.isFullTank ?: true) }
+    // Most stops are a 20 or 30 DH top-up. Counting one as a full tank ruins the L/100 km.
+    var isFullTank by remember { mutableStateOf(existing?.isFullTank ?: false) }
     var dateMillis by remember { mutableLongStateOf(existing?.timestamp ?: System.currentTimeMillis()) }
     var errorText by remember { mutableStateOf<String?>(null) }
 
@@ -637,7 +639,8 @@ fun ExpenseSheet(
                                         category = category.name,
                                         amount = amt,
                                         odometerKm = odo,
-                                        notes = notes.trim()
+                                        notes = notes.trim(),
+                                        quantity = existing?.quantity
                                     )
                                 )
                                 onDismiss()

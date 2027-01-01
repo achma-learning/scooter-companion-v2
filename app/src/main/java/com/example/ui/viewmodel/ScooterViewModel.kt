@@ -3,6 +3,7 @@ package com.example.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.data.backup.BackupSnapshot
 import com.example.data.catalog.MaintenanceGuideItem
 import com.example.data.catalog.ScooterSpec
 import com.example.data.fuel.CountryCatalog
@@ -15,6 +16,8 @@ import com.example.data.local.FuelLog
 import com.example.data.local.InsurancePolicy
 import com.example.data.local.MaintenanceTask
 import com.example.data.local.ScooterProfile
+import com.example.data.local.ServiceRecord
+import com.example.data.local.VehicleDocument
 import com.example.data.repository.ScooterRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -37,19 +40,28 @@ class ScooterViewModel(
 
     private val fuelCheckState = MutableStateFlow(FuelCheckUiState())
 
+    private val logbookState = combine(
+        repository.insurancePolicies,
+        repository.serviceRecords,
+        repository.documents,
+        ::Triple
+    )
+
     private val dataState = combine(
         repository.profile,
         repository.fuelLogs,
         repository.expenses,
         repository.maintenanceTasks,
-        repository.insurancePolicies
-    ) { profile, fuelLogs, expenses, tasks, policies ->
+        logbookState
+    ) { profile, fuelLogs, expenses, tasks, (policies, services, documents) ->
         ScooterUiState.compute(
             profile = profile,
             fuelLogs = fuelLogs,
             expenses = expenses,
             tasks = tasks,
-            policies = policies
+            policies = policies,
+            services = services,
+            documents = documents
         )
     }
 
@@ -251,8 +263,24 @@ class ScooterViewModel(
         viewModelScope.launch { repository.addOrUpdateMaintenanceTask(task) }
     }
 
-    fun markMaintenanceDone(task: MaintenanceTask, doneAtKm: Double, doneAtDate: Long = System.currentTimeMillis()) {
-        viewModelScope.launch { repository.markMaintenanceDone(task, doneAtKm, doneAtDate) }
+    fun saveServiceRecord(record: ServiceRecord) {
+        viewModelScope.launch { repository.saveServiceRecord(record) }
+    }
+
+    fun deleteServiceRecord(id: Long) {
+        viewModelScope.launch { repository.deleteServiceRecord(id) }
+    }
+
+    fun saveDocument(document: VehicleDocument) {
+        viewModelScope.launch { repository.saveDocument(document) }
+    }
+
+    fun deleteDocument(id: Long) {
+        viewModelScope.launch { repository.deleteDocument(id) }
+    }
+
+    fun updateMonthlyBudget(target: Double?) {
+        viewModelScope.launch { repository.updateMonthlyBudget(target) }
     }
 
     fun deleteMaintenanceTask(id: Long) {
@@ -261,10 +289,6 @@ class ScooterViewModel(
 
     fun saveInsurancePolicy(policy: InsurancePolicy) {
         viewModelScope.launch { repository.addOrUpdateInsurancePolicy(policy) }
-    }
-
-    fun renewInsurancePolicy(policy: InsurancePolicy, newStart: Long, newExpiry: Long, newPremium: Double) {
-        viewModelScope.launch { repository.renewInsurancePolicy(policy, newStart, newExpiry, newPremium) }
     }
 
     fun deleteInsurancePolicy(id: Long) {
@@ -278,14 +302,21 @@ class ScooterViewModel(
             fuelLogs = state.rawFuelLogs,
             expenses = state.expenses,
             tasks = state.maintenanceStatuses.map { it.task },
-            policies = state.insuranceStatuses.map { it.policy }
+            policies = state.insuranceStatuses.map { it.policy },
+            services = state.serviceRecords
         )
     }
 
     suspend fun buildJsonBackup(): String = repository.exportJsonBackup()
 
-    suspend fun restoreJsonBackup(rawJson: String): Result<com.example.data.backup.BackupSnapshot> =
-        repository.restoreJsonBackup(rawJson)
+    /** Replaces the garage with an already decoded (and confirmed) save file. */
+    suspend fun restoreBackup(snapshot: BackupSnapshot): Result<Unit> = runCatching {
+        repository.restore(snapshot)
+        restoreCount.value++
+    }
+
+    /** Goes up after each restore, so pictures kept in files reload. */
+    val restoreCount = MutableStateFlow(0)
 
     class Factory(private val repository: ScooterRepository) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")

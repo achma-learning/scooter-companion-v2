@@ -10,7 +10,14 @@ import com.example.data.local.InsurancePolicy
 import com.example.data.local.MaintenanceCategory
 import com.example.data.local.MaintenanceTask
 import com.example.data.local.ScooterProfile
-import java.util.Calendar
+import com.example.data.local.ServiceRecord
+import com.example.data.local.VehicleDocument
+import com.example.domain.BreakInService
+import com.example.domain.BudgetStatus
+import com.example.domain.CalendarDays
+import com.example.domain.InsuranceTimeline
+import com.example.domain.SpendLedger
+import com.example.domain.SpendSource
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.ceil
@@ -76,7 +83,9 @@ data class MaintenanceStatus(
 data class InsuranceStatus(
     val policy: InsurancePolicy,
     val urgency: ReminderUrgency,
-    val daysRemaining: Int
+    val daysRemaining: Int,
+    /** A later contract took over: kept for what it cost, never a reason for an alert. */
+    val isHistory: Boolean = false
 )
 
 enum class ActivityType { FUEL, EXPENSE, SERVICE }
@@ -91,7 +100,8 @@ data class ActivityItem(
 )
 
 data class MonthlySpendBar(
-    val label: String,
+    /** 0 = January; the screen names it in the app's language. */
+    val month: Int,
     val fuelAmount: Double,
     val expenseAmount: Double
 ) {
@@ -106,6 +116,9 @@ data class ScooterUiState(
     val expenses: List<Expense> = emptyList(),
     val maintenanceStatuses: List<MaintenanceStatus> = emptyList(),
     val insuranceStatuses: List<InsuranceStatus> = emptyList(),
+    val serviceRecords: List<ServiceRecord> = emptyList(),
+    val documents: List<VehicleDocument> = emptyList(),
+    val budget: BudgetStatus? = null,
     val recentActivity: List<ActivityItem> = emptyList(),
     val monthlyBars: List<MonthlySpendBar> = emptyList(),
     val categoryTotals: Map<ExpenseCategory, Double> = emptyMap(),
@@ -113,6 +126,7 @@ data class ScooterUiState(
     val totalFuelSpend: Double = 0.0,
     val totalExpenseSpend: Double = 0.0,
     val totalInsuranceSpend: Double = 0.0,
+    val totalServiceSpend: Double = 0.0,
     val totalLiters: Double = 0.0,
     val avgConsumptionPer100: Double? = null,
     val avgCostPerKm: Double? = null,
@@ -124,7 +138,16 @@ data class ScooterUiState(
     val careEvolutionTree: List<EvolutionMilestoneNode> = emptyList(),
     val usedBaselineChecklist: List<UsedBaselineItem> = emptyList()
 ) {
-    val totalAllSpend: Double get() = totalFuelSpend + totalExpenseSpend + totalInsuranceSpend
+    val totalAllSpend: Double get() = totalFuelSpend + totalExpenseSpend + totalInsuranceSpend + totalServiceSpend
+
+    /** The contract that decides today's cover, or null when none was ever entered. */
+    val currentInsurance: InsuranceStatus?
+        get() = insuranceStatuses.filterNot { it.isHistory }.minByOrNull { it.daysRemaining }
+
+    /** Nothing logged and no scooter chosen: the moment to offer importing a save file. */
+    val isEmptyGarage: Boolean
+        get() = !isLoading && profile.catalogId == null && rawFuelLogs.isEmpty() && expenses.isEmpty() &&
+            insuranceStatuses.isEmpty() && maintenanceStatuses.isEmpty() && serviceRecords.isEmpty()
 
     val totalOwnershipCost: Double get() = (profile.purchasePrice ?: 0.0) + totalAllSpend
 
@@ -181,6 +204,8 @@ data class ScooterUiState(
             expenses: List<Expense>,
             tasks: List<MaintenanceTask>,
             policies: List<InsurancePolicy>,
+            services: List<ServiceRecord> = emptyList(),
+            documents: List<VehicleDocument> = emptyList(),
             nowMillis: Long = System.currentTimeMillis()
         ): ScooterUiState {
             // Compute per-fill-up consumption (sorted ascending by odometer for delta math)
@@ -230,42 +255,30 @@ data class ScooterUiState(
             val totalLiters = fuelLogs.sumOf { it.liters }
             val totalExpenseCost = expenses.sumOf { it.amount }
             val totalInsuranceCost = policies.sumOf { it.premiumAmount }
-            val avgPricePerLiter = if (totalLiters > 0.0) totalFuelCost / totalLiters else null
+            val totalServiceCost = services.sumOf { it.cost ?: 0.0 }
+            // Fill-ups without a recorded cost would drag the average price down.
+            val pricedLiters = fuelLogs.filter { it.totalCost > 0.0 }.sumOf { it.liters }
+            val avgPricePerLiter = if (pricedLiters > 0.0) totalFuelCost / pricedLiters else null
 
-            val totalTrackedDistance = if (ascFuel.size >= 2) {
-                (ascFuel.last().odometerKm - ascFuel.first().odometerKm).takeIf { it > 0.0 }
-            } else null
-            val avgCostPerKm = if (totalTrackedDistance != null && totalTrackedDistance > 0.0) {
-                (totalFuelCost + totalExpenseCost) / totalTrackedDistance
-            } else null
+            // Costs are spread over every km since the first mileage logged, not only the km
+            // between two fill-ups: otherwise one service makes a km look absurdly expensive.
+            val firstLoggedKm = (fuelLogs.map { it.odometerKm } + services.map { it.odometerKm } + expenses.mapNotNull { it.odometerKm })
+                .filter { it > 0.0 }.minOrNull()
+            val loggedDistance = firstLoggedKm?.let { profile.odometerKm - it }?.takeIf { it > 0.0 }
+            val avgCostPerKm = loggedDistance?.let { (totalFuelCost + totalExpenseCost + totalServiceCost) / it }
 
-            // Current month spend
-            val nowCal = Calendar.getInstance().apply { timeInMillis = nowMillis }
-            val thisYear = nowCal.get(Calendar.YEAR)
-            val thisMonth = nowCal.get(Calendar.MONTH)
-
-            fun isSameMonth(ts: Long, year: Int, month: Int): Boolean {
-                val c = Calendar.getInstance().apply { timeInMillis = ts }
-                return c.get(Calendar.YEAR) == year && c.get(Calendar.MONTH) == month
-            }
-
-            val monthFuel = fuelLogs.filter { isSameMonth(it.timestamp, thisYear, thisMonth) }.sumOf { it.totalCost }
-            val monthExp = expenses.filter { isSameMonth(it.timestamp, thisYear, thisMonth) }.sumOf { it.amount }
+            val spends = SpendLedger.spends(fuelLogs, expenses, services, policies)
+            val thisMonthKey = CalendarDays.monthKey(nowMillis)
 
             // Last 6 months spend bars
-            val monthShortNames = arrayOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
             val bars = (5 downTo 0).map { offset ->
-                val c = Calendar.getInstance().apply {
-                    timeInMillis = nowMillis
-                    set(Calendar.DAY_OF_MONTH, 1)
-                    add(Calendar.MONTH, -offset)
-                }
-                val y = c.get(Calendar.YEAR)
-                val m = c.get(Calendar.MONTH)
+                val key = thisMonthKey - offset
+                val (fuel, other) = spends.filter { CalendarDays.monthKey(it.timestamp) == key }
+                    .partition { it.source == SpendSource.FUEL }
                 MonthlySpendBar(
-                    label = monthShortNames[m],
-                    fuelAmount = fuelLogs.filter { isSameMonth(it.timestamp, y, m) }.sumOf { it.totalCost },
-                    expenseAmount = expenses.filter { isSameMonth(it.timestamp, y, m) }.sumOf { it.amount }
+                    month = Math.floorMod(key, 12),
+                    fuelAmount = fuel.sumOf { it.amount },
+                    expenseAmount = other.sumOf { it.amount }
                 )
             }
 
@@ -298,6 +311,7 @@ data class ScooterUiState(
                 val progress = listOfNotNull(kmProgress, dayProgress).maxOrNull()?.coerceIn(0f, 1f) ?: 0f
 
                 val urgency = when {
+                    BreakInService.isSettled(task, profile.odometerKm, services) -> ReminderUrgency.OK
                     (remainingKm != null && remainingKm <= 0.0) || (remainingDays != null && remainingDays < 0) ->
                         ReminderUrgency.OVERDUE
                     (remainingKm != null && remainingKm <= (task.intervalKm ?: 0.0) * 0.15) ||
@@ -324,9 +338,12 @@ data class ScooterUiState(
             )
 
             // Insurance statuses
+            val historyIds = InsuranceTimeline.historyIds(policies, nowMillis)
             val insuranceStatuses = policies.map { policy ->
-                val daysLeft = TimeUnit.MILLISECONDS.toDays(policy.expiryDate - nowMillis).toInt()
+                val daysLeft = CalendarDays.between(nowMillis, policy.expiryDate)
+                val isHistory = policy.id in historyIds
                 val urgency = when {
+                    isHistory -> ReminderUrgency.OK
                     daysLeft < 0 -> ReminderUrgency.OVERDUE
                     daysLeft <= policy.reminderDaysBefore -> ReminderUrgency.DUE_SOON
                     else -> ReminderUrgency.OK
@@ -334,9 +351,10 @@ data class ScooterUiState(
                 InsuranceStatus(
                     policy = policy,
                     urgency = urgency,
-                    daysRemaining = daysLeft
+                    daysRemaining = daysLeft,
+                    isHistory = isHistory
                 )
-            }.sortedBy { it.daysRemaining }
+            }.sortedWith(compareBy<InsuranceStatus> { it.isHistory }.thenBy { if (it.isHistory) -it.daysRemaining else it.daysRemaining })
 
             // Recent activity timeline
             val activity = buildList {
@@ -364,6 +382,19 @@ data class ScooterUiState(
                         )
                     )
                 }
+                services.forEach { r ->
+                    add(
+                        ActivityItem(
+                            id = "svc_${r.id}",
+                            type = ActivityType.SERVICE,
+                            title = r.displayTitle,
+                            subtitle = listOf("${"%.0f".format(r.odometerKm)} ${profile.distanceUnit}", r.shop)
+                                .filter { it.isNotBlank() }.joinToString(" • "),
+                            amount = r.cost,
+                            timestamp = r.timestamp
+                        )
+                    )
+                }
             }.sortedByDescending { it.timestamp }.take(6)
 
             // Personalized care status & evolution tree based on odometer + purchase date
@@ -374,7 +405,14 @@ data class ScooterUiState(
             val taskByTitle = tasks.associateBy { it.title.trim().lowercase(Locale.ROOT) }
 
             val personalizedCare = if (selectedSpec != null) {
-                selectedSpec.maintenanceGuide.map { item ->
+                val breakInOver = BreakInService.isOver(profile.odometerKm, services)
+                selectedSpec.maintenanceGuide.filterNot {
+                    BreakInService.isBreakIn(it.title) && breakInOver
+                }.map { guideItem ->
+                    // The owner's own interval, when the job has a reminder, beats the guide's.
+                    val item = taskByTitle[guideItem.title.trim().lowercase(Locale.ROOT)]
+                        ?.let { guideItem.copy(intervalKm = it.intervalKm, intervalDays = it.intervalDays) }
+                        ?: guideItem
                     val existing = taskByTitle[item.title.trim().lowercase(Locale.ROOT)]
                     val baseKm = existing?.lastServiceKm ?: 0.0
                     val baseDate = existing?.lastServiceDate ?: profile.purchaseDateMillis
@@ -468,13 +506,17 @@ data class ScooterUiState(
                 expenses = expenses,
                 maintenanceStatuses = maintenanceStatuses,
                 insuranceStatuses = insuranceStatuses,
+                serviceRecords = services,
+                documents = documents,
+                budget = SpendLedger.budget(spends, profile.monthlyBudget, nowMillis),
                 recentActivity = activity,
                 monthlyBars = bars,
                 categoryTotals = categoryTotals,
-                thisMonthSpend = monthFuel + monthExp,
+                thisMonthSpend = SpendLedger.monthTotal(spends, thisMonthKey),
                 totalFuelSpend = totalFuelCost,
                 totalExpenseSpend = totalExpenseCost,
                 totalInsuranceSpend = totalInsuranceCost,
+                totalServiceSpend = totalServiceCost,
                 totalLiters = totalLiters,
                 avgConsumptionPer100 = avgPer100,
                 avgCostPerKm = avgCostPerKm,

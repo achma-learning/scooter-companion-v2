@@ -1,0 +1,2699 @@
+{
+ "about": "Questions originales, à réponse unique. La première réponse est la bonne ; l'app les mélange. Source : D = décret 2-10-420 (article), L = loi 52-05 (article), G = guide officiel d'enseignement moto (fiche).",
+ "questions": [
+  {
+   "id": "sign-stop",
+   "theme": "signs",
+   "source": "D38",
+   "sign": "stop",
+   "fr": {
+    "question": "Que devez-vous faire à ce panneau ?",
+    "answers": [
+     "Marquer l'arrêt, puis céder le passage",
+     "Ralentir et passer si la voie est libre",
+     "Passer en premier, vous êtes prioritaire"
+    ],
+    "why": "Le stop impose un temps d'arrêt, même si personne n'arrive. Ensuite seulement, on cède le passage et on s'engage."
+   },
+   "ar": {
+    "question": "ماذا يجب عليك فعله أمام هذه العلامة؟",
+    "answers": [
+     "التوقف التام ثم إعطاء الأسبقية",
+     "تخفيف السرعة والمرور إذا كانت الطريق خالية",
+     "المرور أولا لأن لك الأسبقية"
+    ],
+    "why": "علامة «قف» تفرض التوقف حتى لو لم يكن هناك أحد. بعد ذلك تعطي الأسبقية ثم تمر."
+   }
+  },
+  {
+   "id": "sign-yield",
+   "theme": "signs",
+   "source": "G01",
+   "sign": "yield",
+   "fr": {
+    "question": "Que signifie ce panneau ?",
+    "answers": [
+     "Cédez le passage à gauche et à droite",
+     "Arrêt obligatoire dans tous les cas",
+     "Vous avez la priorité"
+    ],
+    "why": "Triangle pointe en bas : on cède le passage des deux côtés. L'arrêt n'est obligatoire que si quelqu'un arrive."
+   },
+   "ar": {
+    "question": "ماذا تعني هذه العلامة؟",
+    "answers": [
+     "أعط الأسبقية لليمين واليسار",
+     "التوقف إجباري في جميع الحالات",
+     "لك الأسبقية"
+    ],
+    "why": "مثلث رأسه إلى الأسفل: تعطي الأسبقية من الجهتين. لا تتوقف إلا إذا كان هناك من يمر."
+   }
+  },
+  {
+   "id": "sign-danger",
+   "theme": "signs",
+   "source": "D76",
+   "sign": "danger",
+   "fr": {
+    "question": "Ce type de panneau vous demande :",
+    "answers": [
+     "Plus de vigilance et une vitesse adaptée",
+     "De vous arrêter immédiatement",
+     "De faire demi-tour"
+    ],
+    "why": "Triangle pointe en haut = danger. Il est placé avant le danger, pour vous laisser le temps de ralentir."
+   },
+   "ar": {
+    "question": "ماذا يطلب منك هذا النوع من العلامات؟",
+    "answers": [
+     "مزيدا من الانتباه وملاءمة السرعة",
+     "التوقف فورا",
+     "الرجوع من حيث أتيت"
+    ],
+    "why": "مثلث رأسه إلى الأعلى = خطر. يوضع قبل مكان الخطر لتتمكن من تخفيف السرعة."
+   }
+  },
+  {
+   "id": "sign-temp",
+   "theme": "signs",
+   "source": "G01",
+   "sign": "danger_temp",
+   "fr": {
+    "question": "Le fond jaune de ce panneau indique :",
+    "answers": [
+     "Une signalisation temporaire, par exemple un chantier",
+     "Une route prioritaire",
+     "Une route réservée aux bus"
+    ],
+    "why": "Le jaune est la couleur du temporaire : travaux, déviation, intervention."
+   },
+   "ar": {
+    "question": "ماذا تعني الأرضية الصفراء لهذه العلامة؟",
+    "answers": [
+     "تشوير مؤقت، مثل الأشغال",
+     "طريق ذات أسبقية",
+     "طريق مخصصة للحافلات"
+    ],
+    "why": "اللون الأصفر هو لون التشوير المؤقت: أشغال أو تحويل أو تدخل."
+   }
+  },
+  {
+   "id": "sign-no-entry",
+   "theme": "signs",
+   "source": "L99",
+   "sign": "no_entry",
+   "fr": {
+    "question": "Vous passez malgré ce panneau. Combien de points perdez-vous ?",
+    "answers": [
+     "4 points",
+     "1 point",
+     "2 points",
+     "Aucun"
+    ],
+    "why": "Circuler en sens interdit coûte 4 points. C'est aussi une contravention de première classe."
+   },
+   "ar": {
+    "question": "مررت رغم هذه العلامة. كم نقطة تفقد؟",
+    "answers": [
+     "4 نقط",
+     "نقطة واحدة",
+     "نقطتين",
+     "لا شيء"
+    ],
+    "why": "السير في الاتجاه الممنوع يكلف 4 نقط، وهو مخالفة من الدرجة الأولى."
+   }
+  },
+  {
+   "id": "sign-speed",
+   "theme": "signs",
+   "source": "G01",
+   "sign": "speed_60",
+   "fr": {
+    "question": "Un cercle bordé de rouge donne :",
+    "answers": [
+     "Une interdiction ou une limite à respecter",
+     "Un simple conseil",
+     "Une direction"
+    ],
+    "why": "Cercle rouge = ordre absolu. Ici : ne pas dépasser 60 km/h."
+   },
+   "ar": {
+    "question": "ماذا تعني دائرة محاطة بالأحمر؟",
+    "answers": [
+     "منعا أو حدا يجب احترامه",
+     "مجرد نصيحة",
+     "اتجاها"
+    ],
+    "why": "الدائرة الحمراء = أمر مطلق. هنا: عدم تجاوز 60 كلم/س."
+   }
+  },
+  {
+   "id": "sign-end",
+   "theme": "signs",
+   "source": "G01",
+   "sign": "end_all",
+   "fr": {
+    "question": "Que signifie ce panneau blanc barré de noir ?",
+    "answers": [
+     "La fin d'une interdiction",
+     "Une route barrée",
+     "Un parking gratuit"
+    ],
+    "why": "Le blanc barré de noir annonce la fin de l'ordre donné avant."
+   },
+   "ar": {
+    "question": "ماذا تعني هذه العلامة البيضاء المشطوبة بالأسود؟",
+    "answers": [
+     "نهاية المنع",
+     "طريق مقطوعة",
+     "موقف مجاني"
+    ],
+    "why": "الأبيض مع خط أسود يعلن نهاية الأمر السابق."
+   }
+  },
+  {
+   "id": "sign-blue",
+   "theme": "signs",
+   "source": "G01",
+   "sign": "mandatory",
+   "fr": {
+    "question": "Un cercle bleu signifie :",
+    "answers": [
+     "Une obligation",
+     "Une interdiction",
+     "Un danger"
+    ],
+    "why": "Cercle bleu = obligation absolue : ici, prendre la direction de la flèche."
+   },
+   "ar": {
+    "question": "ماذا تعني الدائرة الزرقاء؟",
+    "answers": [
+     "الإجبار",
+     "المنع",
+     "الخطر"
+    ],
+    "why": "الدائرة الزرقاء = أمر إجباري: هنا اتباع اتجاه السهم."
+   }
+  },
+  {
+   "id": "sign-priority",
+   "theme": "signs",
+   "source": "G01",
+   "sign": "priority_road",
+   "fr": {
+    "question": "Ce panneau en losange indique :",
+    "answers": [
+     "Une route prioritaire",
+     "Un danger",
+     "La fin de l'autoroute"
+    ],
+    "why": "Le carré posé sur la pointe concerne les routes à priorité."
+   },
+   "ar": {
+    "question": "ماذا تعني هذه العلامة على شكل معين؟",
+    "answers": [
+     "طريق ذات أسبقية",
+     "خطر",
+     "نهاية الطريق السيار"
+    ],
+    "why": "المربع الموضوع على رأسه يخص الطرق ذات الأسبقية."
+   }
+  },
+  {
+   "id": "sign-side",
+   "theme": "signs",
+   "source": "D65",
+   "fr": {
+    "question": "De quel côté de la route se trouvent normalement les panneaux ?",
+    "answers": [
+     "À droite",
+     "À gauche",
+     "N'importe où"
+    ],
+    "why": "Ils sont à droite. Ils peuvent être répétés à gauche ou placés au-dessus de la chaussée."
+   },
+   "ar": {
+    "question": "في أي جانب من الطريق توضع العلامات عادة؟",
+    "answers": [
+     "على اليمين",
+     "على اليسار",
+     "في أي مكان"
+    ],
+    "why": "توضع على اليمين، ويمكن تكرارها على اليسار أو فوق الطريق."
+   }
+  },
+  {
+   "id": "sign-range",
+   "theme": "signs",
+   "source": "D65",
+   "fr": {
+    "question": "Sans autre indication, jusqu'où s'applique un panneau d'interdiction ?",
+    "answers": [
+     "Jusqu'à la prochaine intersection",
+     "Pendant 100 mètres",
+     "Jusqu'à la prochaine ville"
+    ],
+    "why": "Il s'applique jusqu'à un panneau qui l'annule, sinon jusqu'à la prochaine intersection."
+   },
+   "ar": {
+    "question": "إلى أين يسري مفعول علامة المنع إذا لم توجد إشارة أخرى؟",
+    "answers": [
+     "إلى التقاطع الموالي",
+     "لمسافة 100 متر",
+     "إلى المدينة الموالية"
+    ],
+    "why": "يسري إلى علامة تلغيه، وإلا فإلى التقاطع الموالي."
+   }
+  },
+  {
+   "id": "light-red",
+   "theme": "signs",
+   "source": "D69",
+   "sign": "light_red",
+   "fr": {
+    "question": "Le feu est rouge et il n'y a personne. Vous :",
+    "answers": [
+     "Restez arrêté",
+     "Passez doucement",
+     "Passez si vous tournez à droite"
+    ],
+    "why": "Le rouge est une interdiction absolue de passer. Le griller coûte 4 points."
+   },
+   "ar": {
+    "question": "الضوء أحمر ولا يوجد أحد. ماذا تفعل؟",
+    "answers": [
+     "تبقى متوقفا",
+     "تمر ببطء",
+     "تمر إذا كنت ستنعطف يمينا"
+    ],
+    "why": "الأحمر منع مطلق للمرور. عدم احترامه يكلف 4 نقط."
+   }
+  },
+  {
+   "id": "light-yellow",
+   "theme": "signs",
+   "source": "D69",
+   "sign": "light_yellow",
+   "fr": {
+    "question": "Le feu passe au jaune fixe devant vous. La règle est de :",
+    "answers": [
+     "S'arrêter, sauf si l'arrêt n'est plus possible en sécurité",
+     "Accélérer pour passer",
+     "Continuer normalement"
+    ],
+    "why": "Le jaune annonce le rouge. On s'arrête, sauf si freiner si tard serait dangereux."
+   },
+   "ar": {
+    "question": "أصبح الضوء أصفر ثابتا أمامك. ما هي القاعدة؟",
+    "answers": [
+     "التوقف، إلا إذا تعذر ذلك بأمان",
+     "الإسراع للمرور",
+     "متابعة السير بشكل عادي"
+    ],
+    "why": "الأصفر يعلن عن الأحمر. يجب التوقف إلا إذا كان الحصر المتأخر خطيرا."
+   }
+  },
+  {
+   "id": "light-yellow-blink",
+   "theme": "signs",
+   "source": "D74",
+   "sign": "light_yellow",
+   "fr": {
+    "question": "Le feu jaune clignote. Qui passe en premier ?",
+    "answers": [
+     "Les règles de priorité restent celles des panneaux, ou de la droite",
+     "Toujours vous",
+     "Le véhicule le plus gros"
+    ],
+    "why": "Le jaune clignotant demande de la prudence et ne change pas les priorités."
+   },
+   "ar": {
+    "question": "الضوء الأصفر يومض. من يمر أولا؟",
+    "answers": [
+     "تبقى قواعد الأسبقية حسب العلامات أو اليمين",
+     "أنت دائما",
+     "المركبة الأكبر"
+    ],
+    "why": "الأصفر الوامض يطلب الحذر ولا يغير قواعد الأسبقية."
+   }
+  },
+  {
+   "id": "light-red-blink",
+   "theme": "signs",
+   "source": "D69",
+   "sign": "light_red_blink",
+   "fr": {
+    "question": "Un feu rouge clignotant à un passage à niveau signifie :",
+    "answers": [
+     "Arrêt absolu",
+     "Ralentir et passer",
+     "Le train est déjà passé"
+    ],
+    "why": "Le rouge clignotant est réservé aux passages à niveau et points mobiles : on ne passe pas."
+   },
+   "ar": {
+    "question": "ماذا يعني الضوء الأحمر الوامض عند تقاطع مع السكة الحديدية؟",
+    "answers": [
+     "توقف مطلق",
+     "تخفيف السرعة والمرور",
+     "القطار مر بالفعل"
+    ],
+    "why": "الأحمر الوامض مخصص لتقاطعات السكة: يمنع المرور."
+   }
+  },
+  {
+   "id": "light-green-jam",
+   "theme": "signs",
+   "source": "D69",
+   "sign": "light_green",
+   "fr": {
+    "question": "Le feu est vert mais l'intersection est bouchée. Vous :",
+    "answers": [
+     "Attendez de pouvoir la traverser entièrement",
+     "Avancez au milieu",
+     "Klaxonnez et avancez"
+    ],
+    "why": "Même au vert, on ne s'engage pas si l'on risque de rester bloqué au milieu."
+   },
+   "ar": {
+    "question": "الضوء أخضر لكن التقاطع مزدحم. ماذا تفعل؟",
+    "answers": [
+     "تنتظر حتى تتمكن من عبوره كاملا",
+     "تتقدم إلى الوسط",
+     "تستعمل المنبه وتتقدم"
+    ],
+    "why": "حتى في الأخضر لا تدخل التقاطع إذا كنت ستبقى عالقا وسطه."
+   }
+  },
+  {
+   "id": "light-vs-sign",
+   "theme": "signs",
+   "source": "D68",
+   "fr": {
+    "question": "Un feu qui fonctionne et un panneau stop sont au même carrefour. Vous suivez :",
+    "answers": [
+     "Le feu",
+     "Le panneau",
+     "Celui que vous voyez en premier"
+    ],
+    "why": "Quand ils fonctionnent, les feux l'emportent sur les panneaux de priorité."
+   },
+   "ar": {
+    "question": "يوجد ضوء يشتغل وعلامة «قف» في نفس التقاطع. ماذا تتبع؟",
+    "answers": [
+     "الضوء",
+     "العلامة",
+     "ما تراه أولا"
+    ],
+    "why": "عندما تشتغل الأضواء فهي ترجح على علامات الأسبقية."
+   }
+  },
+  {
+   "id": "agent-first",
+   "theme": "signs",
+   "source": "G01",
+   "fr": {
+    "question": "Un agent règle la circulation alors que le feu est vert. Il vous arrête. Vous :",
+    "answers": [
+     "Obéissez à l'agent",
+     "Suivez le feu vert",
+     "Choisissez"
+    ],
+    "why": "Les gestes de l'agent passent avant tous les autres signaux."
+   },
+   "ar": {
+    "question": "شرطي ينظم السير والضوء أخضر، لكنه يوقفك. ماذا تفعل؟",
+    "answers": [
+     "تمتثل للشرطي",
+     "تتبع الضوء الأخضر",
+     "تختار"
+    ],
+    "why": "إشارات العون ترجح على جميع الإشارات الأخرى."
+   }
+  },
+  {
+   "id": "agent-arm-up",
+   "theme": "signs",
+   "source": "D62",
+   "fr": {
+    "question": "L'agent lève un bras à la verticale. Cela signifie :",
+    "answers": [
+     "Attention, arrêt pour tous",
+     "Avancez",
+     "Tournez à droite"
+    ],
+    "why": "Bras levé = arrêt pour tous. Bras tendus à l'horizontale = arrêt pour ceux qui viennent couper leur direction."
+   },
+   "ar": {
+    "question": "يرفع الشرطي ذراعه عموديا. ماذا يعني ذلك؟",
+    "answers": [
+     "انتباه، توقف للجميع",
+     "تقدموا",
+     "انعطف يمينا"
+    ],
+    "why": "الذراع المرفوعة = توقف للجميع. الذراعان الممدودتان أفقيا = توقف للقادمين من الاتجاه المتقاطع معهما."
+   }
+  },
+  {
+   "id": "line-solid",
+   "theme": "signs",
+   "source": "D6",
+   "sign": "line_solid",
+   "fr": {
+    "question": "La ligne axiale est continue. Pouvez-vous la franchir pour dépasser ?",
+    "answers": [
+     "Non, jamais",
+     "Oui, si la voie est libre",
+     "Oui, à moto seulement"
+    ],
+    "why": "On ne franchit ni ne chevauche une ligne continue, à moto non plus."
+   },
+   "ar": {
+    "question": "الخط الأوسط متصل. هل يمكنك قطعه من أجل التجاوز؟",
+    "answers": [
+     "لا، أبدا",
+     "نعم، إذا كانت الطريق خالية",
+     "نعم، بالدراجة النارية فقط"
+    ],
+    "why": "يمنع قطع الخط المتصل أو السير فوقه، حتى بالدراجة النارية."
+   }
+  },
+  {
+   "id": "line-mixed",
+   "theme": "signs",
+   "source": "D6",
+   "sign": "line_mixed",
+   "fr": {
+    "question": "La ligne discontinue est de votre côté, la continue de l'autre. Vous pouvez :",
+    "answers": [
+     "Dépasser, en terminant avant la fin de la ligne discontinue",
+     "Ne jamais franchir ces lignes",
+     "Dépasser sans limite"
+    ],
+    "why": "C'est la ligne la plus proche de vous au début de la manœuvre qui compte."
+   },
+   "ar": {
+    "question": "الخط المتقطع من جهتك والمتصل من الجهة الأخرى. ماذا يمكنك؟",
+    "answers": [
+     "التجاوز شرط إنهائه قبل نهاية الخط المتقطع",
+     "لا يمكن قطع الخطين أبدا",
+     "التجاوز بدون حد"
+    ],
+    "why": "الخط الأقرب إليك عند بداية المناورة هو الذي يحسب."
+   }
+  },
+  {
+   "id": "prio-right",
+   "theme": "priority",
+   "source": "D36",
+   "fr": {
+    "question": "À une intersection sans panneau ni feu, qui passe en premier ?",
+    "answers": [
+     "Celui qui vient de droite",
+     "Celui qui vient de gauche",
+     "Le plus rapide"
+    ],
+    "why": "Sans signalisation, le conducteur qui vient de gauche cède le passage."
+   },
+   "ar": {
+    "question": "في تقاطع بدون علامة ولا ضوء، من يمر أولا؟",
+    "answers": [
+     "القادم من اليمين",
+     "القادم من اليسار",
+     "الأسرع"
+    ],
+    "why": "في غياب التشوير، القادم من اليسار يعطي الأسبقية."
+   }
+  },
+  {
+   "id": "prio-roundabout",
+   "theme": "priority",
+   "source": "D78",
+   "fr": {
+    "question": "Vous arrivez à un carrefour giratoire signalé. Vous cédez le passage :",
+    "answers": [
+     "Aux véhicules déjà sur l'anneau",
+     "Aux véhicules qui entrent après vous",
+     "À personne"
+    ],
+    "why": "On cède toujours à ceux qui circulent à l'intérieur, quel que soit le type de route que l'on quitte."
+   },
+   "ar": {
+    "question": "تصل إلى مدارة مشار إليها. لمن تعطي الأسبقية؟",
+    "answers": [
+     "للمركبات الموجودة داخل المدارة",
+     "للمركبات التي تدخل بعدك",
+     "لا أحد"
+    ],
+    "why": "تعطى الأسبقية دائما لمن يسير داخل المدارة، مهما كان صنف الطريق."
+   }
+  },
+  {
+   "id": "prio-roundabout-lane",
+   "theme": "priority",
+   "source": "D37",
+   "fr": {
+    "question": "Vous changez de voie dans un rond-point. Vous devez :",
+    "answers": [
+     "Le signaler et respecter les priorités",
+     "Changer vite, sans clignotant",
+     "Klaxonner"
+    ],
+    "why": "Chaque changement de voie dans l'anneau suit les règles de priorité et se signale."
+   },
+   "ar": {
+    "question": "تغير الممر داخل المدارة. ماذا يجب عليك؟",
+    "answers": [
+     "الإشارة إلى ذلك واحترام الأسبقية",
+     "التغيير بسرعة دون إشارة",
+     "استعمال المنبه"
+    ],
+    "why": "كل تغيير للممر داخل المدارة يخضع للأسبقية ويجب الإشارة إليه."
+   }
+  },
+  {
+   "id": "prio-emergency",
+   "theme": "priority",
+   "source": "D39",
+   "fr": {
+    "question": "Une ambulance arrive derrière vous, sirène en marche. Vous :",
+    "answers": [
+     "La laissez passer, en vous arrêtant si besoin",
+     "Accélérez devant elle",
+     "Gardez votre place, vous êtes prioritaire"
+    ],
+    "why": "On cède toujours le passage aux véhicules d'urgence qui utilisent leurs signaux spéciaux."
+   },
+   "ar": {
+    "question": "سيارة إسعاف خلفك تستعمل المنبه الخاص. ماذا تفعل؟",
+    "answers": [
+     "تفسح لها الطريق وتتوقف عند الحاجة",
+     "تسرع أمامها",
+     "تبقى في مكانك لأن لك الأسبقية"
+    ],
+    "why": "تعطى الأسبقية دائما لمركبات التدخل التي تستعمل إشاراتها الخاصة."
+   }
+  },
+  {
+   "id": "prio-pedestrian",
+   "theme": "priority",
+   "source": "D126",
+   "fr": {
+    "question": "Un piéton s'est engagé sur un passage piéton. Vous :",
+    "answers": [
+     "Le laissez passer",
+     "Le contournez par l'avant",
+     "Klaxonnez pour qu'il recule"
+    ],
+    "why": "Le piéton engagé a la priorité, et on ralentit toujours à l'approche du passage."
+   },
+   "ar": {
+    "question": "راجل بدأ عبور ممر الراجلين. ماذا تفعل؟",
+    "answers": [
+     "تتركه يمر",
+     "تمر من أمامه",
+     "تستعمل المنبه ليرجع"
+    ],
+    "why": "للراجل الذي بدأ العبور الأسبقية، ويجب تخفيف السرعة عند الاقتراب من الممر."
+   }
+  },
+  {
+   "id": "prio-left-turn",
+   "theme": "priority",
+   "source": "D35",
+   "fr": {
+    "question": "Vous tournez à gauche sur une route à double sens. Vous laissez passer :",
+    "answers": [
+     "Les véhicules qui viennent en face",
+     "Seulement les camions",
+     "Personne, si votre clignotant est mis"
+    ],
+    "why": "En quittant la chaussée, on coupe la route de ceux qui arrivent en face : ils passent d'abord."
+   },
+   "ar": {
+    "question": "تنعطف يسارا في طريق ذات اتجاهين. لمن تترك المرور؟",
+    "answers": [
+     "للمركبات القادمة من الجهة المعاكسة",
+     "للشاحنات فقط",
+     "لا أحد إذا أشعلت الضوء الوامض"
+    ],
+    "why": "عند مغادرة الطريق تقطع مسار القادمين من الأمام، لذلك يمرون أولا."
+   }
+  },
+  {
+   "id": "prio-block",
+   "theme": "priority",
+   "source": "D5",
+   "fr": {
+    "question": "Le trafic est arrêté après l'intersection. Vous :",
+    "answers": [
+     "Attendez avant de vous engager",
+     "Entrez et attendez au milieu",
+     "Passez sur le trottoir"
+    ],
+    "why": "Il est interdit de s'engager si l'on risque de bloquer les autres voies."
+   },
+   "ar": {
+    "question": "حركة السير متوقفة بعد التقاطع. ماذا تفعل؟",
+    "answers": [
+     "تنتظر قبل الدخول",
+     "تدخل وتنتظر في الوسط",
+     "تمر فوق الرصيف"
+    ],
+    "why": "يمنع دخول التقاطع إذا كنت ستعرقل الممرات الأخرى."
+   }
+  },
+  {
+   "id": "prio-convoy",
+   "theme": "priority",
+   "source": "D93",
+   "fr": {
+    "question": "Un convoi funèbre traverse votre route. Vous :",
+    "answers": [
+     "Attendez la fin du convoi",
+     "Passez entre deux voitures",
+     "Passez à moto, c'est assez étroit"
+    ],
+    "why": "Il est interdit de couper un convoi funèbre, un cortège ou une colonne militaire."
+   },
+   "ar": {
+    "question": "موكب جنازة يعبر طريقك. ماذا تفعل؟",
+    "answers": [
+     "تنتظر نهاية الموكب",
+     "تمر بين سيارتين",
+     "تمر بالدراجة لأنها ضيقة"
+    ],
+    "why": "يمنع قطع موكب جنازة أو موكب سائر أو صف عسكري."
+   }
+  },
+  {
+   "id": "prio-tram",
+   "theme": "priority",
+   "source": "D102",
+   "fr": {
+    "question": "Un tramway sans plate-forme réservée est à l'arrêt et des passagers descendent de votre côté. Vous :",
+    "answers": [
+     "Attendez derrière",
+     "Le dépassez vite",
+     "Le dépassez en klaxonnant"
+    ],
+    "why": "Dépasser un tramway arrêté est interdit du côté où les passagers montent ou descendent."
+   },
+   "ar": {
+    "question": "طرامواي بدون مسار خاص متوقف وركاب ينزلون من جهتك. ماذا تفعل؟",
+    "answers": [
+     "تنتظر خلفه",
+     "تتجاوزه بسرعة",
+     "تتجاوزه مع استعمال المنبه"
+    ],
+    "why": "يمنع تجاوز طرامواي متوقف من الجهة التي يصعد أو ينزل منها الركاب."
+   }
+  },
+  {
+   "id": "prio-mountain",
+   "theme": "priority",
+   "source": "D26",
+   "fr": {
+    "question": "Sur une route de montagne étroite, le croisement est difficile. Qui s'arrête en premier ?",
+    "answers": [
+     "Celui qui descend",
+     "Celui qui monte",
+     "Le plus petit"
+    ],
+    "why": "Repartir en montée est plus dur : c'est donc celui qui descend qui s'arrête."
+   },
+   "ar": {
+    "question": "في طريق جبلية ضيقة يصعب التقابل. من يتوقف أولا؟",
+    "answers": [
+     "الذي ينزل",
+     "الذي يصعد",
+     "الأصغر حجما"
+    ],
+    "why": "الانطلاق في الصعود أصعب، لذلك يتوقف من ينزل."
+   }
+  },
+  {
+   "id": "speed-town",
+   "theme": "speed",
+   "source": "D15",
+   "fr": {
+    "question": "À moto, quelle est la vitesse maximale en agglomération, sauf indication contraire ?",
+    "answers": [
+     "60 km/h",
+     "50 km/h",
+     "80 km/h",
+     "40 km/h"
+    ],
+    "why": "60 km/h en agglomération. La limite peut être relevée à 80 sur certaines voies, par arrêté."
+   },
+   "ar": {
+    "question": "ما هي السرعة القصوى للدراجة النارية داخل المدينة، ما لم يشر إلى غير ذلك؟",
+    "answers": [
+     "60 كلم/س",
+     "50 كلم/س",
+     "80 كلم/س",
+     "40 كلم/س"
+    ],
+    "why": "60 كلم/س داخل التجمعات العمرانية. يمكن رفعها إلى 80 في بعض الطرق بقرار."
+   }
+  },
+  {
+   "id": "speed-road",
+   "theme": "speed",
+   "source": "D17",
+   "fr": {
+    "question": "Permis confirmé, à moto, hors agglomération et hors autoroute, la vitesse maximale est de :",
+    "answers": [
+     "100 km/h",
+     "120 km/h",
+     "90 km/h",
+     "80 km/h"
+    ],
+    "why": "100 km/h pour les motocycles hors agglomération."
+   },
+   "ar": {
+    "question": "برخصة نهائية وخارج المدينة والطريق السيار، السرعة القصوى للدراجة النارية هي:",
+    "answers": [
+     "100 كلم/س",
+     "120 كلم/س",
+     "90 كلم/س",
+     "80 كلم/س"
+    ],
+    "why": "100 كلم/س للدراجات النارية خارج التجمعات العمرانية."
+   }
+  },
+  {
+   "id": "speed-motorway",
+   "theme": "speed",
+   "source": "D18",
+   "fr": {
+    "question": "Permis confirmé, à moto sur autoroute, la vitesse maximale est de :",
+    "answers": [
+     "120 km/h",
+     "130 km/h",
+     "100 km/h",
+     "140 km/h"
+    ],
+    "why": "120 km/h pour les motocycles, et au moins 60 km/h en circulation normale."
+   },
+   "ar": {
+    "question": "برخصة نهائية وعلى الطريق السيار، السرعة القصوى للدراجة النارية هي:",
+    "answers": [
+     "120 كلم/س",
+     "130 كلم/س",
+     "100 كلم/س",
+     "140 كلم/س"
+    ],
+    "why": "120 كلم/س للدراجات النارية، و60 كلم/س على الأقل في السير العادي."
+   }
+  },
+  {
+   "id": "speed-probation",
+   "theme": "speed",
+   "source": "D16",
+   "fr": {
+    "question": "Pendant la période probatoire, vous ne dépassez jamais :",
+    "answers": [
+     "90 km/h",
+     "100 km/h",
+     "120 km/h",
+     "80 km/h"
+    ],
+    "why": "90 km/h au maximum pendant la période probatoire, même sur autoroute."
+   },
+   "ar": {
+    "question": "خلال الفترة الاختبارية، لا تتجاوز أبدا:",
+    "answers": [
+     "90 كلم/س",
+     "100 كلم/س",
+     "120 كلم/س",
+     "80 كلم/س"
+    ],
+    "why": "90 كلم/س كحد أقصى خلال الفترة الاختبارية، حتى في الطريق السيار."
+   }
+  },
+  {
+   "id": "speed-moped",
+   "theme": "speed",
+   "source": "D19",
+   "fr": {
+    "question": "Un cyclomoteur (50 cm³) en ville est limité à :",
+    "answers": [
+     "40 km/h",
+     "60 km/h",
+     "50 km/h",
+     "30 km/h"
+    ],
+    "why": "40 km/h en agglomération et 60 km/h en dehors pour les cyclomoteurs."
+   },
+   "ar": {
+    "question": "السرعة القصوى لدراجة بمحرك (50 سم³) داخل المدينة هي:",
+    "answers": [
+     "40 كلم/س",
+     "60 كلم/س",
+     "50 كلم/س",
+     "30 كلم/س"
+    ],
+    "why": "40 كلم/س داخل التجمعات العمرانية و60 كلم/س خارجها للدراجات بمحرك."
+   }
+  },
+  {
+   "id": "speed-gravel",
+   "theme": "speed",
+   "source": "D23",
+   "fr": {
+    "question": "Sur une route couverte de gravier, la vitesse est limitée à :",
+    "answers": [
+     "30 km/h",
+     "60 km/h",
+     "50 km/h"
+    ],
+    "why": "30 km/h sur le gravier et dans les zones résidentielles signalées."
+   },
+   "ar": {
+    "question": "في طريق مغطاة بالحصى، السرعة محددة في:",
+    "answers": [
+     "30 كلم/س",
+     "60 كلم/س",
+     "50 كلم/س"
+    ],
+    "why": "30 كلم/س في الطرق المغطاة بالحصى وفي المناطق السكنية المشار إليها."
+   }
+  },
+  {
+   "id": "speed-group",
+   "theme": "speed",
+   "source": "D13",
+   "fr": {
+    "question": "Vous dépassez un groupe de piétons en marche. Votre vitesse est de :",
+    "answers": [
+     "30 km/h au plus",
+     "60 km/h au plus",
+     "Celle de la route"
+    ],
+    "why": "30 km/h pour croiser ou dépasser un groupe de piétons en marche."
+   },
+   "ar": {
+    "question": "تتجاوز مجموعة من الراجلين أثناء السير. ما هي سرعتك؟",
+    "answers": [
+     "30 كلم/س على الأكثر",
+     "60 كلم/س على الأكثر",
+     "سرعة الطريق"
+    ],
+    "why": "30 كلم/س عند ملاقاة أو تجاوز مجموعة من الراجلين."
+   }
+  },
+  {
+   "id": "speed-adapt",
+   "theme": "speed",
+   "source": "D11",
+   "fr": {
+    "question": "La limite est de 100 km/h mais la route est glissante. Vous roulez :",
+    "answers": [
+     "Moins vite, selon les conditions",
+     "À 100 km/h, c'est autorisé",
+     "À 110 km/h pour garder l'équilibre"
+    ],
+    "why": "La limite est un maximum, pas un objectif : la vitesse s'adapte toujours aux circonstances."
+   },
+   "ar": {
+    "question": "السرعة القصوى 100 كلم/س لكن الطريق زلقة. كيف تسير؟",
+    "answers": [
+     "أبطأ، حسب الظروف",
+     "100 كلم/س لأنها مسموحة",
+     "110 كلم/س للحفاظ على التوازن"
+    ],
+    "why": "الحد المسموح هو أقصى سرعة وليس هدفا: يجب ملاءمة السرعة مع الظروف."
+   }
+  },
+  {
+   "id": "speed-tolerance",
+   "theme": "speed",
+   "source": "L195",
+   "fr": {
+    "question": "Un radar vous mesure à 65 km/h là où la limite est de 60. Selon la loi :",
+    "answers": [
+     "L'excès n'est pas retenu, il est dans la marge",
+     "Vous perdez 2 points",
+     "Vous perdez 4 points"
+    ],
+    "why": "La loi prévoit une marge de 10 %, plafonnée à 7 km/h. À 60, elle va donc jusqu'à 66 km/h."
+   },
+   "ar": {
+    "question": "سجل الرادار 65 كلم/س والحد هو 60. حسب القانون:",
+    "answers": [
+     "لا تحتسب المخالفة لأنها ضمن الهامش",
+     "تفقد نقطتين",
+     "تفقد 4 نقط"
+    ],
+    "why": "يمنح القانون هامشا بنسبة 10% لا يتجاوز 7 كلم/س. عند 60 يصل إلى 66 كلم/س."
+   }
+  },
+  {
+   "id": "dist-reaction",
+   "theme": "speed",
+   "source": "G17",
+   "fr": {
+    "question": "À 50 km/h, quelle distance parcourez-vous en une seconde, environ ?",
+    "answers": [
+     "15 mètres",
+     "5 mètres",
+     "30 mètres",
+     "50 mètres"
+    ],
+    "why": "Dizaines de la vitesse × 3 : 5 × 3 = 15 m. C'est la distance faite avant même de freiner."
+   },
+   "ar": {
+    "question": "بسرعة 50 كلم/س، كم تقطع تقريبا في ثانية واحدة؟",
+    "answers": [
+     "15 مترا",
+     "5 أمتار",
+     "30 مترا",
+     "50 مترا"
+    ],
+    "why": "رقم العشرات × 3: 5 × 3 = 15 مترا. هذه المسافة تقطعها قبل بدء الحصر."
+   }
+  },
+  {
+   "id": "dist-two-seconds",
+   "theme": "speed",
+   "source": "G17",
+   "fr": {
+    "question": "L'intervalle minimal avec le véhicule de devant est de :",
+    "answers": [
+     "2 secondes",
+     "Une demi-seconde",
+     "10 secondes"
+    ],
+    "why": "2 secondes, soit environ 30 m à 50 km/h. Plus sur route mouillée."
+   },
+   "ar": {
+    "question": "المسافة الزمنية الدنيا مع المركبة التي أمامك هي:",
+    "answers": [
+     "ثانيتان",
+     "نصف ثانية",
+     "10 ثوان"
+    ],
+    "why": "ثانيتان، أي حوالي 30 مترا بسرعة 50 كلم/س. وأكثر في الطريق المبللة."
+   }
+  },
+  {
+   "id": "dist-50",
+   "theme": "speed",
+   "source": "G17",
+   "fr": {
+    "question": "La distance d'arrêt à 50 km/h sur sol sec est d'environ :",
+    "answers": [
+     "25 mètres",
+     "10 mètres",
+     "50 mètres",
+     "100 mètres"
+    ],
+    "why": "Dizaines × dizaines : 5 × 5 = 25 m."
+   },
+   "ar": {
+    "question": "مسافة الوقوف بسرعة 50 كلم/س على طريق جافة هي تقريبا:",
+    "answers": [
+     "25 مترا",
+     "10 أمتار",
+     "50 مترا",
+     "100 متر"
+    ],
+    "why": "رقم العشرات × نفسه: 5 × 5 = 25 مترا."
+   }
+  },
+  {
+   "id": "dist-double",
+   "theme": "speed",
+   "source": "G07",
+   "fr": {
+    "question": "Votre vitesse double. La distance de freinage est multipliée par :",
+    "answers": [
+     "4",
+     "2",
+     "3"
+    ],
+    "why": "L'énergie augmente avec le carré de la vitesse : 2 × 2 = 4."
+   },
+   "ar": {
+    "question": "تضاعفت سرعتك مرتين. بكم تتضاعف مسافة الحصر؟",
+    "answers": [
+     "4",
+     "2",
+     "3"
+    ],
+    "why": "تزداد الطاقة مع مربع السرعة: 2 × 2 = 4."
+   }
+  },
+  {
+   "id": "dist-bend",
+   "theme": "speed",
+   "source": "G18",
+   "fr": {
+    "question": "En virage, par rapport à une ligne droite, la distance d'arrêt :",
+    "answers": [
+     "Augmente d'au moins la moitié",
+     "Ne change pas",
+     "Diminue"
+    ],
+    "why": "En virage les pneus tiennent déjà la trajectoire : il faut compter 50 à 75 % de plus. On freine donc avant."
+   },
+   "ar": {
+    "question": "في المنعرج، مقارنة بالطريق المستقيم، مسافة الوقوف:",
+    "answers": [
+     "تزيد بالنصف على الأقل",
+     "لا تتغير",
+     "تنقص"
+    ],
+    "why": "في المنعرج تعمل العجلات على حفظ المسار: يجب إضافة 50 إلى 75%. لذلك نحصر قبل المنعرج."
+   }
+  },
+  {
+   "id": "dist-increase",
+   "theme": "speed",
+   "source": "D10",
+   "fr": {
+    "question": "Quand devez-vous augmenter la distance de sécurité ?",
+    "answers": [
+     "Route en mauvais état, mauvaise visibilité ou fatigue",
+     "Seulement la nuit",
+     "Seulement derrière un camion"
+    ],
+    "why": "Le décret cite l'état de la route, la visibilité, la vitesse, la longueur du trajet et la fatigue."
+   },
+   "ar": {
+    "question": "متى يجب زيادة مسافة الأمان؟",
+    "answers": [
+     "عند سوء حالة الطريق أو الرؤية أو التعب",
+     "في الليل فقط",
+     "خلف الشاحنات فقط"
+    ],
+    "why": "يذكر المرسوم حالة الطريق والرؤية والسرعة وطول المسافة والتعب."
+   }
+  },
+  {
+   "id": "over-side",
+   "theme": "maneuver",
+   "source": "D24",
+   "fr": {
+    "question": "En règle générale, on dépasse :",
+    "answers": [
+     "Par la gauche",
+     "Par la droite",
+     "Du côté le plus libre"
+    ],
+    "why": "On croise à droite et on dépasse à gauche."
+   },
+   "ar": {
+    "question": "كقاعدة عامة، يتم التجاوز:",
+    "answers": [
+     "من اليسار",
+     "من اليمين",
+     "من الجهة الأكثر فراغا"
+    ],
+    "why": "التقابل من اليمين والتجاوز من اليسار."
+   }
+  },
+  {
+   "id": "over-right",
+   "theme": "maneuver",
+   "source": "D28",
+   "fr": {
+    "question": "Quand pouvez-vous dépasser un véhicule par la droite ?",
+    "answers": [
+     "Quand il a signalé qu'il tourne à gauche",
+     "Quand il roule trop lentement",
+     "Jamais, même s'il tourne à gauche"
+    ],
+    "why": "C'est permis si le véhicule à dépasser a signalé qu'il allait tourner à gauche."
+   },
+   "ar": {
+    "question": "متى يمكنك تجاوز مركبة من اليمين؟",
+    "answers": [
+     "عندما يشير سائقها إلى أنه سينعطف يسارا",
+     "عندما تسير ببطء شديد",
+     "أبدا، حتى لو كانت ستنعطف يسارا"
+    ],
+    "why": "يسمح بذلك إذا أشار سائق المركبة إلى أنه سينعطف يسارا."
+   }
+  },
+  {
+   "id": "over-gap",
+   "theme": "maneuver",
+   "source": "D27",
+   "fr": {
+    "question": "Le décret impose, pour dépasser un cycliste ou un piéton, un écart latéral d'au moins :",
+    "answers": [
+     "1 mètre",
+     "50 centimètres",
+     "3 mètres"
+    ],
+    "why": "1 mètre au minimum selon le décret. Le guide officiel conseille de laisser 1,50 m."
+   },
+   "ar": {
+    "question": "يفرض المرسوم عند تجاوز دراجة أو راجل ترك مسافة جانبية لا تقل عن:",
+    "answers": [
+     "متر واحد",
+     "50 سنتمترا",
+     "3 أمتار"
+    ],
+    "why": "متر واحد كحد أدنى حسب المرسوم. وينصح الدليل الرسمي بترك 1,50 متر."
+   }
+  },
+  {
+   "id": "over-bend",
+   "theme": "maneuver",
+   "source": "D29",
+   "fr": {
+    "question": "Vous suivez une voiture à l'approche d'un virage sans visibilité, sur une route à double sens de deux voies. Vous :",
+    "answers": [
+     "Restez derrière",
+     "Dépassez, la moto est étroite",
+     "Dépassez en klaxonnant"
+    ],
+    "why": "Sans visibilité suffisante, en virage ou en haut d'une côte, le dépassement d'une voiture est interdit."
+   },
+   "ar": {
+    "question": "تسير خلف سيارة قرب منعرج بدون رؤية في طريق ذات اتجاهين وممرين. ماذا تفعل؟",
+    "answers": [
+     "تبقى خلفها",
+     "تتجاوز لأن الدراجة ضيقة",
+     "تتجاوز مع استعمال المنبه"
+    ],
+    "why": "عند عدم كفاية الرؤية، في منعرج أو قمة مرتفع، يمنع تجاوز السيارة."
+   }
+  },
+  {
+   "id": "over-crossing",
+   "theme": "maneuver",
+   "source": "D127",
+   "fr": {
+    "question": "Une voiture ralentit devant un passage piéton. Vous :",
+    "answers": [
+     "Ne la dépassez pas",
+     "La dépassez par la gauche",
+     "La dépassez par la droite"
+    ],
+    "why": "Aucun dépassement à l'approche d'un passage piéton : elle peut vous cacher quelqu'un."
+   },
+   "ar": {
+    "question": "سيارة تخفف السرعة أمام ممر الراجلين. ماذا تفعل؟",
+    "answers": [
+     "لا تتجاوزها",
+     "تتجاوزها من اليسار",
+     "تتجاوزها من اليمين"
+    ],
+    "why": "يمنع التجاوز عند الاقتراب من ممر الراجلين: قد تحجب عنك راجلا."
+   }
+  },
+  {
+   "id": "over-being",
+   "theme": "maneuver",
+   "source": "D32",
+   "fr": {
+    "question": "Un véhicule commence à vous dépasser. Vous :",
+    "answers": [
+     "Serrez à droite sans accélérer",
+     "Accélérez",
+     "Vous placez au milieu"
+    ],
+    "why": "On facilite le dépassement : à droite, sans accélérer."
+   },
+   "ar": {
+    "question": "مركبة بدأت في تجاوزك. ماذا تفعل؟",
+    "answers": [
+     "تنحاز إلى اليمين دون زيادة السرعة",
+     "تزيد السرعة",
+     "تتموضع في الوسط"
+    ],
+    "why": "يجب تسهيل التجاوز: الانحياز إلى اليمين وعدم الإسراع."
+   }
+  },
+  {
+   "id": "over-before",
+   "theme": "maneuver",
+   "source": "D27",
+   "fr": {
+    "question": "Avant de dépasser, vous vérifiez d'abord :",
+    "answers": [
+     "Que personne n'a commencé à vous dépasser et que la voie en face est libre",
+     "Que votre phare est propre",
+     "Que le véhicule devant est plus petit"
+    ],
+    "why": "Il faut pouvoir se rabattre, dépasser vite, et ne pas être soi-même en train d'être dépassé."
+   },
+   "ar": {
+    "question": "قبل التجاوز، تتأكد أولا من:",
+    "answers": [
+     "أن لا أحد بدأ في تجاوزك وأن الطريق المقابلة خالية",
+     "نظافة المصباح",
+     "أن المركبة التي أمامك أصغر"
+    ],
+    "why": "يجب أن تستطيع العودة إلى مكانك والتجاوز بسرعة، وألا يكون أحد يتجاوزك."
+   }
+  },
+  {
+   "id": "over-points",
+   "theme": "maneuver",
+   "source": "L99",
+   "fr": {
+    "question": "Un dépassement interdit vous coûte :",
+    "answers": [
+     "4 points",
+     "1 point",
+     "2 points",
+     "6 points"
+    ],
+    "why": "Le dépassement irrégulier retire 4 points."
+   },
+   "ar": {
+    "question": "التجاوز غير القانوني يكلفك:",
+    "answers": [
+     "4 نقط",
+     "نقطة واحدة",
+     "نقطتين",
+     "6 نقط"
+    ],
+    "why": "التجاوز غير القانوني يخصم 4 نقط."
+   }
+  },
+  {
+   "id": "turn-right",
+   "theme": "maneuver",
+   "source": "D35",
+   "fr": {
+    "question": "Pour tourner à droite, vous vous placez :",
+    "answers": [
+     "Au bord droit de la chaussée",
+     "Au milieu de la route",
+     "À gauche"
+    ],
+    "why": "On serre à droite pour tourner à droite, sans surprendre ceux qui suivent."
+   },
+   "ar": {
+    "question": "للانعطاف يمينا، أين تتموضع؟",
+    "answers": [
+     "قرب الحافة اليمنى للطريق",
+     "وسط الطريق",
+     "على اليسار"
+    ],
+    "why": "تنحاز إلى اليمين للانعطاف يمينا دون مفاجأة من خلفك."
+   }
+  },
+  {
+   "id": "signal-early",
+   "theme": "maneuver",
+   "source": "G15",
+   "fr": {
+    "question": "Le clignotant se met :",
+    "answers": [
+     "Au moins 2 secondes avant la manœuvre",
+     "Pendant la manœuvre",
+     "Seulement si l'on voit quelqu'un"
+    ],
+    "why": "Les autres ont besoin d'au moins 2 secondes pour comprendre et réagir."
+   },
+   "ar": {
+    "question": "يشعل الضوء الوامض:",
+    "answers": [
+     "ثانيتين على الأقل قبل المناورة",
+     "أثناء المناورة",
+     "فقط إذا رأيت أحدا"
+    ],
+    "why": "يحتاج الآخرون إلى ثانيتين على الأقل للفهم ورد الفعل."
+   }
+  },
+  {
+   "id": "signal-arm",
+   "theme": "maneuver",
+   "source": "D42",
+   "fr": {
+    "question": "Votre clignotant est en panne. Pour tourner, vous :",
+    "answers": [
+     "Tendez le bras dans la direction voulue",
+     "Klaxonnez deux fois",
+     "Ne signalez rien"
+    ],
+    "why": "En cas de panne : bras tendu dans la direction, ou mouvement du bras de haut en bas pour ralentir."
+   },
+   "ar": {
+    "question": "الضوء الوامض معطل. للانعطاف:",
+    "answers": [
+     "تمد ذراعك في الاتجاه المطلوب",
+     "تستعمل المنبه مرتين",
+     "لا تشير إلى شيء"
+    ],
+    "why": "عند العطب: تمد الذراع في الاتجاه، أو تحركها من الأعلى إلى الأسفل لتخفيف السرعة."
+   }
+  },
+  {
+   "id": "horn-town",
+   "theme": "maneuver",
+   "source": "D43",
+   "fr": {
+    "question": "En agglomération, le klaxon sert :",
+    "answers": [
+     "En cas de danger imminent",
+     "À saluer",
+     "À presser le véhicule de devant"
+    ],
+    "why": "Il est interdit, sauf en cas de danger imminent."
+   },
+   "ar": {
+    "question": "داخل المدينة، يستعمل المنبه الصوتي:",
+    "answers": [
+     "عند خطر وشيك",
+     "للتحية",
+     "لاستعجال المركبة التي أمامك"
+    ],
+    "why": "يمنع استعماله إلا عند خطر وشيك."
+   }
+  },
+  {
+   "id": "blind-spot",
+   "theme": "maneuver",
+   "source": "G03",
+   "fr": {
+    "question": "Vos rétroviseurs sont vides. Avant de changer de voie, vous :",
+    "answers": [
+     "Tournez la tête pour contrôler l'angle mort",
+     "Changez tout de suite",
+     "Freinez fort"
+    ],
+    "why": "Une zone derrière vous n'apparaît dans aucun rétroviseur et peut cacher une voiture."
+   },
+   "ar": {
+    "question": "المرآتان خاليتان. قبل تغيير الممر:",
+    "answers": [
+     "تدير رأسك لمراقبة الزاوية الميتة",
+     "تغير الممر فورا",
+     "تحصر بقوة"
+    ],
+    "why": "توجد خلفك منطقة لا تظهر في المرايا وقد تخفي سيارة."
+   }
+  },
+  {
+   "id": "park-distance",
+   "theme": "maneuver",
+   "source": "D48",
+   "fr": {
+    "question": "En ville, à quelle distance minimale d'une intersection avec panneaux ou feux pouvez-vous stationner ?",
+    "answers": [
+     "12 mètres",
+     "2 mètres",
+     "5 mètres"
+    ],
+    "why": "12 m si l'intersection est signalée, 5 m si elle ne l'est pas."
+   },
+   "ar": {
+    "question": "داخل المدينة، ما هي المسافة الدنيا للتوقف عن تقاطع به تشوير؟",
+    "answers": [
+     "12 مترا",
+     "متران",
+     "5 أمتار"
+    ],
+    "why": "12 مترا إذا كان التقاطع مشورا، و5 أمتار إذا لم يكن كذلك."
+   }
+  },
+  {
+   "id": "park-sidewalk",
+   "theme": "maneuver",
+   "source": "D46",
+   "fr": {
+    "question": "Garer sa moto sur un trottoir réservé aux piétons est :",
+    "answers": [
+     "Un stationnement gênant",
+     "Toujours permis à moto",
+     "Permis moins de 10 minutes"
+    ],
+    "why": "Le décret classe l'arrêt sur les trottoirs comme gênant, sans exception pour les motos."
+   },
+   "ar": {
+    "question": "إيقاف الدراجة فوق رصيف مخصص للراجلين:",
+    "answers": [
+     "وقوف مضايق",
+     "مسموح دائما للدراجات",
+     "مسموح لأقل من 10 دقائق"
+    ],
+    "why": "يعتبر المرسوم الوقوف على الرصيف مضايقا، دون استثناء الدراجات النارية."
+   }
+  },
+  {
+   "id": "helmet-who",
+   "theme": "rider",
+   "source": "D110",
+   "fr": {
+    "question": "À moto, qui doit porter un casque homologué et attaché ?",
+    "answers": [
+     "Le conducteur et le passager",
+     "Le conducteur seulement",
+     "Le passager seulement"
+    ],
+    "why": "Le casque attaché et homologué est obligatoire pour les deux, en ville comme sur route."
+   },
+   "ar": {
+    "question": "من يجب أن يرتدي خوذة معتمدة ومربوطة على الدراجة النارية؟",
+    "answers": [
+     "السائق والراكب",
+     "السائق فقط",
+     "الراكب فقط"
+    ],
+    "why": "الخوذة المعتمدة والمربوطة إجبارية للاثنين، داخل المدينة وخارجها."
+   }
+  },
+  {
+   "id": "helmet-points",
+   "theme": "rider",
+   "source": "L99",
+   "fr": {
+    "question": "Rouler à moto sans casque homologué retire :",
+    "answers": [
+     "2 points",
+     "Aucun point",
+     "6 points",
+     "4 points"
+    ],
+    "why": "2 points, en plus de l'amende."
+   },
+   "ar": {
+    "question": "السياقة بدون خوذة معتمدة تخصم:",
+    "answers": [
+     "نقطتين",
+     "لا شيء",
+     "6 نقط",
+     "4 نقط"
+    ],
+    "why": "نقطتان، بالإضافة إلى الغرامة."
+   }
+  },
+  {
+   "id": "helmet-shock",
+   "theme": "rider",
+   "source": "G02",
+   "fr": {
+    "question": "Votre casque a subi un choc violent. Vous :",
+    "answers": [
+     "Le remplacez",
+     "Continuez s'il n'est pas fendu",
+     "Le recollez"
+    ],
+    "why": "Un choc ou un perçage peut réduire sa résistance sans que cela se voie."
+   },
+   "ar": {
+    "question": "تعرضت خوذتك لصدمة قوية. ماذا تفعل؟",
+    "answers": [
+     "تستبدلها",
+     "تواصل استعمالها إذا لم تنكسر",
+     "تلصقها"
+    ],
+    "why": "الصدمة أو الثقب قد يضعف مقاومتها دون أن يظهر ذلك."
+   }
+  },
+  {
+   "id": "helmet-fit",
+   "theme": "rider",
+   "source": "G02",
+   "fr": {
+    "question": "Un casque bien ajusté :",
+    "answers": [
+     "Ne bouge pas autour de la tête, jugulaire serrée",
+     "Tourne facilement",
+     "Se porte sans l'attacher en ville"
+    ],
+    "why": "S'il bouge ou si la jugulaire glisse devant le menton, il peut partir au premier choc."
+   },
+   "ar": {
+    "question": "الخوذة المناسبة:",
+    "answers": [
+     "لا تتحرك حول الرأس ورباطها مشدود",
+     "تدور بسهولة",
+     "ترتدى دون ربطها داخل المدينة"
+    ],
+    "why": "إذا كانت تتحرك أو ينزلق رباطها أمام الذقن فقد تسقط عند أول صدمة."
+   }
+  },
+  {
+   "id": "gear",
+   "theme": "rider",
+   "source": "G02",
+   "fr": {
+    "question": "En plus du casque, le guide officiel insiste sur :",
+    "answers": [
+     "Les gants, le blouson et la protection dorsale",
+     "Les lunettes de soleil",
+     "Les chaussures ouvertes"
+    ],
+    "why": "Les vêtements doivent résister au choc et au frottement."
+   },
+   "ar": {
+    "question": "بالإضافة إلى الخوذة، يؤكد الدليل الرسمي على:",
+    "answers": [
+     "القفازات والسترة وحماية الظهر",
+     "النظارات الشمسية",
+     "الأحذية المفتوحة"
+    ],
+    "why": "يجب أن تقاوم الملابس الصدمات والاحتكاك."
+   }
+  },
+  {
+   "id": "passenger-seat",
+   "theme": "rider",
+   "source": "D113",
+   "fr": {
+    "question": "Pour transporter un passager, la moto doit avoir :",
+    "answers": [
+     "Une selle double ou un second siège",
+     "Un top case",
+     "Un moteur de plus de 250 cm³"
+    ],
+    "why": "Le passager n'est permis que si le véhicule est aménagé pour cela."
+   },
+   "ar": {
+    "question": "لنقل راكب، يجب أن تتوفر الدراجة على:",
+    "answers": [
+     "مقعد مزدوج أو مقعد ثان",
+     "صندوق خلفي",
+     "محرك يفوق 250 سم³"
+    ],
+    "why": "لا يسمح بنقل راكب إلا إذا كانت المركبة مهيأة لذلك."
+   }
+  },
+  {
+   "id": "passenger-lean",
+   "theme": "rider",
+   "source": "G03",
+   "fr": {
+    "question": "Dans un virage, le passager doit :",
+    "answers": [
+     "Suivre le mouvement du conducteur",
+     "Se redresser à l'opposé",
+     "Poser un pied"
+    ],
+    "why": "S'il résiste à l'inclinaison, il déséquilibre la moto."
+   },
+   "ar": {
+    "question": "في المنعرج، يجب على الراكب:",
+    "answers": [
+     "اتباع حركة السائق",
+     "الاستقامة في الجهة المعاكسة",
+     "وضع رجله على الأرض"
+    ],
+    "why": "إذا قاوم الميلان فإنه يخل بتوازن الدراجة."
+   }
+  },
+  {
+   "id": "two-hands",
+   "theme": "rider",
+   "source": "D111",
+   "fr": {
+    "question": "À moto, vous lâchez le guidon d'une main :",
+    "answers": [
+     "Seulement pour signaler un changement de direction",
+     "Pour répondre au téléphone",
+     "Dès que la route est droite"
+    ],
+    "why": "On tient le guidon des deux mains, sauf pour indiquer un changement de direction du bras."
+   },
+   "ar": {
+    "question": "متى ترفع يدا واحدة عن المقود؟",
+    "answers": [
+     "فقط للإشارة إلى تغيير الاتجاه",
+     "للرد على الهاتف",
+     "عندما تكون الطريق مستقيمة"
+    ],
+    "why": "يمسك المقود باليدين معا، إلا للإشارة بالذراع إلى تغيير الاتجاه."
+   }
+  },
+  {
+   "id": "side-by-side",
+   "theme": "rider",
+   "source": "D111",
+   "fr": {
+    "question": "Deux motards roulent sur une route à double sens. Ils roulent :",
+    "answers": [
+     "L'un derrière l'autre",
+     "Côte à côte",
+     "Comme ils veulent"
+    ],
+    "why": "Rouler de front est interdit sur une route à double sens."
+   },
+   "ar": {
+    "question": "دراجان يسيران في طريق ذات اتجاهين. كيف يسيران؟",
+    "answers": [
+     "الواحد خلف الآخر",
+     "جنبا إلى جنب",
+     "كما يريدان"
+    ],
+    "why": "يمنع السير جنبا إلى جنب في طريق ذات اتجاهين."
+   }
+  },
+  {
+   "id": "load",
+   "theme": "rider",
+   "source": "D113",
+   "fr": {
+    "question": "Un objet transporté à moto doit :",
+    "answers": [
+     "Être solidement attaché et ne pas dépasser en largeur",
+     "Être tenu par le passager",
+     "Cacher le feu arrière si besoin"
+    ],
+    "why": "Il ne doit pas dépasser la largeur de la moto. À l'arrière : 60 cm au plus, sans cacher les feux."
+   },
+   "ar": {
+    "question": "الشيء المنقول على الدراجة يجب أن:",
+    "answers": [
+     "يكون مثبتا جيدا ولا يتجاوز عرض الدراجة",
+     "يمسكه الراكب",
+     "يحجب الضوء الخلفي عند الحاجة"
+    ],
+    "why": "لا يتجاوز عرض الدراجة. ومن الخلف 60 سم على الأكثر دون حجب الأضواء."
+   }
+  },
+  {
+   "id": "look-far",
+   "theme": "rider",
+   "source": "G14",
+   "fr": {
+    "question": "En roulant, jusqu'où portez-vous le regard ?",
+    "answers": [
+     "Le plus loin possible, 10 secondes devant au moins",
+     "Sur la roue avant",
+     "Toujours sur le véhicule de devant"
+    ],
+    "why": "Regarder loin permet d'anticiper. Fixer un seul point attire la moto vers lui."
+   },
+   "ar": {
+    "question": "أثناء السياقة، إلى أين توجه نظرك؟",
+    "answers": [
+     "أبعد ما يمكن، 10 ثوان على الأقل إلى الأمام",
+     "إلى العجلة الأمامية",
+     "دائما إلى المركبة التي أمامك"
+    ],
+    "why": "النظر بعيدا يسمح بالاستباق. وتثبيته في نقطة واحدة يجذب الدراجة نحوها."
+   }
+  },
+  {
+   "id": "lane-position",
+   "theme": "rider",
+   "source": "G01",
+   "fr": {
+    "question": "Selon le guide officiel, la moto se place de préférence :",
+    "answers": [
+     "Au milieu de sa voie",
+     "Collée au bord droit",
+     "Sur la ligne axiale"
+    ],
+    "why": "Au milieu, on est mieux vu et on garde de l'espace des deux côtés."
+   },
+   "ar": {
+    "question": "حسب الدليل الرسمي، يفضل أن تتموضع الدراجة:",
+    "answers": [
+     "وسط ممرها",
+     "ملتصقة بالحافة اليمنى",
+     "فوق الخط الأوسط"
+    ],
+    "why": "في الوسط تكون مرئيا أكثر وتحتفظ بمساحة من الجانبين."
+   }
+  },
+  {
+   "id": "brake-bend",
+   "theme": "rider",
+   "source": "G07",
+   "fr": {
+    "question": "Freiner fort moto inclinée dans un virage :",
+    "answers": [
+     "Risque de faire chuter",
+     "Est la meilleure méthode",
+     "Redresse la moto sans danger"
+    ],
+    "why": "On ralentit avant le virage. Incliné, le pneu n'a presque plus d'adhérence disponible pour freiner."
+   },
+   "ar": {
+    "question": "الحصر بقوة والدراجة مائلة في المنعرج:",
+    "answers": [
+     "قد يسبب السقوط",
+     "أفضل طريقة",
+     "يعيد الدراجة إلى الاستقامة دون خطر"
+    ],
+    "why": "خفف السرعة قبل المنعرج. عند الميلان لا يبقى للعجلة التحام كاف للحصر."
+   }
+  },
+  {
+   "id": "tyre-month",
+   "theme": "vehicle",
+   "source": "G04",
+   "fr": {
+    "question": "Le guide officiel conseille de contrôler la pression des pneus :",
+    "answers": [
+     "Chaque mois",
+     "Une fois par an",
+     "Seulement s'ils semblent plats"
+    ],
+    "why": "La tenue de route et le freinage en dépendent."
+   },
+   "ar": {
+    "question": "ينصح الدليل الرسمي بمراقبة ضغط العجلات:",
+    "answers": [
+     "كل شهر",
+     "مرة في السنة",
+     "فقط إذا بدت فارغة"
+    ],
+    "why": "يعتمد عليه الثبات على الطريق والحصر."
+   }
+  },
+  {
+   "id": "tyre-hot",
+   "theme": "vehicle",
+   "source": "G04",
+   "fr": {
+    "question": "Vous contrôlez la pression après plus de 3 km de route. Vous :",
+    "answers": [
+     "Ajoutez 0,3 bar à la valeur recommandée",
+     "Retirez 1 bar",
+     "Dégonflez à chaud"
+    ],
+    "why": "Un pneu chaud affiche plus de pression : sans cette correction, il serait sous-gonflé à froid."
+   },
+   "ar": {
+    "question": "تراقب ضغط العجلات بعد قطع أكثر من 3 كلم. ماذا تفعل؟",
+    "answers": [
+     "تضيف 0,3 بار إلى القيمة الموصى بها",
+     "تنقص 1 بار",
+     "تفرغ العجلة وهي ساخنة"
+    ],
+    "why": "العجلة الساخنة تعطي ضغطا أعلى: بدون هذا التصحيح ستكون ناقصة وهي باردة."
+   }
+  },
+  {
+   "id": "tyre-worn",
+   "theme": "vehicle",
+   "source": "L184",
+   "fr": {
+    "question": "Rouler avec des pneus usés au-delà de la limite est :",
+    "answers": [
+     "Une contravention de première classe",
+     "Permis en ville",
+     "Permis par temps sec"
+    ],
+    "why": "La loi la classe avec le feu rouge grillé : amende de 700 à 1 400 DH au tribunal."
+   },
+   "ar": {
+    "question": "السير بعجلات متآكلة أكثر من الحد المسموح:",
+    "answers": [
+     "مخالفة من الدرجة الأولى",
+     "مسموح داخل المدينة",
+     "مسموح في الجو الجاف"
+    ],
+    "why": "يصنفها القانون مع عدم احترام الضوء الأحمر: غرامة من 700 إلى 1400 درهم أمام المحكمة."
+   }
+  },
+  {
+   "id": "dash-red",
+   "theme": "vehicle",
+   "source": "G03",
+   "fr": {
+    "question": "Un voyant rouge s'allume au tableau de bord. Vous :",
+    "answers": [
+     "Vous arrêtez dès que possible",
+     "Attendez le prochain entretien",
+     "L'ignorez"
+    ],
+    "why": "Rouge = danger, arrêt. Orange = vérifier bientôt. Bleu = feu de route allumé."
+   },
+   "ar": {
+    "question": "اشتعل ضوء أحمر في لوحة القيادة. ماذا تفعل؟",
+    "answers": [
+     "تتوقف في أقرب وقت",
+     "تنتظر الصيانة المقبلة",
+     "تتجاهله"
+    ],
+    "why": "الأحمر = خطر وتوقف. البرتقالي = تحقق. الأزرق = ضوء الطريق مشتعل."
+   }
+  },
+  {
+   "id": "docs",
+   "theme": "vehicle",
+   "source": "L103",
+   "fr": {
+    "question": "Lors d'un contrôle, l'absence de quel document peut faire immobiliser la moto ?",
+    "answers": [
+     "L'attestation d'assurance",
+     "La facture d'achat du casque",
+     "Le carnet d'entretien"
+    ],
+    "why": "Permis, carte grise ou titre de propriété, et assurance doivent être présentés."
+   },
+   "ar": {
+    "question": "أثناء المراقبة، غياب أي وثيقة قد يؤدي إلى توقيف الدراجة؟",
+    "answers": [
+     "شهادة التأمين",
+     "فاتورة شراء الخوذة",
+     "دفتر الصيانة"
+    ],
+    "why": "يجب الإدلاء برخصة السياقة والبطاقة الرمادية أو سند الملكية وشهادة التأمين."
+   }
+  },
+  {
+   "id": "insurance",
+   "theme": "vehicle",
+   "source": "G12",
+   "fr": {
+    "question": "L'assurance obligatoire (responsabilité civile) paie :",
+    "answers": [
+     "Les dommages causés aux autres",
+     "Votre moto volée",
+     "Vos amendes"
+    ],
+    "why": "Elle couvre les tiers, passager compris. Le vol et l'incendie sont des garanties facultatives."
+   },
+   "ar": {
+    "question": "التأمين الإجباري (المسؤولية المدنية) يعوض:",
+    "answers": [
+     "الأضرار التي تلحق بالغير",
+     "دراجتك المسروقة",
+     "غراماتك"
+    ],
+    "why": "يغطي الأغيار بمن فيهم الراكب. السرقة والحريق ضمانات اختيارية."
+   }
+  },
+  {
+   "id": "alcohol-limit",
+   "theme": "driver",
+   "source": "G11",
+   "fr": {
+    "question": "Selon le guide officiel, conduire devient interdit à partir de :",
+    "answers": [
+     "0,20 g d'alcool par litre de sang",
+     "0,50 g",
+     "0,80 g",
+     "1 g"
+    ],
+    "why": "0,20 g/l de sang, soit 0,10 mg/l d'air expiré."
+   },
+   "ar": {
+    "question": "حسب الدليل الرسمي، تتعارض السياقة مع الكحول ابتداء من:",
+    "answers": [
+     "0,20 غرام في لتر من الدم",
+     "0,50 غرام",
+     "0,80 غرام",
+     "1 غرام"
+    ],
+    "why": "0,20 غ/ل من الدم، أي 0,10 ملغ/ل من هواء الزفير."
+   }
+  },
+  {
+   "id": "alcohol-coffee",
+   "theme": "driver",
+   "source": "G11",
+   "fr": {
+    "question": "Qu'est-ce qui élimine l'alcool plus vite ?",
+    "answers": [
+     "Rien, seul le temps agit",
+     "Le café",
+     "Une douche froide"
+    ],
+    "why": "Le foie élimine l'alcool à son rythme. Ni café, ni sucre, ni aspirine n'y changent rien."
+   },
+   "ar": {
+    "question": "ما الذي يسرع التخلص من الكحول؟",
+    "answers": [
+     "لا شيء، الوقت وحده",
+     "القهوة",
+     "حمام بارد"
+    ],
+    "why": "الكبد يتخلص من الكحول بوتيرته. لا القهوة ولا السكر ولا الأسبرين يغير شيئا."
+   }
+  },
+  {
+   "id": "alcohol-points",
+   "theme": "driver",
+   "source": "L99",
+   "fr": {
+    "question": "Conduire sous l'effet de l'alcool ou de drogues retire :",
+    "answers": [
+     "6 points",
+     "2 points",
+     "4 points",
+     "1 point"
+    ],
+    "why": "6 points. C'est un délit, avec prison possible, amende de 5 000 à 10 000 DH et suspension du permis."
+   },
+   "ar": {
+    "question": "السياقة تحت تأثير الكحول أو المخدرات تخصم:",
+    "answers": [
+     "6 نقط",
+     "نقطتين",
+     "4 نقط",
+     "نقطة واحدة"
+    ],
+    "why": "6 نقط. إنها جنحة مع إمكانية الحبس وغرامة من 5000 إلى 10000 درهم وتوقيف الرخصة."
+   }
+  },
+  {
+   "id": "medicine",
+   "theme": "driver",
+   "source": "L183",
+   "fr": {
+    "question": "Votre médicament est interdit avec la conduite. Vous :",
+    "answers": [
+     "Ne conduisez pas",
+     "Roulez moins vite",
+     "Prenez un café avant"
+    ],
+    "why": "Conduire après un médicament interdit au volant est puni comme l'alcool."
+   },
+   "ar": {
+    "question": "دواؤك يحظر السياقة بعد تناوله. ماذا تفعل؟",
+    "answers": [
+     "لا تسوق",
+     "تسير ببطء",
+     "تشرب قهوة قبل ذلك"
+    ],
+    "why": "السياقة بعد تناول دواء يحظرها يعاقب عليها مثل الكحول."
+   }
+  },
+  {
+   "id": "fatigue-break",
+   "theme": "driver",
+   "source": "G29",
+   "fr": {
+    "question": "Sur un long trajet, le guide officiel conseille une pause :",
+    "answers": [
+     "De 10 à 20 minutes toutes les 2 heures",
+     "Toutes les 5 heures",
+     "Seulement quand on s'endort"
+    ],
+    "why": "Toutes les 2 heures, même sans se sentir fatigué."
+   },
+   "ar": {
+    "question": "في سفر طويل، ينصح الدليل الرسمي بالاستراحة:",
+    "answers": [
+     "من 10 إلى 20 دقيقة كل ساعتين",
+     "كل 5 ساعات",
+     "فقط عند النعاس"
+    ],
+    "why": "كل ساعتين، حتى لو لم تشعر بالتعب."
+   }
+  },
+  {
+   "id": "sleepy",
+   "theme": "driver",
+   "source": "G29",
+   "fr": {
+    "question": "Vos paupières se ferment en roulant. Vous :",
+    "answers": [
+     "Vous arrêtez pour dormir, même 20 minutes",
+     "Ouvrez la visière et continuez",
+     "Accélérez pour arriver plus vite"
+    ],
+    "why": "On ne résiste pas au sommeil : la seule solution est de dormir."
+   },
+   "ar": {
+    "question": "بدأت عيناك تنغلقان أثناء السياقة. ماذا تفعل؟",
+    "answers": [
+     "تتوقف للنوم ولو 20 دقيقة",
+     "تفتح واقية الخوذة وتواصل",
+     "تسرع لتصل"
+    ],
+    "why": "لا يمكن مقاومة النعاس: الحل الوحيد هو النوم."
+   }
+  },
+  {
+   "id": "phone",
+   "theme": "driver",
+   "source": "L99",
+   "fr": {
+    "question": "Téléphoner en tenant l'appareil à la main en roulant retire :",
+    "answers": [
+     "1 point",
+     "Aucun point",
+     "4 points",
+     "6 points"
+    ],
+    "why": "1 point, plus l'amende."
+   },
+   "ar": {
+    "question": "استعمال الهاتف ممسوكا باليد أثناء السياقة يخصم:",
+    "answers": [
+     "نقطة واحدة",
+     "لا شيء",
+     "4 نقط",
+     "6 نقط"
+    ],
+    "why": "نقطة واحدة بالإضافة إلى الغرامة."
+   }
+  },
+  {
+   "id": "lic-a",
+   "theme": "law",
+   "source": "L8",
+   "fr": {
+    "question": "Le permis A permet aussi de conduire les véhicules des catégories :",
+    "answers": [
+     "A1 et AM",
+     "B",
+     "C"
+    ],
+    "why": "A couvre toutes les motos, et donc A1 (motos légères) et AM (cyclomoteurs). Pas la voiture."
+   },
+   "ar": {
+    "question": "رخصة الصنف «أ» تسمح أيضا بسياقة مركبات الصنفين:",
+    "answers": [
+     "«أ1» و«أم»",
+     "«ب»",
+     "«ج»"
+    ],
+    "why": "الصنف «أ» يشمل كل الدراجات النارية، وبالتالي «أ1» و«أم». لا يشمل السيارة."
+   }
+  },
+  {
+   "id": "lic-b",
+   "theme": "law",
+   "source": "L8",
+   "fr": {
+    "question": "Avec le permis B seul, vous pouvez conduire :",
+    "answers": [
+     "Un cyclomoteur (AM)",
+     "Une moto de 125 cm³",
+     "Toutes les motos"
+    ],
+    "why": "B donne l'équivalence AM seulement. Pour une moto, il faut A1 ou A."
+   },
+   "ar": {
+    "question": "برخصة «ب» فقط، يمكنك سياقة:",
+    "answers": [
+     "دراجة بمحرك (أم)",
+     "دراجة نارية 125 سم³",
+     "كل الدراجات النارية"
+    ],
+    "why": "«ب» تعادل «أم» فقط. للدراجة النارية يلزم «أ1» أو «أ»."
+   }
+  },
+  {
+   "id": "prob-length",
+   "theme": "law",
+   "source": "L23",
+   "fr": {
+    "question": "Après l'obtention du permis A, la période probatoire dure :",
+    "answers": [
+     "2 ans",
+     "6 mois",
+     "1 an",
+     "5 ans"
+    ],
+    "why": "2 ans pour A1, A et B."
+   },
+   "ar": {
+    "question": "بعد الحصول على رخصة «أ»، تدوم الفترة الاختبارية:",
+    "answers": [
+     "سنتين",
+     "6 أشهر",
+     "سنة واحدة",
+     "5 سنوات"
+    ],
+    "why": "سنتان بالنسبة للأصناف «أ1» و«أ» و«ب»."
+   }
+  },
+  {
+   "id": "prob-points",
+   "theme": "law",
+   "source": "L23",
+   "fr": {
+    "question": "Un nouveau permis A démarre avec :",
+    "answers": [
+     "20 points",
+     "12 points",
+     "30 points",
+     "10 points"
+    ],
+    "why": "20 points pendant la période probatoire."
+   },
+   "ar": {
+    "question": "تبدأ رخصة «أ» الجديدة برصيد:",
+    "answers": [
+     "20 نقطة",
+     "12 نقطة",
+     "30 نقطة",
+     "10 نقط"
+    ],
+    "why": "20 نقطة خلال الفترة الاختبارية."
+   }
+  },
+  {
+   "id": "prob-zero",
+   "theme": "law",
+   "source": "L24",
+   "fr": {
+    "question": "Vous perdez tous vos points pendant la période probatoire. Pour repasser l'examen, il faut attendre au moins :",
+    "answers": [
+     "6 mois, et suivre un stage de sécurité routière",
+     "1 semaine",
+     "5 ans"
+    ],
+    "why": "Le permis est annulé : 6 mois d'attente au moins, puis un stage obligatoire."
+   },
+   "ar": {
+    "question": "فقدت كل النقط خلال الفترة الاختبارية. لاجتياز الامتحان من جديد تنتظر على الأقل:",
+    "answers": [
+     "6 أشهر مع الخضوع لدورة في السلامة الطرقية",
+     "أسبوعا",
+     "5 سنوات"
+    ],
+    "why": "تلغى الرخصة: انتظار 6 أشهر على الأقل ثم دورة إجبارية."
+   }
+  },
+  {
+   "id": "prob-recover",
+   "theme": "law",
+   "source": "L33",
+   "fr": {
+    "question": "En période probatoire, un stage de sécurité routière rend :",
+    "answers": [
+     "4 points, sans dépasser le maximum",
+     "Tous les points",
+     "1 point"
+    ],
+    "why": "4 points au plus, sans dépasser le capital de départ."
+   },
+   "ar": {
+    "question": "خلال الفترة الاختبارية، دورة في السلامة الطرقية تعيد:",
+    "answers": [
+     "4 نقط دون تجاوز الحد الأقصى",
+     "كل النقط",
+     "نقطة واحدة"
+    ],
+    "why": "4 نقط دون تجاوز الرصيد الأصلي."
+   }
+  },
+  {
+   "id": "pay-fine",
+   "theme": "law",
+   "source": "L28",
+   "fr": {
+    "question": "Payer l'amende transactionnelle signifie que vous :",
+    "answers": [
+     "Reconnaissez l'infraction et perdez les points",
+     "Gardez vos points",
+     "Contestez l'infraction"
+    ],
+    "why": "Le paiement vaut reconnaissance, et les points sont retirés automatiquement."
+   },
+   "ar": {
+    "question": "أداء الغرامة التصالحية يعني أنك:",
+    "answers": [
+     "تعترف بالمخالفة وتفقد النقط",
+     "تحتفظ بنقطك",
+     "تطعن في المخالفة"
+    ],
+    "why": "الأداء يعد اعترافا بالمخالفة وتخصم النقط تلقائيا."
+   }
+  },
+  {
+   "id": "red-points",
+   "theme": "law",
+   "source": "L99",
+   "sign": "light_red",
+   "fr": {
+    "question": "Griller un feu rouge ou un stop retire :",
+    "answers": [
+     "4 points",
+     "1 point",
+     "2 points",
+     "3 points"
+    ],
+    "why": "4 points, et c'est une contravention de première classe."
+   },
+   "ar": {
+    "question": "عدم احترام الضوء الأحمر أو علامة «قف» يخصم:",
+    "answers": [
+     "4 نقط",
+     "نقطة واحدة",
+     "نقطتين",
+     "3 نقط"
+    ],
+    "why": "4 نقط، وهي مخالفة من الدرجة الأولى."
+   }
+  },
+  {
+   "id": "yield-points",
+   "theme": "law",
+   "source": "L99",
+   "fr": {
+    "question": "Ne pas respecter une priorité retire :",
+    "answers": [
+     "2 points",
+     "6 points",
+     "Aucun point"
+    ],
+    "why": "2 points."
+   },
+   "ar": {
+    "question": "عدم احترام حق الأسبقية يخصم:",
+    "answers": [
+     "نقطتين",
+     "6 نقط",
+     "لا شيء"
+    ],
+    "why": "نقطتان."
+   }
+  },
+  {
+   "id": "speed-50-points",
+   "theme": "law",
+   "source": "L99",
+   "fr": {
+    "question": "Dépasser la limite de 50 km/h ou plus :",
+    "answers": [
+     "Est un délit et retire 6 points",
+     "Retire 1 point",
+     "Est une simple contravention à 2 points"
+    ],
+    "why": "À partir de 50 km/h au-dessus, ce n'est plus une contravention mais un délit."
+   },
+   "ar": {
+    "question": "تجاوز السرعة القصوى بـ 50 كلم/س أو أكثر:",
+    "answers": [
+     "جنحة وتخصم 6 نقط",
+     "يخصم نقطة واحدة",
+     "مخالفة بسيطة بنقطتين"
+    ],
+    "why": "ابتداء من 50 كلم/س فوق الحد تصبح جنحة وليست مخالفة."
+   }
+  },
+  {
+   "id": "hit-run",
+   "theme": "law",
+   "source": "L99",
+   "fr": {
+    "question": "S'enfuir après un accident retire :",
+    "answers": [
+     "6 points",
+     "2 points",
+     "4 points"
+    ],
+    "why": "Le délit de fuite retire 6 points, en plus des sanctions pénales."
+   },
+   "ar": {
+    "question": "الفرار بعد حادثة سير يخصم:",
+    "answers": [
+     "6 نقط",
+     "نقطتين",
+     "4 نقط"
+    ],
+    "why": "جنحة الفرار تخصم 6 نقط بالإضافة إلى العقوبات الجنائية."
+   }
+  },
+  {
+   "id": "mw-moped",
+   "theme": "motorway",
+   "source": "L185",
+   "fr": {
+    "question": "Quelle moto est interdite sur autoroute ?",
+    "answers": [
+     "Une moto de moins de 125 cm³",
+     "Une moto de 250 cm³",
+     "Une moto de 600 cm³"
+    ],
+    "why": "Interdit sous 125 cm³, et à tout véhicule incapable de tenir 60 km/h."
+   },
+   "ar": {
+    "question": "أي دراجة نارية يمنع عليها دخول الطريق السيار؟",
+    "answers": [
+     "التي تقل أسطوانتها عن 125 سم³",
+     "ذات 250 سم³",
+     "ذات 600 سم³"
+    ],
+    "why": "يمنع على أقل من 125 سم³ وعلى كل مركبة لا تستطيع السير بـ 60 كلم/س."
+   }
+  },
+  {
+   "id": "mw-merge",
+   "theme": "motorway",
+   "source": "D154",
+   "fr": {
+    "question": "Sur la voie d'accélération, vous :",
+    "answers": [
+     "Prenez une vitesse proche de celle du trafic, puis vous insérez",
+     "Vous arrêtez toujours au bout",
+     "Vous insérez à 40 km/h"
+    ],
+    "why": "L'insertion se fait à une vitesse proche de l'autoroute, dès qu'un intervalle le permet."
+   },
+   "ar": {
+    "question": "في ممر الاندماج:",
+    "answers": [
+     "ترفع سرعتك لتقارب سرعة السير ثم تندمج",
+     "تتوقف دائما في نهايته",
+     "تندمج بسرعة 40 كلم/س"
+    ],
+    "why": "يتم الاندماج بسرعة قريبة من سرعة الطريق السيار عند توفر مسافة كافية."
+   }
+  },
+  {
+   "id": "mw-shoulder",
+   "theme": "motorway",
+   "source": "D152",
+   "fr": {
+    "question": "Rouler sur la bande d'arrêt d'urgence à moto est :",
+    "answers": [
+     "Interdit",
+     "Permis en cas d'embouteillage",
+     "Permis à moins de 50 km/h"
+    ],
+    "why": "Elle est réservée aux urgences. Y rouler retire aussi 3 points."
+   },
+   "ar": {
+    "question": "السير على شريط التوقف العاجل بالدراجة:",
+    "answers": [
+     "ممنوع",
+     "مسموح عند الازدحام",
+     "مسموح بأقل من 50 كلم/س"
+    ],
+    "why": "مخصص للحالات العاجلة فقط. والسير فيه يخصم أيضا 3 نقط."
+   }
+  },
+  {
+   "id": "mw-missed",
+   "theme": "motorway",
+   "source": "D152",
+   "fr": {
+    "question": "Vous avez raté votre sortie d'autoroute. Vous :",
+    "answers": [
+     "Continuez jusqu'à la sortie suivante",
+     "Reculez sur la bande d'urgence",
+     "Faites demi-tour"
+    ],
+    "why": "Demi-tour et marche arrière sont interdits. La loi retire 3 points."
+   },
+   "ar": {
+    "question": "فاتك مخرج الطريق السيار. ماذا تفعل؟",
+    "answers": [
+     "تواصل إلى المخرج الموالي",
+     "ترجع إلى الخلف في الشريط العاجل",
+     "تقوم بنصف دورة"
+    ],
+    "why": "نصف الدورة والرجوع إلى الخلف ممنوعان. القانون يخصم 3 نقط."
+   }
+  },
+  {
+   "id": "night-high",
+   "theme": "hazard",
+   "source": "D51",
+   "fr": {
+    "question": "La nuit, une voiture arrive en face. Vous :",
+    "answers": [
+     "Passez en feux de croisement",
+     "Gardez les feux de route",
+     "Éteignez vos feux"
+    ],
+    "why": "Les feux de route éblouissent : on passe en croisement avant de gêner l'autre."
+   },
+   "ar": {
+    "question": "ليلا، سيارة قادمة من الأمام. ماذا تفعل؟",
+    "answers": [
+     "تنتقل إلى أضواء التقابل",
+     "تبقي أضواء الطريق",
+     "تطفئ الأضواء"
+    ],
+    "why": "أضواء الطريق تبهر الآخرين: تنتقل إلى أضواء التقابل قبل إزعاجهم."
+   }
+  },
+  {
+   "id": "night-speed",
+   "theme": "hazard",
+   "source": "G27",
+   "fr": {
+    "question": "De nuit en feux de croisement, le guide officiel conseille de ne pas dépasser :",
+    "answers": [
+     "70 km/h",
+     "100 km/h",
+     "120 km/h"
+    ],
+    "why": "On y voit à environ 50 m : plus vite, on ne peut plus s'arrêter dans la zone éclairée."
+   },
+   "ar": {
+    "question": "ليلا بأضواء التقابل، ينصح الدليل الرسمي بعدم تجاوز:",
+    "answers": [
+     "70 كلم/س",
+     "100 كلم/س",
+     "120 كلم/س"
+    ],
+    "why": "الرؤية حوالي 50 مترا: بسرعة أكبر لا يمكنك التوقف داخل المجال المضاء."
+   }
+  },
+  {
+   "id": "night-points",
+   "theme": "hazard",
+   "source": "L99",
+   "fr": {
+    "question": "Rouler de nuit sans éclairage hors agglomération retire :",
+    "answers": [
+     "3 points",
+     "Aucun point",
+     "6 points"
+    ],
+    "why": "3 points : personne ne peut vous voir."
+   },
+   "ar": {
+    "question": "السير ليلا دون إنارة خارج المدينة يخصم:",
+    "answers": [
+     "3 نقط",
+     "لا شيء",
+     "6 نقط"
+    ],
+    "why": "3 نقط: لا أحد يمكنه رؤيتك."
+   }
+  },
+  {
+   "id": "fog",
+   "theme": "hazard",
+   "source": "G26",
+   "fr": {
+    "question": "Dans le brouillard, suivre les feux du véhicule de devant pour se guider est :",
+    "answers": [
+     "Dangereux",
+     "La meilleure méthode",
+     "Obligatoire"
+    ],
+    "why": "On se laisse imposer sa vitesse, sans pouvoir s'arrêter à temps. On règle sa vitesse sur ce que l'on voit."
+   },
+   "ar": {
+    "question": "في الضباب، اتباع أضواء المركبة التي أمامك لمعرفة الطريق:",
+    "answers": [
+     "خطير",
+     "أفضل طريقة",
+     "إجباري"
+    ],
+    "why": "تفرض عليك سرعتها دون أن تستطيع التوقف في الوقت. لائم سرعتك مع مسافة الرؤية."
+   }
+  },
+  {
+   "id": "rain-first",
+   "theme": "hazard",
+   "source": "G25",
+   "fr": {
+    "question": "Dans un rond-point, la chaussée est particulièrement glissante :",
+    "answers": [
+     "Au début de la pluie",
+     "Après plusieurs heures de soleil",
+     "Le matin par temps sec"
+    ],
+    "why": "Les premières gouttes se mélangent au carburant et aux dépôts laissés par les camions."
+   },
+   "ar": {
+    "question": "في المدارة، تكون الطريق زلقة بشكل خاص:",
+    "answers": [
+     "في بداية هطول المطر",
+     "بعد ساعات من الشمس",
+     "صباحا في الجو الجاف"
+    ],
+    "why": "تختلط القطرات الأولى بالوقود والرواسب التي تتركها الشاحنات."
+   }
+  },
+  {
+   "id": "wind",
+   "theme": "hazard",
+   "source": "G26",
+   "fr": {
+    "question": "Un fort vent de côté se lève. Vous :",
+    "answers": [
+     "Ralentissez et tenez fermement le guidon",
+     "Accélérez pour être plus stable",
+     "Lâchez un peu le guidon"
+    ],
+    "why": "Ralentir, tenir fermement le guidon et serrer les cuisses. Attention en sortant d'un tunnel ou d'une forêt."
+   },
+   "ar": {
+    "question": "هبت ريح جانبية قوية. ماذا تفعل؟",
+    "answers": [
+     "تخفف السرعة وتمسك المقود بحزم",
+     "تسرع لتكون أكثر ثباتا",
+     "ترخي المقود قليلا"
+    ],
+    "why": "تخفيف السرعة وقبض المقود بحزم والضغط بالفخذين. انتبه عند الخروج من نفق أو غابة."
+   }
+  },
+  {
+   "id": "rail-no-barrier",
+   "theme": "hazard",
+   "source": "L184",
+   "fr": {
+    "question": "Un passage à niveau n'a pas de barrière. Avant de traverser, vous :",
+    "answers": [
+     "Vérifiez qu'aucun train n'arrive",
+     "Passez vite sans regarder",
+     "Attendez 10 minutes"
+    ],
+    "why": "S'engager sans vérifier qu'aucun train n'approche est une contravention de première classe."
+   },
+   "ar": {
+    "question": "تقاطع مع السكة بدون حواجز. قبل العبور:",
+    "answers": [
+     "تتأكد من عدم قدوم أي قطار",
+     "تمر بسرعة دون نظر",
+     "تنتظر 10 دقائق"
+    ],
+    "why": "الدخول دون التأكد من عدم وجود قطار مخالفة من الدرجة الأولى."
+   }
+  },
+  {
+   "id": "rail-stuck",
+   "theme": "hazard",
+   "source": "D101",
+   "fr": {
+    "question": "Votre moto cale sur les rails. Votre première action est de :",
+    "answers": [
+     "La sortir des voies",
+     "Appeler un ami",
+     "Chercher la panne sur place"
+    ],
+    "why": "On dégage la voie. Si c'est impossible, on fait tout pour prévenir le conducteur du train."
+   },
+   "ar": {
+    "question": "توقفت دراجتك فوق السكة. أول ما تفعله:",
+    "answers": [
+     "إخراجها من السكة",
+     "الاتصال بصديق",
+     "البحث عن العطب في المكان"
+    ],
+    "why": "يجب إخلاء السكة. وإذا تعذر ذلك، تنبيه سائق القطار بكل الوسائل."
+   }
+  },
+  {
+   "id": "door",
+   "theme": "hazard",
+   "source": "G14",
+   "fr": {
+    "question": "Une voiture garée a quelqu'un à bord. Vous craignez surtout :",
+    "answers": [
+     "L'ouverture d'une portière ou un départ",
+     "Un excès de vitesse",
+     "Rien, elle est à l'arrêt"
+    ],
+    "why": "Une silhouette dans une voiture garée annonce peut-être une portière : on s'écarte et on ralentit."
+   },
+   "ar": {
+    "question": "سيارة متوقفة وبداخلها شخص. مم تحذر أساسا؟",
+    "answers": [
+     "فتح الباب أو انطلاق السيارة",
+     "تجاوز السرعة",
+     "لا شيء لأنها متوقفة"
+    ],
+    "why": "وجود شخص داخل سيارة متوقفة قد يعني فتح الباب: ابتعد وخفف السرعة."
+   }
+  },
+  {
+   "id": "pas-order",
+   "theme": "accident",
+   "source": "G28",
+   "fr": {
+    "question": "Devant un accident, dans quel ordre agissez-vous ?",
+    "answers": [
+     "Protéger, alerter, secourir",
+     "Secourir, alerter, protéger",
+     "Alerter, secourir, protéger"
+    ],
+    "why": "P.A.S. : on évite d'abord un second accident."
+   },
+   "ar": {
+    "question": "أمام حادثة سير، ما هو ترتيب التدخل؟",
+    "answers": [
+     "الحماية، الإشعار، الإسعاف",
+     "الإسعاف، الإشعار، الحماية",
+     "الإشعار، الإسعاف، الحماية"
+    ],
+    "why": "أولا نتفادى وقوع حادثة ثانية."
+   }
+  },
+  {
+   "id": "pas-helmet",
+   "theme": "accident",
+   "source": "G28",
+   "fr": {
+    "question": "Un motard blessé est au sol, casque sur la tête. Vous :",
+    "answers": [
+     "Laissez le casque en place",
+     "Retirez le casque tout de suite",
+     "Tournez sa tête pour vérifier"
+    ],
+    "why": "Retirer le casque peut aggraver une blessure du cou."
+   },
+   "ar": {
+    "question": "سائق دراجة جريح على الأرض والخوذة على رأسه. ماذا تفعل؟",
+    "answers": [
+     "تترك الخوذة في مكانها",
+     "تنزع الخوذة فورا",
+     "تدير رأسه للتحقق"
+    ],
+    "why": "نزع الخوذة قد يزيد من خطورة إصابة العنق."
+   }
+  },
+  {
+   "id": "pas-water",
+   "theme": "accident",
+   "source": "G28",
+   "fr": {
+    "question": "Le blessé demande à boire. Vous :",
+    "answers": [
+     "Ne lui donnez rien et le couvrez",
+     "Lui donnez de l'eau",
+     "Lui donnez du thé sucré"
+    ],
+    "why": "Ni eau ni nourriture. On le couvre, on le rassure, on ne le déplace pas sauf danger immédiat."
+   },
+   "ar": {
+    "question": "يطلب الجريح الماء. ماذا تفعل؟",
+    "answers": [
+     "لا تعطيه شيئا وتغطيه",
+     "تعطيه الماء",
+     "تعطيه شايا بالسكر"
+    ],
+    "why": "لا ماء ولا طعام. نغطيه ونهدئه ولا نحركه إلا عند خطر وشيك."
+   }
+  },
+  {
+   "id": "crash-injured",
+   "theme": "accident",
+   "source": "D94",
+   "fr": {
+    "question": "Vous êtes impliqué dans un accident avec un blessé. Vous devez :",
+    "answers": [
+     "Prévenir la police ou la gendarmerie et rester sur place",
+     "Laisser votre numéro et partir",
+     "Déplacer les véhicules et partir"
+    ],
+    "why": "On prévient les autorités, on reste et on évite de modifier les lieux."
+   },
+   "ar": {
+    "question": "تورطت في حادثة سير مع جريح. يجب عليك:",
+    "answers": [
+     "إخبار الشرطة أو الدرك والبقاء في المكان",
+     "ترك رقمك والانصراف",
+     "إزاحة المركبات والانصراف"
+    ],
+    "why": "نخبر السلطات ونبقى في المكان ونتجنب تغيير حالة الأماكن."
+   }
+  }
+ ]
+}

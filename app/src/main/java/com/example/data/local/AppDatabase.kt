@@ -13,9 +13,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         FuelLog::class,
         Expense::class,
         MaintenanceTask::class,
-        InsurancePolicy::class
+        InsurancePolicy::class,
+        ServiceRecord::class,
+        VehicleDocument::class,
+        OdometerReading::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -24,6 +27,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun expenseDao(): ExpenseDao
     abstract fun maintenanceDao(): MaintenanceDao
     abstract fun insuranceDao(): InsuranceDao
+    abstract fun serviceRecordDao(): ServiceRecordDao
+    abstract fun documentDao(): DocumentDao
+    abstract fun odometerDao(): OdometerDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -69,6 +75,47 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** Everything Scooter Companion v1 tracked that v2 had no place for. Only adds. */
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                listOf("vin", "engineNumber", "color", "dealer", "powertrain", "fuelSystem", "cooling").forEach {
+                    db.execSQL("ALTER TABLE scooter_profile ADD COLUMN $it TEXT NOT NULL DEFAULT ''")
+                }
+                listOf("warrantyMonths", "firstRegistrationMillis", "previousOwners", "engineCc", "lastPreRideMillis").forEach {
+                    db.execSQL("ALTER TABLE scooter_profile ADD COLUMN $it INTEGER")
+                }
+                listOf("newPrice", "monthlyBudget").forEach {
+                    db.execSQL("ALTER TABLE scooter_profile ADD COLUMN $it REAL")
+                }
+                db.execSQL("ALTER TABLE expenses ADD COLUMN quantity REAL")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `service_records` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`timestamp` INTEGER NOT NULL, `odometerKm` REAL NOT NULL, `title` TEXT NOT NULL, " +
+                        "`taskTitles` TEXT NOT NULL, `cost` REAL, `partsCost` REAL, `laborCost` REAL, " +
+                        "`shop` TEXT NOT NULL, `product` TEXT NOT NULL, `notes` TEXT NOT NULL, " +
+                        "`milestoneKm` INTEGER, `stamped` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `vehicle_documents` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`type` TEXT NOT NULL, `title` TEXT NOT NULL, `number` TEXT NOT NULL, " +
+                        "`expiryMillis` INTEGER, `notes` TEXT NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `odometer_readings` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`timestamp` INTEGER NOT NULL, `odometerKm` REAL NOT NULL)"
+                )
+            }
+        }
+
+        val ALL_MIGRATIONS = arrayOf(
+            MIGRATION_1_2,
+            MIGRATION_2_3,
+            MIGRATION_3_4,
+            MIGRATION_4_5,
+            MIGRATION_5_6,
+            MIGRATION_6_7
+        )
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -79,13 +126,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "scooter_companion.db"
                 )
-                    .addMigrations(
-                        MIGRATION_1_2,
-                        MIGRATION_2_3,
-                        MIGRATION_3_4,
-                        MIGRATION_4_5,
-                        MIGRATION_5_6
-                    )
+                    .addMigrations(*ALL_MIGRATIONS)
                     .build()
                     .also { INSTANCE = it }
             }
