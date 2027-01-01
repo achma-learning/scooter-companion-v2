@@ -1,0 +1,233 @@
+{
+  "manuals": [
+    {
+      "model_ids": [
+        "kymco_agility_50"
+      ],
+      "brand": "KYMCO",
+      "title": "KYMCO Agility 50 4T — Owner's Manual",
+      "local_path": "manuals/kymco/kymco_agility_50_owners_manual.pdf",
+      "source": "Archive.org / KYMCO Official",
+      "size_bytes": 1589780
+    },
+    {
+      "model_ids": [
+        "zontes_350_dm"
+      ],
+      "brand": "ZONTES",
+      "title": "Zontes 350D — Official Owner's Manual",
+      "local_path": "manuals/zontes/zontes_350d_owners_manual.pdf",
+      "source": "Zontes Official",
+      "source_url": "https://www.zontes.co.th/wp-content/uploads/2025/05/Owner-manual-Users-Manual-350D.pdf",
+      "size_bytes": 6566050
+    },
+    {
+      "model_ids": [
+        "zontes_350_e"
+      ],
+      "brand": "ZONTES",
+      "title": "Zontes 350E — Official Owner's Manual",
+      "local_path": "manuals/zontes/zontes_350e_owners_manual.pdf",
+      "source": "Zontes Official",
+      "source_url": "https://www.zontes.co.th/wp-content/uploads/2025/05/Owner-manual-Users-Manual-350E.pdf",
+      "size_bytes": 6632103
+    },
+    {
+      "model_ids": [
+        "yamaha_neos_50"
+      ],
+      "brand": "YAMAHA",
+      "title": "Yamaha Neo's 4 (YN50F) — Owner's Manual",
+      "local_path": "manuals/yamaha/yamaha_neos_50_owners_manual.pdf",
+      "source": "Yamaha / Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-7415583/7415583.pdf",
+      "size_bytes": 1719057
+    },
+    {
+      "model_ids": [
+        "yamaha_aerox_50"
+      ],
+      "brand": "YAMAHA",
+      "title": "Yamaha Aerox (YQ50) — Owner's Manual",
+      "local_path": "manuals/yamaha/yamaha_aerox_50_owners_manual.pdf",
+      "source": "Yamaha / Archive.org",
+      "source_url": "https://archive.org/download/manualzz-id-877068/877068.pdf",
+      "size_bytes": 2847488
+    },
+    {
+      "model_ids": [
+        "yamaha_tmax_560"
+      ],
+      "brand": "YAMAHA",
+      "title": "Yamaha TMAX — Owner's Manual",
+      "local_path": "manuals/yamaha/yamaha_tmax_owners_manual.pdf",
+      "source": "Yamaha / Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-7333275/7333275.pdf",
+      "size_bytes": 2176127
+    },
+    {
+      "model_ids": [
+        "sym_fiddle_3_50",
+        "sym_fiddle_125"
+      ],
+      "brand": "SYM",
+      "title": "SYM Fiddle — Service & Owner Technical Manual",
+      "local_path": "manuals/sym/sym_fiddle_manual.pdf",
+      "source": "SYM / Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-6037173/6037173.pdf",
+      "size_bytes": 5166134
+    },
+    {
+      "model_ids": [
+        "kymco_agility_125",
+        "kymco_agility_city_125"
+      ],
+      "brand": "KYMCO",
+      "title": "KYMCO Agility — User Manual",
+      "local_path": "manuals/kymco/kymco_agility_125_owners_manual.pdf",
+      "source": "KYMCO / Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-5853226/5853226.pdf",
+      "size_bytes": 4098707
+    },
+    {
+      "model_ids": [
+        "yamaha_xmax_125",
+        "yamaha_xmax_300"
+      ],
+      "brand": "YAMAHA",
+      "title": "Yamaha XMAX 125 / 300 — Owner's Manual (Yamaha Corporation Yamaha X MAX 400 User Manual)",
+      "local_path": "manuals/yamaha/yamaha_xmax_owners_manual.pdf",
+      "source": "Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-5832817/5832817.pdf",
+      "size_bytes": 3728375
+    },
+    {
+      "model_ids": [
+        "kymco_ak_550"
+      ],
+      "brand": "KYMCO",
+      "title": "KYMCO AK 550 Premium E5 — Official Owner's Manual",
+      "local_path": "manuals/kymco/kymco_ak_550_owners_manual.pdf",
+      "source": "KYMCO Official (kymcosk.sk)",
+      "size_bytes": 5757796
+    },
+    {
+      "model_ids": [
+        "kymco_people_s_125"
+      ],
+      "brand": "KYMCO",
+      "title": "KYMCO People S 50/125/200 — Official Owner's Manual",
+      "local_path": "manuals/kymco/kymco_people_s_125_owners_manual.pdf",
+      "source": "KYMCO Official (kymco.com.tr)",
+      "size_bytes": 6106836
+    },
+    {
+      "model_ids": [
+        "kymco_sky_town_125_abs"
+      ],
+      "brand": "KYMCO",
+      "title": "KYMCO Sky Town 125 — Official Technical Spec Sheet",
+      "local_path": "manuals/kymco/kymco_sky_town_125_spec_sheet.pdf",
+      "source": "KYMCO Official (kymco.com.tr)",
+      "size_bytes": 171045
+    },
+    {
+      "model_ids": [
+        "yadea_g5"
+      ],
+      "brand": "YADEA",
+      "title": "Yadea G5 — Official Owner's Manual",
+      "local_path": "manuals/yadea/yadea_g5_owners_manual.pdf",
+      "source": "Yadea / EVmotorbike Official PDF",
+      "size_bytes": 3102642
+    },
+    {
+      "model_ids": [
+        "cfmoto_150_aura"
+      ],
+      "brand": "CFMOTO",
+      "title": "CFMOTO 150 AURA — Official Specifications Sheet",
+      "local_path": "manuals/cfmoto/cfmoto_150_aura_spec_sheet.pdf",
+      "source": "CFMOTO Official Distributor PDF",
+      "size_bytes": 1549936
+    },
+    {
+      "model_ids": [
+        "yadea_e8s",
+        "yadea_m6",
+        "yadea_u3",
+        "yadea_rn",
+        "yadea_owin",
+        "yadea_velax"
+      ],
+      "brand": "YADEA",
+      "title": "Yadea Electric Scooter — Owner's Manual Reference (C-UMI / 48-72V)",
+      "local_path": "manuals/yadea/yadea_ev_reference_manual.pdf",
+      "source": "Yadea / Archive.org",
+      "size_bytes": 3937903
+    },
+    {
+      "model_ids": [
+        "honda_sh125i"
+      ],
+      "brand": "HONDA",
+      "title": "Honda SH125i — Owner's Manual (Honda SH125/R SH150/R)",
+      "local_path": "manuals/honda/honda_sh125_owners_manual.pdf",
+      "source": "Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-6105903/6105903.pdf",
+      "size_bytes": 4815005
+    },
+    {
+      "model_ids": [
+        "honda_sh350i"
+      ],
+      "brand": "HONDA",
+      "title": "Honda SH300i / SH350i — Owner's Manual (Honda SH300/R SH300A/AR)",
+      "local_path": "manuals/honda/honda_sh300_owners_manual.pdf",
+      "source": "Archive.org",
+      "source_url": "https://archive.org/download/manualzilla-id-6103638/6103638.pdf",
+      "size_bytes": 6033338
+    },
+    {
+      "model_ids": [
+        "honda_forza_125"
+      ],
+      "brand": "HONDA",
+      "title": "Honda Forza — Owner's Manual (Honda Forza 125 Scooter Brochure)",
+      "local_path": "manuals/honda/honda_forza_owners_manual.pdf",
+      "source": "Archive.org",
+      "source_url": "https://archive.org/download/manuals-plus-honda-forza-125-scooter-brochure-ae96bef2/honda-forza-125-scooter-brochure.pdf",
+      "size_bytes": 7207233
+    },
+    {
+      "model_ids": [
+        "voge_sr16_200"
+      ],
+      "brand": "VOGE",
+      "title": "VOGE SR16 — Manuel d'Utilisateur Officiel (FR)",
+      "local_path": "manuals/voge/voge_sr16_manuel_utilisateur_fr.pdf",
+      "source": "VOGE France",
+      "size_bytes": 5674057
+    },
+    {
+      "model_ids": [
+        "voge_sr16_200"
+      ],
+      "brand": "VOGE",
+      "title": "VOGE Sfida SR16 — Official Owner's Manual (IT)",
+      "local_path": "manuals/voge/voge_sr16_owners_manual_it.pdf",
+      "source": "VOGE Italy",
+      "size_bytes": 1654110
+    },
+    {
+      "model_ids": [
+        "voge_sr16_200"
+      ],
+      "brand": "VOGE",
+      "title": "VOGE SR16 — Manual do Proprietário (PT)",
+      "local_path": "manuals/voge/voge_sr16_manual_pt.pdf",
+      "source": "VOGE Portugal",
+      "size_bytes": 1625699
+    }
+  ]
+}

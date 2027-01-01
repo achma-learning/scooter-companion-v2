@@ -1,0 +1,53 @@
+{
+  "modelId": "voge_450x",
+  "brand": "VOGE",
+  "model": "450X (SR450X)",
+  "indicativeNewPriceMad": null,
+  "priceSource": "VOGE Maroc (vogemorocco.com — prix à confirmer en showroom)",
+  "manualReference": "VOGE 450X / SR450X Official Portal (vogemorocco.com)",
+  "specs": {
+    "engineCc": 398,
+    "engineType": "Parallel-twin 4-stroke, liquid-cooled DOHC EFI",
+    "power": "43.5 CH (32.0 kW) @ 8,000 rpm",
+    "torque": "44.0 Nm @ 5,750 rpm",
+    "fuelTankLiters": 18.0,
+    "engineOilSpec": "SAE 10W-40 API SN / JASO MA2 (IPONE R4000 RS 10W-40)",
+    "frontTire": "110/70-R17 Tubeless spoked dual-sport",
+    "rearTire": "150/70-14 Tubeless spoked dual-sport",
+    "suspension": "KYB 43 mm inverted USD front fork + KYB twin adjustable rear shocks",
+    "brakes": "J.Juan (Brembo) front + Nissin rear, switchable Dual-Channel ABS + TCS, DOT 4",
+    "seatHeightMm": 795,
+    "weightKg": 220,
+    "equipment": "7-inch Bluetooth TFT, BSD blind-spot radar, front/rear dash-cams, electric windscreen, heated grips & seat, Keyless, crash bars & off-road footpegs"
+  },
+  "maintenanceSchedule": [
+    {
+      "title": "Première vidange rodage + filtre à huile",
+      "intervalKm": 1000,
+      "intervalDays": 180,
+      "action": "Replace",
+      "details": "Huile synthétique 10W-40 + filtre à huile neuf + contrôle tension/rayons roues."
+    },
+    {
+      "title": "Vidange huile moteur & filtre",
+      "intervalKm": 5000,
+      "intervalDays": 365,
+      "action": "Replace",
+      "details": "IPONE R4000 RS 10W-40 + contrôle plaquettes J.Juan/Nissin, suspensions KYB et pression pneus."
+    },
+    {
+      "title": "Révision majeure (bougies, filtre à air, fluides)",
+      "intervalKm": 10000,
+      "intervalDays": 730,
+      "action": "Replace / Inspect",
+      "details": "Remplacer filtre à air, bougies, liquide de frein DOT 4 & liquide de refroidissement tous les 2 ans."
+    },
+    {
+      "title": "Transmission CVT & contrôle jeu aux soupapes",
+      "intervalKm": 20000,
+      "intervalDays": 1460,
+      "action": "Replace / Adjust",
+      "details": "Remplacement courroie CVT et contrôle jeu aux soupapes bicylindre en atelier agréé VOGE Maroc."
+    }
+  ]
+}
