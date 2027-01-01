@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.OilBarrel
 import androidx.compose.material.icons.outlined.Shield
@@ -60,6 +61,7 @@ import com.example.data.catalog.GearOilRecommendation
 import com.example.data.catalog.MaintenanceGuideItem
 import com.example.data.catalog.ScooterSpec
 import com.example.data.local.InsurancePolicy
+import com.example.data.packs.DrivingLicenceCatalog
 import com.example.data.local.MaintenanceCategory
 import com.example.data.local.MaintenanceTask
 import com.example.ui.components.BrandLogoMark
@@ -85,6 +87,7 @@ import com.example.ui.i18n.LocalCareFormsStrings
 import com.example.ui.i18n.LocalExtraStrings
 import com.example.ui.i18n.LocalInsuranceUiStrings
 import com.example.ui.i18n.garageStrings
+import com.example.ui.i18n.permisStrings
 import com.example.ui.i18n.localized
 import com.example.ui.theme.StatusOkGreen
 import com.example.ui.theme.StatusOverdueRed
@@ -121,6 +124,8 @@ fun CareScreen(
     onDeleteInsurance: (Long) -> Unit,
     onOpenLogbook: () -> Unit,
     onOpenDocuments: () -> Unit,
+    onOpenPermis: () -> Unit,
+    permisQuestionCount: Int,
     modifier: Modifier = Modifier
 ) {
     val profile = uiState.profile
@@ -420,6 +425,18 @@ fun CareScreen(
                         testTag = "care_documents_card",
                         onClick = onOpenDocuments
                     )
+                }
+                // The exam, its rules and its sources are Moroccan.
+                if (profile.countryCode == DrivingLicenceCatalog.BUNDLED_COUNTRY_CODE) {
+                    item {
+                        DetailLinkCard(
+                            icon = Icons.Outlined.School,
+                            title = permisStrings.title,
+                            subtitle = permisStrings.cardSubFmt(permisQuestionCount),
+                            testTag = "care_permis_card",
+                            onClick = onOpenPermis
+                        )
+                    }
                 }
                 item {
                     CountryGuidesCard(

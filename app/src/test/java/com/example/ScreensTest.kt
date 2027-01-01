@@ -6,7 +6,9 @@ import android.graphics.Canvas
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -21,17 +23,22 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.backup.BackupCodec
 import com.example.data.local.FuelLog
 import com.example.data.local.InsurancePolicy
 import com.example.data.local.ScooterProfile
 import com.example.data.local.ServiceRecord
+import com.example.data.permis.PermisQuestions
+import com.example.data.permis.PermisStats
 import com.example.domain.CalendarDays
 import com.example.ui.components.Formatters
 import com.example.ui.components.FuelLogSheet
 import com.example.ui.components.ImportConfirmDialog
+import com.example.ui.components.RoadSign
 import com.example.ui.components.ServiceRecordSheet
+import com.example.ui.components.drawableSigns
 import com.example.ui.i18n.AppLanguage
 import com.example.ui.i18n.LanguagePrefs
 import com.example.ui.i18n.LocalAppStrings
@@ -44,11 +51,13 @@ import com.example.ui.i18n.extraStringsFor
 import com.example.ui.i18n.garageStringsFor
 import com.example.ui.i18n.insuranceStringsFor
 import com.example.ui.i18n.licenceStringsFor
+import com.example.ui.i18n.permisStringsFor
 import com.example.ui.i18n.stringsFor
 import com.example.ui.screens.CareScreen
 import com.example.ui.screens.DocumentsScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LogbookScreen
+import com.example.ui.screens.PermisScreen
 import com.example.ui.theme.ScooterCompanionTheme
 import com.example.ui.viewmodel.ScooterUiState
 import org.junit.Assert.assertEquals
@@ -134,7 +143,7 @@ class ScreensTest {
         onMarkDone = {}, onDeleteMaintenance = {}, onOpenScooterSelector = {}, onOpenSpecs = {}, onOpenEngineOilCare = {},
         onOpenTransmissionCare = {}, onUpdateOdometer = {}, onPickPurchaseDate = {}, onMarkGuideItemDone = {},
         onMarkUsedBaselineDone = {}, onLoadGuideReminders = {}, onAddInsurance = {}, onEditInsurance = {},
-        onRenewInsurance = {}, onDeleteInsurance = {}, onOpenLogbook = {}, onOpenDocuments = {}
+        onRenewInsurance = {}, onDeleteInsurance = {}, onOpenLogbook = {}, onOpenDocuments = {}, onOpenPermis = {}, permisQuestionCount = 115
     )
 
     @Test
@@ -241,5 +250,48 @@ class ScreensTest {
         assertEquals(30.0, saved!!.totalCost, 0.0)
         assertEquals(2.0, saved!!.liters, 0.01)
         assertFalse(saved!!.isFullTank)
+    }
+
+    private val bank = PermisQuestions.load(ApplicationProvider.getApplicationContext())
+
+    @Test
+    fun trainingCorrectsAtOnceAndRemembersMistakes() {
+        val answered = mutableMapOf<String, Boolean>()
+        show { PermisScreen(bank.filter { it.id == "sign-stop" }, PermisStats(), { answered += it }, {}, {}) }
+        shoot("permis-menu")
+        compose.onNodeWithTag("permis_theme_all").performClick()
+        compose.onNodeWithTag("permis_answer_1").performScrollTo().performClick()
+        compose.onNodeWithTag("permis_answer_0").performScrollTo().performClick()
+        compose.onNodeWithText("Mauvaise réponse").assertExists()
+        compose.onNodeWithText("Décret 2-10-420, art. 38").assertExists()
+        assertEquals("the first answer counts", mapOf("sign-stop" to false), answered)
+        shoot("permis-training")
+    }
+
+    @Test
+    fun theMockExamHas46QuestionsAndGivesTheScoreAtTheEnd() {
+        var score = -1
+        var results = emptyMap<String, Boolean>()
+        show(AppLanguage.AR) { PermisScreen(bank, PermisStats(), { results = it }, { score = it }, {}) }
+        compose.onNodeWithTag("permis_start_exam").performClick()
+        repeat(46) { i ->
+            // 8 wrong answers: exactly enough right ones to pass.
+            compose.onNodeWithTag(if (i < 8) "permis_answer_1" else "permis_answer_0").performScrollTo().performClick()
+            if (i == 0) shoot("permis-exam-ar")
+            compose.onNodeWithTag("permis_next").performClick()
+        }
+        compose.onNodeWithText("38 من 46").assertExists()
+        compose.onNodeWithText(permisStringsFor(AppLanguage.AR).passed).assertExists()
+        assertEquals(38, score)
+        assertEquals(8, results.values.count { !it })
+        shoot("permis-result-ar")
+    }
+
+    @Test
+    fun everySignDraws() {
+        show {
+            FlowRow { drawableSigns.forEach { RoadSign(it, Modifier.padding(6.dp)) } }
+        }
+        shoot("permis-signs")
     }
 }

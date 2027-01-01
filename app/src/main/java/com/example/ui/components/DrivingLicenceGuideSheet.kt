@@ -615,7 +615,7 @@ private fun SafetyAndSosTabContent() {
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FineAmountPill(ls.dryTotalLabel, "${est.dryTotalMeters} m", StatusOkGreen, Modifier.weight(1f))
-                FineAmountPill(ls.wetTotalLabel, "${est.wetTotalMeters} m", StatusOverdueRed, Modifier.weight(1f))
+                FineAmountPill(ls.bendTotalLabel, "${est.bendTotalMeters} m", StatusOverdueRed, Modifier.weight(1f))
             }
             Text(
                 text = ls.speedDoubledTip,

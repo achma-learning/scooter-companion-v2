@@ -170,14 +170,14 @@ object DrivingLicenceCatalog {
      * - Reaction (1s): (speed / 10) × 3 meters
      * - Total dry stopping ≈ (speed / 10)² meters
      * - Dry braking ≈ max(totalDry - reaction, 0)
-     * - Wet total ≈ dry × 1.65 (midpoint of +50% to +75% guidance)
+     * - Stopping in a bend, dry road ≈ straight line × 1.65 (card 18: +50% to +75%)
      */
     data class StoppingEstimate(
         val speedKmh: Int,
         val reactionMeters: Int,
         val dryBrakingMeters: Int,
         val dryTotalMeters: Int,
-        val wetTotalMeters: Int
+        val bendTotalMeters: Int
     )
 
     fun estimateStoppingDistance(speedKmh: Int): StoppingEstimate {
@@ -186,13 +186,13 @@ object DrivingLicenceCatalog {
         val reaction = (tens * 3.0).toInt().coerceAtLeast(1)
         val dryTotal = (tens * tens).toInt().coerceAtLeast(reaction + 1)
         val dryBrake = (dryTotal - reaction).coerceAtLeast(1)
-        val wetTotal = (dryTotal * 1.65).toInt()
+        val bendTotal = (dryTotal * 1.65).toInt()
         return StoppingEstimate(
             speedKmh = v,
             reactionMeters = reaction,
             dryBrakingMeters = dryBrake,
             dryTotalMeters = dryTotal,
-            wetTotalMeters = wetTotal
+            bendTotalMeters = bendTotal
         )
     }
 }

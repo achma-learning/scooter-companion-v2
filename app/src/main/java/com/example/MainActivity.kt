@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
@@ -71,6 +72,8 @@ import com.example.data.local.InsurancePolicy
 import com.example.data.local.MaintenanceTask
 import com.example.data.local.ServiceRecord
 import com.example.data.local.VehicleDocument
+import com.example.data.permis.PermisProgress
+import com.example.data.permis.PermisQuestions
 import com.example.data.repository.ScooterRepository
 import com.example.domain.CalendarDays
 import com.example.domain.InsuranceTimeline
@@ -94,6 +97,7 @@ import kotlinx.coroutines.launch
 import com.example.ui.screens.CareScreen
 import com.example.ui.screens.DocumentsScreen
 import com.example.ui.screens.LogbookScreen
+import com.example.ui.screens.PermisScreen
 import com.example.ui.screens.ExpensesScreen
 import com.example.ui.screens.FuelScreen
 import com.example.ui.screens.HomeScreen
@@ -120,6 +124,7 @@ const val ROUTE_CARE = "care"
 const val ROUTE_SETTINGS = "settings"
 const val ROUTE_LOGBOOK = "logbook"
 const val ROUTE_DOCUMENTS = "documents"
+const val ROUTE_PERMIS = "permis"
 
 private data class NavDestination(
     val route: String,
@@ -228,6 +233,8 @@ private fun ScooterCompanionApp(
     val scope = rememberCoroutineScope()
 
     val showChrome = mainDestinations.any { it.route == currentRoute }
+    val context = LocalContext.current
+    val permisQuestions = remember { PermisQuestions.load(context) }
     val restoreCount by viewModel.restoreCount.collectAsStateWithLifecycle()
     val scooterPhoto = remember(restoreCount) { photoStore.path() }
     val importBackup = rememberBackupImporter(
@@ -537,7 +544,26 @@ private fun ScooterCompanionApp(
                             },
                             onDeleteInsurance = { viewModel.deleteInsurancePolicy(it) },
                             onOpenLogbook = { navController.navigate(ROUTE_LOGBOOK) },
-                            onOpenDocuments = { navController.navigate(ROUTE_DOCUMENTS) }
+                            onOpenDocuments = { navController.navigate(ROUTE_DOCUMENTS) },
+                            onOpenPermis = { navController.navigate(ROUTE_PERMIS) },
+                            permisQuestionCount = permisQuestions.size
+                        )
+                    }
+                    composable(ROUTE_PERMIS) {
+                        val progress = remember { PermisProgress(context) }
+                        var stats by remember { mutableStateOf(progress.load()) }
+                        PermisScreen(
+                            questions = permisQuestions,
+                            stats = stats,
+                            onAnswered = {
+                                progress.record(it)
+                                stats = progress.load()
+                            },
+                            onExamFinished = {
+                                progress.recordExam(it)
+                                stats = progress.load()
+                            },
+                            onBack = { navController.popBackStack() }
                         )
                     }
                     composable(ROUTE_LOGBOOK) {

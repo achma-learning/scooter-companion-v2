@@ -92,7 +92,7 @@ data class LicenceUiStrings(
     val reactionLabel: String,
     val dryBrakeLabel: String,
     val dryTotalLabel: String,
-    val wetTotalLabel: String,
+    val bendTotalLabel: String,
     val speedDoubledTip: String,
     val safetyTipsTitle: String,
     val safetyTips: List<Pair<String, String>>,
@@ -231,7 +231,7 @@ private val EnLicenceStrings = LicenceUiStrings(
     reactionLabel = "Reaction (1s)",
     dryBrakeLabel = "Dry braking",
     dryTotalLabel = "Dry total",
-    wetTotalLabel = "Wet total",
+    bendTotalLabel = "In a bend",
     speedDoubledTip = "Keep a 2-second following gap (“Un Hippopotame” ×2) and 1.50 m lateral passing space outside town.",
     safetyTipsTitle = "Key Two-Wheeler Safety Rules",
     safetyTips = listOf(
@@ -387,7 +387,7 @@ private val FrLicenceStrings = LicenceUiStrings(
     reactionLabel = "Réaction (1 s)",
     dryBrakeLabel = "Freinage sec",
     dryTotalLabel = "Total sec",
-    wetTotalLabel = "Total mouillé",
+    bendTotalLabel = "En virage",
     speedDoubledTip = "Gardez 2 secondes d’écart (« Un Hippopotame » ×2) et 1,50 m latéral en dépassement hors ville.",
     safetyTipsTitle = "Règles essentielles de sécurité moto",
     safetyTips = listOf(
@@ -543,7 +543,7 @@ private val ArLicenceStrings = LicenceUiStrings(
     reactionLabel = "رد الفعل (1 ث)",
     dryBrakeLabel = "الحصر (جاف)",
     dryTotalLabel = "الإجمالي (جاف)",
-    wetTotalLabel = "الإجمالي (مبلل)",
+    bendTotalLabel = "في المنعرج",
     speedDoubledTip = "حافظ على مسافة ثانيتين («Un Hippopotame» مرتين) و1.50 م جانبياً عند التجاوز خارج المدينة.",
     safetyTipsTitle = "قواعد السلامة الأساسية للدراجين",
     safetyTips = listOf(
